@@ -458,7 +458,7 @@
  },
  "updates": {
   "enabled": true,
-  "ver": "2026.11.28.2",
+  "ver": "2026.11.28.3",
   "date": "2026-11-28",
   "eyebrow": "站点更新",
   "title": "本次更新内容",
@@ -467,25 +467,29 @@
    "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。",
    "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。",
    "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。",
-   "荣誉墙与班级相册的统计已重新校对，展示数据与页面内容保持一致。"
+   "荣誉墙与班级相册的统计已重新校对，展示数据与页面内容保持一致。",
+   "相册改为缩略图按需加载，页面打开速度明显加快，照片不会再长时间空白。"
   ],
   "itemsEn": [
    "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.",
    "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.",
    "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.",
-   "The statistics on the honors wall and in the class album have been checked again and now match what the pages display."
+   "The statistics on the honors wall and in the class album have been checked again and now match what the pages display.",
+   "The album now loads thumbnails on demand, so pages open noticeably faster and photos no longer stay blank for a long time."
   ],
   "itemsJa": [
    "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。",
    "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。",
    "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。",
-   "栄誉の壁とクラスアルバムの集計を見直し、表示されるデータとページの内容を一致させました。"
+   "栄誉の壁とクラスアルバムの集計を見直し、表示されるデータとページの内容を一致させました。",
+   "アルバムはサムネイルを必要な分だけ読み込む方式に変更し、ページの表示が大幅に速くなり、写真が長く空白のままになることはなくなりました。"
   ],
   "itemsKo": [
    "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.",
    "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.",
    "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.",
-   "명예의 벽과 학급 앨범의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."
+   "명예의 벽과 학급 앨범의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다.",
+   "앨범이 썸네일을 필요할 때만 불러오도록 변경되어 페이지가 눈에 띄게 빨라졌고, 사진이 오랫동안 빈 화면으로 남지 않습니다."
   ],
   "titleEn": "Contents of this update",
   "titleJa": "今回の更新内容",
