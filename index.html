@@ -48,7 +48,7 @@ ul{margin:0;padding:0;list-style:none}
 .lang-box{position:relative;display:flex;align-items:center;margin-left:6px}
 .lang-box select{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:12px;letter-spacing:.06em;
   color:var(--ink-soft);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:4px;
-  padding:7px 22px 7px 10px;cursor:pointer;transition:.2s;width:112px}
+  padding:7px 22px 7px 10px;cursor:pointer;transition:.2s;width:124px}
 .lang-box select:hover{color:var(--teal);border-color:rgba(31,74,82,.4)}
 .lang-box::after{content:"⌄";position:absolute;right:9px;top:50%;transform:translateY(-58%);font-size:11px;color:var(--muted);pointer-events:none}
 .nav-item{position:relative}
@@ -381,7 +381,7 @@ ul{margin:0;padding:0;list-style:none}
   .brand-text small{display:none}
   .brand-text strong{font-size:16px}
   .lang-box{margin-left:auto}
-  .lang-box select{width:98px;font-size:11px;padding:6px 18px 6px 8px}
+  .lang-box select{width:108px;font-size:11px;padding:6px 18px 6px 8px}
   .section{padding:58px 0}
   .hero{min-height:72vh}
   .hero-inner{padding-bottom:56px}
@@ -472,6 +472,8 @@ ul{margin:0;padding:0;list-style:none}
       <select id="langSel" aria-label="语言 / Language" title="语言 / Language">
         <option value="zh">中文</option>
         <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
       </select>
     </div>
 
@@ -1048,7 +1050,7 @@ ul{margin:0;padding:0;list-style:none}
     '教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。': 'No scraps of paper left behind, push your chair back when you leave, wipe the blackboard tray once a day.',
     '同学有困难先伸手，解决不了再报告老师，不围观、不取笑。': 'Help a classmate first when they are stuck; if you cannot solve it, tell the teacher — never crowd around or laugh.',
     '班长': 'Class monitor', '副班长': 'Vice monitor', '学习委员': 'Study officer', '纪律委员': 'Discipline officer',
-    '生活委员': 'Life officer', '体育委员': 'Sports officer', '文艺委员': 'Arts officer', '宣传委员': 'Publicity officer',
+    '生活委员': 'Welfare officer', '体育委员': 'Sports officer', '文艺委员': 'Arts officer', '宣传委员': 'Publicity officer',
     '：统筹班级事务，每周五主持班委会复盘。': ': runs class affairs and chairs the Friday committee review.',
     '：协助班长，负责考勤与请假登记。': ': assists the monitor, keeps attendance and leave records.',
     '：收发作业、统计错题本、组织小组互助。': ': collects homework, tracks the mistake notebook, organises group peer help.',
@@ -1063,7 +1065,7 @@ ul{margin:0;padding:0;list-style:none}
     '集体荣誉': 'Collective honors', '个人奖项': 'Individual awards', '活动记录': 'Activities', '全员参与率': 'Participation',
     '人': '', '组': '', '位': '', '项': '', '次': '',
     '值日班长': 'Monitor on duty',
-    '王思懿': 'Wang Siyi', '劳动委员': 'Labor officer', '七17': 'Class 17',
+    '王思懿': 'Wang Siyi', '劳动委员': 'Work & cleaning officer', '七17': 'Class 17',
     '热爱劳动，才能做好一个真正的劳动委员。': 'Only someone who genuinely likes the work can do this job properly.',
     '三色笔记法': 'Three-colour notes',
     '黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。':
@@ -1129,49 +1131,398 @@ ul{margin:0;padding:0;list-style:none}
     '学校 · 班级': 'School · Class', '学校 · 年级 · 班级': 'School · Year · Class',
     '教室': 'Classroom', '课堂': 'Lesson', '运动会': 'Sports meet', '校园': 'Campus', '张': '',
     '档案': 'Archive', '成长': 'Learning', '瞬间': 'Moments', '相册': 'Album',
+    '01 / 档案': '01 / Archive', '02 / 成长': '02 / Learning', '03 / 瞬间': '03 / Moments', '04 / 相册': '04 / Album',
     '星期一': 'Mon', '星期二': 'Tue', '星期三': 'Wed', '星期四': 'Thu', '星期五': 'Fri',
     '星期六': 'Sat', '星期日': 'Sun', '星期天': 'Sun',
     '进入相册': 'Enter album'
   };
 
+  /* ---------- 日本語 / 한국어 ----------
+     这两本词典的键是「英文译文」，查法：中文原文 → 英文 → 目标语言。
+     英文没翻的条目会回落中文；日韩没翻的条目会回落英文。 */
+  var I18N_JA = {
+    'Home': 'ホーム', 'Archive': 'アーカイブ', 'Learning': '学び', 'Moments': '瞬間',
+    'Members': 'メンバー', 'Subjects': '学科', 'Gallery': 'ギャラリー', 'Honors': '栄誉',
+    'Album': 'アルバム', 'Notices': 'お知らせ',
+    'Archive overview': 'アーカイブ概要', 'Learning overview': '学びの概要', 'Moments overview': '瞬間の概要',
+    'Three chapters and one album': '三つの章と一冊のアルバム', 'Three chapters,': '三つの章、', 'and an album': 'そして一冊のアルバム',
+    'Three methods, anyone can try': '誰でもできる三つの方法', 'Three methods,': '三つの方法、', 'anyone can try': '誰でもできる',
+    'This term, on a timeline': '今学期を一本の線に', 'This term,': '今学期を、', 'on a timeline': '一本の線に',
+    'Section': 'コーナー', 'Sub page': '下位ページ', 'Sub pages': '下位ページ', 'About us': '私たちについて',
+    'Motto, spirit &': '班訓・班風と', 'Class rules': 'クラスの約束', 'Committee duties': '委員の分担',
+    'From the homeroom teacher': '担任からの言葉', 'Committee': 'クラス委員',
+    'Eight study groups': '八つの学習グループ', 'Subject teachers': '教科の先生',
+    'Three things we keep doing': '続けている三つのこと', 'Weekly timetable': '週間時間割',
+    'Three methods anyone can use': '誰でも使える三つの方法', 'Stars of the month': '今月の学習スター',
+    'Next steps': 'これからの予定', 'This week by subject': '今週の教科別ポイント',
+    'Best work & homework': '優秀な作品と宿題', 'Three moments on camera': '写真に残った三つの瞬間',
+    'How this wall filled up': 'この壁が埋まるまで', 'Collective honors': '集団の栄誉', 'Individual honors': '個人の栄誉',
+    'Week at a glance': '今週のひと目', 'Keywords this week': '今週のキーワード', 'Class photo': 'クラスの写真',
+    'Motto': '班訓', 'Spirit': '班風', 'Slogan': 'スローガン',
+    'Meet us': '私たちを知る', 'See the gallery': 'ギャラリーを見る',
+    'Enter archive': 'アーカイブへ', 'Enter learning': '学びへ', 'Enter moments': '瞬間へ',
+    'View members →': 'メンバーを見る →', 'Gallery →': 'ギャラリー →', 'Honors →': '栄誉 →', 'Subject focus →': '学科へ →',
+    'All': 'すべて', 'Languages': '言語', 'Sciences': '理科系', 'Humanities': '人文', 'Practice': '実践',
+    'Subject': '教科', 'Teacher': '先生', 'Period / Time': '時限 / 時間',
+    'Focus this week': '今週の重点', 'Teacher’s note': '先生のひとこと',
+    'Navigation': 'サイト内', 'More': 'その他', 'Admin': '管理', 'Admin panel': '管理画面',
+    'Back to top': 'ページ上部へ', 'Open menu': 'メニューを開く',
+    'Loading class content…': 'クラスの内容を読み込み中…',
+    'None yet': 'まだありません', 'No notices yet': 'お知らせはまだありません', 'No keywords yet': 'キーワードはまだありません',
+    'No collective honors yet': '集団の栄誉はまだありません', 'No individual awards yet': '個人の表彰はまだありません',
+    'No subjects yet': '教科の内容はまだありません', 'No activities yet': '活動記録はまだありません',
+    'No works yet': '作品はまだありません', 'No committee yet': 'クラス委員はまだいません', 'No groups yet': 'グループはまだありません',
+    'No methods yet': '方法はまだありません', 'Nothing yet': 'まだ何もありません', 'Not filled in yet': '未入力',
+    'Timetable empty': '時間割は未設定', 'No figures yet': 'データ未入力', 'No photos yet': '写真はまだありません',
+    'Enter album': 'アルバムへ',
+    'Classmates': 'クラスメート', 'Study groups': '学習グループ', 'Individual awards': '個人の表彰',
+    'Activities': '活動記録', 'Participation': '参加率',
+    'Monitor on duty': '日直', 'Class monitor': '班長', 'Vice monitor': '副班長', 'Study officer': '学習委員',
+    'Discipline officer': '風紀委員', 'Work & cleaning officer': '労働・衛生委員', 'Welfare officer': '生活委員',
+    'Sports officer': '体育委員', 'Arts officer': '文芸委員', 'Publicity officer': '広報委員',
+    'Wang Siyi': '王思懿', 'Class 17': '17組',
+    /* 正文 */
+    'Fifty names, one room full of light.': '五十の名前、ひと部屋の光。',
+    'We read under the ginkgo trees, run on the track, and turn every ordinary day into one worth remembering.':
+      '私たちは銀杏の木の下で本を読み、トラックを走り、何でもない日を、覚えておきたい日に変えていく。',
+    'Dreams as our steed, youth never wasted': '夢を馬として、青春を無駄にしない',
+    'Aim high · Be kind · Look far': '上へ・善く・遠くへ',
+    'Seventeen as one, sparks into a torch': '十七が一つに、火花は炬火に',
+    'About Class 17': '17組について',
+    'We are not a class that sits in total silence. Between lessons someone argues about the auxiliary line in a geometry problem; before nap time someone rushes to share a passage they read last night. We believe the best sound in a classroom is someone speaking carefully — and someone listening just as carefully.':
+      '私たちは「物音ひとつしないほど静かな」クラスではない。休み時間には幾何の問題の補助線で言い争い、昼休みの前には昨夜読んだ一節を先に話したい人がいる。教室でいちばん良い音は、誰かが真剣に話し、誰かが同じように真剣に聞いている声だと思う。',
+    'Be back in your seat three minutes before the bell; books, pencil case and notebook lined up neatly.':
+      'チャイムが鳴る3分前までに席に戻り、教科書・筆箱・ノートをそろえて置く。',
+    'Raise your hand before speaking; never interrupt, and wait until they finish if you disagree.':
+      '発言するときは先に手を挙げ、人の話はさえぎらない。意見が違うときは、相手が話し終えるまで待つ。',
+    'Homework finished the same day, mistakes corrected the same day; stuck on a problem, ask a classmate first, then the teacher.':
+      '宿題はその日のうちに終わらせ、間違いはその日のうちに直す。分からない問題は、まず友だちに、次に先生に聞く。',
+    'No scraps of paper left behind, push your chair back when you leave, wipe the blackboard tray once a day.':
+      '教室に紙くずを残さない。席を離れるときは椅子を戻し、チョーク置きは毎日一度拭く。',
+    'Help a classmate first when they are stuck; if you cannot solve it, tell the teacher — never crowd around or laugh.':
+      '友だちが困っていたらまず手を差し出す。自分では解決できなければ先生に伝える。遠巻きに見たり、笑ったりしない。',
+    ': runs class affairs and chairs the Friday committee review.': '：クラスのことをまとめ、毎週金曜に委員の振り返りを進行する。',
+    ': assists the monitor, keeps attendance and leave records.': '：班長を補佐し、出欠と欠席届を記録する。',
+    ': collects homework, tracks the mistake notebook, organises group peer help.': '：宿題の回収、間違いノートの集計、グループ内の助け合いをまとめる。',
+    ': records classroom discipline — records only, never tells tales; a reminder first, a report only if needed.':
+      '：授業の規律を記録する。記録だけで告げ口はしない。まず注意し、必要なときだけ報告する。',
+    ': class funds, drinking water, cleaning and the book corner.': '：クラス費、飲み水、清掃、図書コーナーの管理。',
+    ': lines everyone up, handles sports-meet entries and equipment.': '：整列、運動会の参加申し込み、用具の貸し借り。',
+    ': class song, show programmes and classroom decoration.': '：クラスソング、発表の出し物、教室の飾りつけ。',
+    ': blackboard posters, the class album and updating this site.': '：黒板新聞、クラスのアルバム、このページの更新。',
+    '“I care less about the score on your first test than about whether, a term from now, you are more willing to say what you think in class.”':
+      '「最初の試験で何点取ったかは、あまり気にしていない。一学期たったあと、教室で自分の考えをひとこと言いたくなるかどうか、そちらのほうを気にしている。」',
+    'Only someone who genuinely likes the work can do this job properly.': '本当にこの仕事が好きな人でないと、ちゃんとした労働・衛生委員にはなれない。',
+    'Three-colour notes': '三色ノート法',
+    'Black for the framework of knowledge, blue for the examples the teacher adds, red only for “the bit I never expected”. When revising, read the red first — that is your blind spot.':
+      '黒で知識の枠組み、青で先生が足した例、赤は「思いつかなかったところ」だけ。復習ではまず赤を見る。そこがあなたの盲点だ。',
+    'The 20-minute focus block': '20分集中ブロック',
+    'Phone far away, timer set for 20 minutes on one thing only, then a 3-minute break. Four blocks make 80 minutes — better than two hours of grinding.':
+      'スマホを遠くに置き、20分のタイマーで一つのことだけ。鳴ったら3分休む。四つで80分、2時間粘るより効く。',
+    'Explain it to someone': '人に説明する',
+    'Close the book and write it out once, then explain it to a person. Where you get stuck is exactly what you have not really understood.':
+      '本を閉じて一度書き、それから誰かに説明する。説明中につまる所が、実は分かっていない所だ。',
+    'December: start “mentor pairs” — two pairs per group, one guiding one.': '12月：「師弟ペア」を始める。各グループに二組、一が一を導く。',
+    'December: build a shared class mistake bank, sorted by subject.': '12月：クラス共有の間違いバンクを作り、教科別に分類する。',
+    'January: finals week, one “ask anything” lesson every day.': '1月：期末復習週、毎日一時間「自由質問の授業」。',
+    'Chinese': '国語', 'Ms. Gong': '龔先生',
+    'Paired reading of “The Walk” and “Autumn Remembered”, learning to write deep feeling through small events; 20 classical function words to pass.':
+      '『散歩』と『秋の懐かしみ』の群読で、「小さなことから深い情を書く」を学ぶ。漢文の実詞20個をクリア。',
+    '“Don’t rush to pour on emotion in an essay — first describe the light that afternoon.”':
+      '「作文で感情を急いで並べない。まずその午後の光をはっきり書け。」',
+    'Every honour ends up beside the back blackboard.': 'すべての栄誉は、やがて後ろの黒板のそばに並ぶ。',
+    'Winter sports meet — team award': '冬季運動会 団体賞', 'School level': '校内',
+    'Write down what you mean to do, then do what you wrote. Youth is not for waiting; it is for running.':
+      'やりたいことを書き、書いたことを実行する。青春は待つためのものではなく、走るためのものだ。',
+    'Aiming high is about marks and ability; being kind is how you treat classmates; looking far means never forgetting where you want to go.':
+      '上へは成績と力、善くは友だちへの接し方、遠くへは自分がどこへ行きたいかを忘れないこと。',
+    'The loudest line we shout at the sports-meet parade.': '運動会の入場行進で、いちばん大きな声で叫ぶ一言。',
+    'CLASS MOTTO': 'CLASS MOTTO',
+    'Red marks the main subjects — Chinese, maths, English; gold marks arts and PE. The timetable shifts with exam weeks; the class notice board is the final word.':
+      '赤は国語・数学・英語の主要時限、金は体育・芸術。時間割は月考と行事週で微調整し、最終的な基準は教室の掲示板。',
+    'The album is empty — upload the first photo from the admin page.': 'アルバムはまだ空です。管理画面から最初の写真をアップロードしてください。',
+    'Made by Sun Haocheng': '制作：孫浩城',
+    'Wuxi Tianyi Experimental School': '無錫市天一実験学校', 'Grade 7, Class 17': '中学1年17組', 'Class of 2026': '2026年度',
+    'Class 17 Site': '17組サイト',
+    'From notes on the desk to shouts on the field — the last panel holds dozens of photographs.':
+      '机の上のノートから、校庭の叫びまで。最後の一枠には、何十枚もの写真が入っている。',
+    'Motto, committee, rules. Meet the people in this room first, then where we mean to go.':
+      '班訓、委員、約束。まずこの教室の人を知り、それから行きたい場所の話をする。',
+    'A timetable, three methods and this week’s focus in eight subjects — learning what is behind the marks.':
+      '時間割、三つの方法、八教科の今週の重点。点数の向こう側を本当に学ぶ。',
+    'Sports meet, reading nights, the charity sale and the honours wall — the loud, bright moments we keep retelling.':
+      '運動会、読書会、チャリティ販売、栄誉の壁。にぎやかで明るく、何度も話される瞬間。',
+    'The photos drift slowly in a circle like small dial markers. Hover and they pause and grow; scroll once to enter the album.':
+      '写真は文字盤の小さな印のように、ゆっくり輪を描いて回る。カーソルを合わせると止まって大きくなり、ホイールを一回転させるとアルバムに入る。',
+    'A classroom needs a name, some agreements and a division of work before it grows a character of its own.':
+      '教室はまず名前と約束と分担を持ってから、少しずつ自分の性格を育てていく。',
+    'Three lines set the direction, six rules run the day. The rules were voted on in week two, and everyone signed.':
+      '三つの言葉が方向を決め、六つの約束が日常を回す。約束は始業第二週に全員投票で決め、一人ずつ署名した。',
+    'Forty-six people, eight groups, eleven teachers. Behind each name, a temperament and a place.':
+      '四十六人、八つのグループ、十一人の先生。名前の後ろには、それぞれの性格と居場所がある。',
+    'Eight posts, eight people. They are not there to manage anyone — they are the ones who get things done first.':
+      '八つの役、八人の担当。人を管理するためではなく、先にことを片づける人たちだ。',
+    'Groups are mixed by temperament and by strengths across subjects. They compete on one thing only: who explained what to whom this week.':
+      '性格と教科の得手不得手で混ぜて組む。比べるのは一点だけ、「今週、誰が誰に何を説明できたか」。',
+    'Marks are the result; methods are what you take with you. This page records how we learn.':
+      '点数は結果で、方法こそ持ち去れるもの。このページは私たちの学び方を記録する。',
+    'In the first month the line we heard most was “I get it, I just can’t write it down”. So we broke learning into three things we can actually do.':
+      '最初の一か月、教室でいちばん聞いたのは「分かるけど、書けない」。そこで学ぶことを、実行できる三つのことに分けた。',
+    'One: a small goal every day.': '一つ目は、毎日ひとつの小さな目標。',
+    'Before morning reading, write one thing you must finish today on a sticky note and put it on your desk corner. Tear it off before school ends: tick it if done, or write one line on why not — no blame, just a record.':
+      '朝読の前に、今日必ず終えることを付箋に一行書いて机の角に貼る。下校前に剥がし、できたら印、できなかったら理由を一行——責めず、ただ記録する。',
+    'Two: every mistake gets a second pass.': '二つ目は、間違いを必ず二度目まで通すこと。',
+    'The mistake book holds no copied questions, only three lines: where it went wrong, why, and how to avoid it next time. Every Friday the committee spends ten minutes flipping through each other’s books — whoever’s book is empty buys the soy milk.':
+      '間違いノートには問題を写さず、三行だけ書く。どこで間違えたか、なぜか、次はどう防ぐか。毎週金曜、委員会が十分間お互いのノートをめくる。ノートが空の人が豆乳をおごる。',
+    'Three: groups explain to each other.': '三つ目は、グループで互いに説明すること。',
+    'In the last self-study period on Wednesdays, each of the eight groups sends one person to explain the hardest problem of the week. If you cannot explain it, you have not really got it — the whole class agrees this is our most useful lesson.':
+      '水曜の最後の自習で、八つのグループが一人ずつ、今週いちばん難しい問題を説明する。説明できなければ本当には分かっていない。クラス全員が、これがいちばん役に立つ授業だと認めている。',
+    'Swap “I get it” for “I can explain it”.': '「分かった」を「説明できる」に変える。',
+    'Morning reading starts at 7:20, first period at 8:00. Wednesday’s third afternoon period is group explanation; Friday’s last period is clubs.':
+      '朝読は7:20開始、一限は8:00。水曜午後の三限はグループ説明、金曜の最終時限は部活動。',
+    'This week’s focus in eight subjects, one reminder from each teacher, and the clumsy methods we worked out ourselves.':
+      '八教科の今週の重点、先生からのひとこと、そして自分たちで見つけた不器用な方法。',
+    'Filter by subject type to see what each lesson covers this week and how to practise it.':
+      '教科の種類で絞り込み、今週それぞれの授業が何を扱い、どう練習するかを見る。',
+    'The loud parts get photographed; the quiet parts get written down.': 'にぎやかな部分は写真に、静かな部分は文章に残す。',
+    'A term is not long, but long enough to collect days we will keep bringing up later.':
+      '一学期は長くないが、あとで何度も口にする日を貯めるには足りる。',
+    'Not every shot is good, but every shot belongs to a particular day.': 'どの一枚も上手とは限らないが、どの一枚も、ある具体的な一日に対応している。',
+    'Click any photo to enlarge it; use the arrow keys to browse.': '写真をクリックすると拡大し、左右の矢印キーでめくれる。',
+    'Certificates fade, but they remember a day we really did it.': '賞状は色あせるが、あの日私たちが本当にやり遂げたことを覚えている。',
+    'Listed by date of award; the full record is in the honours book on the back wall.':
+      '受賞日の順に並ぶ。完全な名簿は教室の後ろの壁の栄誉ノートにある。',
+    'Not the neatest handwriting — the ones where you can see the thinking.': 'いちばんきれいな字ではなく、「考えの跡が見える」もの。',
+    'School · Class': '学校 · クラス', 'School · Year · Class': '学校 · 学年 · クラス',
+    'Classroom': '教室', 'Lesson': '授業', 'Sports meet': '運動会', 'Campus': '校内',
+    '01 / Archive': '01 / アーカイブ', '02 / Learning': '02 / 学び', '03 / Moments': '03 / 瞬間', '04 / Album': '04 / アルバム',
+    'Mon': '月', 'Tue': '火', 'Wed': '水', 'Thu': '木', 'Fri': '金', 'Sat': '土', 'Sun': '日'
+  };
+
+  var I18N_KO = {
+    'Home': '홈', 'Archive': '아카이브', 'Learning': '배움', 'Moments': '순간',
+    'Members': '멤버', 'Subjects': '교과', 'Gallery': '갤러리', 'Honors': '명예',
+    'Album': '앨범', 'Notices': '공지',
+    'Archive overview': '아카이브 개요', 'Learning overview': '배움 개요', 'Moments overview': '순간 개요',
+    'Three chapters and one album': '세 개의 장과 한 권의 앨범', 'Three chapters,': '세 개의 장,', 'and an album': '그리고 한 권의 앨범',
+    'Three methods, anyone can try': '누구나 할 수 있는 세 가지 방법', 'Three methods,': '세 가지 방법,', 'anyone can try': '누구나 할 수 있는',
+    'This term, on a timeline': '이번 학기를 한 줄로', 'This term,': '이번 학기를,', 'on a timeline': '한 줄로',
+    'Section': '코너', 'Sub page': '하위 페이지', 'Sub pages': '하위 페이지', 'About us': '우리에 대해',
+    'Motto, spirit &': '교훈·학풍과', 'Class rules': '학급 규칙', 'Committee duties': '위원 분담',
+    'From the homeroom teacher': '담임 선생님의 말', 'Committee': '학급 위원',
+    'Eight study groups': '여덟 학습 모둠', 'Subject teachers': '교과 선생님',
+    'Three things we keep doing': '계속하는 세 가지', 'Weekly timetable': '주간 시간표',
+    'Three methods anyone can use': '누구나 쓰는 세 가지 방법', 'Stars of the month': '이달의 학습 스타',
+    'Next steps': '다음 계획', 'This week by subject': '이번 주 교과별 포인트',
+    'Best work & homework': '우수 작품과 숙제', 'Three moments on camera': '사진에 담긴 세 순간',
+    'How this wall filled up': '이 벽이 채워지기까지', 'Collective honors': '단체 명예', 'Individual honors': '개인 명예',
+    'Week at a glance': '이번 주 한눈에', 'Keywords this week': '이번 주 키워드', 'Class photo': '학급 사진',
+    'Motto': '교훈', 'Spirit': '학풍', 'Slogan': '구호',
+    'Meet us': '우리를 만나기', 'See the gallery': '갤러리 보기',
+    'Enter archive': '아카이브로', 'Enter learning': '배움으로', 'Enter moments': '순간으로',
+    'View members →': '멤버 보기 →', 'Gallery →': '갤러리 →', 'Honors →': '명예 →', 'Subject focus →': '교과로 →',
+    'All': '전체', 'Languages': '언어', 'Sciences': '이과계', 'Humanities': '인문', 'Practice': '실천',
+    'Subject': '교과', 'Teacher': '선생님', 'Period / Time': '교시 / 시간',
+    'Focus this week': '이번 주 중점', 'Teacher’s note': '선생님 한마디',
+    'Navigation': '사이트 안내', 'More': '더 보기', 'Admin': '관리', 'Admin panel': '관리자 화면',
+    'Back to top': '맨 위로', 'Open menu': '메뉴 열기',
+    'Loading class content…': '학급 내용을 불러오는 중…',
+    'None yet': '아직 없음', 'No notices yet': '공지가 아직 없습니다', 'No keywords yet': '키워드가 아직 없습니다',
+    'No collective honors yet': '단체 명예가 아직 없습니다', 'No individual awards yet': '개인 수상이 아직 없습니다',
+    'No subjects yet': '교과 내용이 아직 없습니다', 'No activities yet': '활동 기록이 아직 없습니다',
+    'No works yet': '작품이 아직 없습니다', 'No committee yet': '학급 위원이 아직 없습니다', 'No groups yet': '모둠이 아직 없습니다',
+    'No methods yet': '방법이 아직 없습니다', 'Nothing yet': '아직 아무것도 없습니다', 'Not filled in yet': '미입력',
+    'Timetable empty': '시간표 미설정', 'No figures yet': '데이터 미입력', 'No photos yet': '사진이 아직 없습니다',
+    'Enter album': '앨범으로',
+    'Classmates': '반 친구들', 'Study groups': '학습 모둠', 'Individual awards': '개인 수상',
+    'Activities': '활동 기록', 'Participation': '참여율',
+    'Monitor on duty': '당번', 'Class monitor': '반장', 'Vice monitor': '부반장', 'Study officer': '학습위원',
+    'Discipline officer': '풍기위원', 'Work & cleaning officer': '노동·위생위원', 'Welfare officer': '생활위원',
+    'Sports officer': '체육위원', 'Arts officer': '문예위원', 'Publicity officer': '선전위원',
+    'Wang Siyi': '왕쓰이', 'Class 17': '17반',
+    /* 正文 */
+    'Fifty names, one room full of light.': '쉰 개의 이름, 한 교실의 빛.',
+    'We read under the ginkgo trees, run on the track, and turn every ordinary day into one worth remembering.':
+      '우리는 은행나무 아래에서 책을 읽고, 트랙 위를 달리며, 평범한 하루를 기억할 만한 하루로 만든다.',
+    'Dreams as our steed, youth never wasted': '꿈을 말로 삼아, 청춘을 헛되이 쓰지 않는다',
+    'Aim high · Be kind · Look far': '위로 · 선하게 · 먼 곳으로',
+    'Seventeen as one, sparks into a torch': '열일곱이 한마음, 불꽃이 횃불로',
+    'About Class 17': '17반 이야기',
+    'We are not a class that sits in total silence. Between lessons someone argues about the auxiliary line in a geometry problem; before nap time someone rushes to share a passage they read last night. We believe the best sound in a classroom is someone speaking carefully — and someone listening just as carefully.':
+      '우리는 「숨소리 하나 없는」 반이 아니다. 쉬는 시간에는 기하 문제의 보조선을 두고 말다툼하고, 점심 전에는 어젯밤 읽은 한 구절을 먼저 말하고 싶어 하는 친구가 있다. 교실에서 가장 좋은 소리는 누군가 진지하게 말하고, 누군가 똑같이 진지하게 듣는 소리라고 믿는다.',
+    'Be back in your seat three minutes before the bell; books, pencil case and notebook lined up neatly.':
+      '종이 울리기 3분 전에 자리로 돌아가 책·필통·노트를 가지런히 놓는다.',
+    'Raise your hand before speaking; never interrupt, and wait until they finish if you disagree.':
+      '말할 때는 먼저 손을 들고, 남의 말을 끊지 않는다. 의견이 다르면 그가 말을 마칠 때까지 기다린다.',
+    'Homework finished the same day, mistakes corrected the same day; stuck on a problem, ask a classmate first, then the teacher.':
+      '숙제는 그날 안에 끝내고, 틀린 문제는 그날 안에 고친다. 모르는 문제는 친구에게 먼저, 그다음 선생님께 묻는다.',
+    'No scraps of paper left behind, push your chair back when you leave, wipe the blackboard tray once a day.':
+      '교실에 종이 조각을 남기지 않고, 자리를 뜰 때 의자를 제자리에 놓으며, 칠판 받침은 하루 한 번 닦는다.',
+    'Help a classmate first when they are stuck; if you cannot solve it, tell the teacher — never crowd around or laugh.':
+      '친구가 어려우면 먼저 손을 내민다. 스스로 해결하지 못하면 선생님께 알린다. 둘러보거나 웃지 않는다.',
+    ': runs class affairs and chairs the Friday committee review.': '：학급 일을 총괄하고, 매주 금요일 위원회의 되짚기를 진행한다.',
+    ': assists the monitor, keeps attendance and leave records.': '：반장을 돕고, 출결과 결석계를 기록한다.',
+    ': collects homework, tracks the mistake notebook, organises group peer help.': '：숙제를 걷고, 오답 노트를 집계하고, 모둠 안 도움을 조직한다.',
+    ': records classroom discipline — records only, never tells tales; a reminder first, a report only if needed.':
+      '：수업 규율을 기록한다. 기록만 하고 고자질은 하지 않으며, 먼저 알리고 필요할 때만 보고한다.',
+    ': class funds, drinking water, cleaning and the book corner.': '：학급 회비, 식수, 청소, 책 코너를 관리한다.',
+    ': lines everyone up, handles sports-meet entries and equipment.': '：정렬, 운동회 신청, 기구 대여를 맡는다.',
+    ': class song, show programmes and classroom decoration.': '：반가, 발표 프로그램, 교실 장식을 맡는다.',
+    ': blackboard posters, the class album and updating this site.': '：칠판 신문, 학급 앨범, 이 페이지 업데이트를 맡는다.',
+    '“I care less about the score on your first test than about whether, a term from now, you are more willing to say what you think in class.”':
+      '「첫 시험에서 몇 점을 받았는지는 크게 신경 쓰지 않는다. 한 학기 뒤, 교실에서 자기 생각을 한마디 말하고 싶어지는지, 그쪽을 더 신경 쓴다.」',
+    'Only someone who genuinely likes the work can do this job properly.': '이 일을 진짜 좋아하는 사람이라야 제대로 된 노동·위생위원이 될 수 있다.',
+    'Three-colour notes': '삼색 노트법',
+    'Black for the framework of knowledge, blue for the examples the teacher adds, red only for “the bit I never expected”. When revising, read the red first — that is your blind spot.':
+      '검정은 지식의 뼈대, 파랑은 선생님이 더한 예, 빨강은 「생각지 못한 부분」만. 복습할 때 빨강을 먼저 본다. 거기가 네 눈먼 곳이다.',
+    'The 20-minute focus block': '20분 집중 블록',
+    'Phone far away, timer set for 20 minutes on one thing only, then a 3-minute break. Four blocks make 80 minutes — better than two hours of grinding.':
+      '휴대폰을 멀리 두고 20분 타이머로 한 가지만. 울리면 3분 쉰다. 네 블록이면 80분, 두 시간 버티는 것보다 낫다.',
+    'Explain it to someone': '누군가에게 설명하기',
+    'Close the book and write it out once, then explain it to a person. Where you get stuck is exactly what you have not really understood.':
+      '책을 덮고 한 번 쓰고, 다시 사람에게 설명한다. 설명하다 막히는 곳이 사실은 이해하지 못한 곳이다.',
+    'December: start “mentor pairs” — two pairs per group, one guiding one.': '12월: 「사제 짝」을 시작한다. 모둠마다 두 쌍, 하나가 하나를 이끈다.',
+    'December: build a shared class mistake bank, sorted by subject.': '12월: 학급 공유 오답 은행을 만들고 교과별로 분류한다.',
+    'January: finals week, one “ask anything” lesson every day.': '1월: 기말 복습 주간, 매일 한 시간 「자유 질문 수업」.',
+    'Chinese': '국어', 'Ms. Gong': '궁 선생님',
+    'Paired reading of “The Walk” and “Autumn Remembered”, learning to write deep feeling through small events; 20 classical function words to pass.':
+      '「산책」과 「가을의 그리움」을 함께 읽으며 「작은 일로 깊은 정을 쓰기」를 배운다. 한문 실사 20개 통과.',
+    '“Don’t rush to pour on emotion in an essay — first describe the light that afternoon.”':
+      '「작문에서 감정을 서두르지 마라. 먼저 그날 오후의 빛을 또렷하게 써라.」',
+    'Every honour ends up beside the back blackboard.': '모든 명예는 결국 뒤 칠판 옆에 모인다.',
+    'Winter sports meet — team award': '겨울 운동회 단체상', 'School level': '교내',
+    'Write down what you mean to do, then do what you wrote. Youth is not for waiting; it is for running.':
+      '하고 싶은 일을 적고, 적은 일을 해낸다. 청춘은 기다리는 데 쓰는 것이 아니라 달리는 데 쓰는 것이다.',
+    'Aiming high is about marks and ability; being kind is how you treat classmates; looking far means never forgetting where you want to go.':
+      '위로는 성적과 능력, 선하게는 친구를 대하는 방식, 먼 곳으로는 내가 어디로 가고 싶은지 잊지 않는 것.',
+    'The loudest line we shout at the sports-meet parade.': '운동회 입장 행진에서 가장 크게 외치는 한마디.',
+    'CLASS MOTTO': 'CLASS MOTTO',
+    'Red marks the main subjects — Chinese, maths, English; gold marks arts and PE. The timetable shifts with exam weeks; the class notice board is the final word.':
+      '빨강은 국어·수학·영어 주요 교시, 금색은 체육·예술. 시간표는 월시험과 행사 주에 맞춰 조정되며, 최종 기준은 교실 게시판이다.',
+    'The album is empty — upload the first photo from the admin page.': '앨범이 아직 비어 있습니다. 관리자 화면에서 첫 사진을 올려 주세요.',
+    'Made by Sun Haocheng': '제작: 쑨하오청',
+    'Wuxi Tianyi Experimental School': '우시시 톈이 실험학교', 'Grade 7, Class 17': '중1 17반', 'Class of 2026': '2026학년도',
+    'Class 17 Site': '17반 사이트',
+    'From notes on the desk to shouts on the field — the last panel holds dozens of photographs.':
+      '책상 위 노트에서 운동장의 외침까지. 마지막 칸에는 수십 장의 사진이 들어 있다.',
+    'Motto, committee, rules. Meet the people in this room first, then where we mean to go.':
+      '교훈, 위원, 규칙. 먼저 이 교실의 사람을 알고, 그다음 우리가 갈 곳을 이야기한다.',
+    'A timetable, three methods and this week’s focus in eight subjects — learning what is behind the marks.':
+      '시간표, 세 가지 방법, 여덟 교과의 이번 주 중점. 점수 뒤에 있는 것을 진짜로 배운다.',
+    'Sports meet, reading nights, the charity sale and the honours wall — the loud, bright moments we keep retelling.':
+      '운동회, 독서회, 바자회, 명예의 벽. 떠들썩하고 밝아서 자꾸 다시 꺼내는 순간들.',
+    'The photos drift slowly in a circle like small dial markers. Hover and they pause and grow; scroll once to enter the album.':
+      '사진은 문자판의 작은 표식처럼 천천히 원을 그리며 돈다. 마우스를 올리면 멈추고 커지며, 휠을 한 번 굴리면 앨범으로 들어간다.',
+    'A classroom needs a name, some agreements and a division of work before it grows a character of its own.':
+      '교실은 먼저 이름과 약속과 분담을 가져야 서서히 자기 성격을 키운다.',
+    'Three lines set the direction, six rules run the day. The rules were voted on in week two, and everyone signed.':
+      '세 문장이 방향을 정하고, 여섯 약속이 하루를 굴린다. 규칙은 개학 둘째 주 전원 투표로 정했고, 한 사람씩 서명했다.',
+    'Forty-six people, eight groups, eleven teachers. Behind each name, a temperament and a place.':
+      '마흔여섯 사람, 여덟 모둠, 열한 선생님. 이름 뒤에는 저마다의 성격과 자리가 있다.',
+    'Eight posts, eight people. They are not there to manage anyone — they are the ones who get things done first.':
+      '여덟 자리, 여덟 사람. 사람을 관리하려는 것이 아니라, 일을 먼저 해내는 사람들이다.',
+    'Groups are mixed by temperament and by strengths across subjects. They compete on one thing only: who explained what to whom this week.':
+      '성격과 교과의 강약으로 섞어 짠다. 겨루는 것은 하나뿐, 「이번 주에 누가 누구에게 무엇을 설명했는가」.',
+    'Marks are the result; methods are what you take with you. This page records how we learn.':
+      '점수는 결과이고, 방법은 가져갈 수 있는 것이다. 이 페이지는 우리가 배우는 방식을 기록한다.',
+    'In the first month the line we heard most was “I get it, I just can’t write it down”. So we broke learning into three things we can actually do.':
+      '첫 달에 가장 많이 들은 말은 「알겠는데, 쓰지를 못하겠어」. 그래서 배우는 일을 실제로 할 수 있는 세 가지로 나눴다.',
+    'One: a small goal every day.': '하나: 매일 작은 목표 하나.',
+    'Before morning reading, write one thing you must finish today on a sticky note and put it on your desk corner. Tear it off before school ends: tick it if done, or write one line on why not — no blame, just a record.':
+      '아침 독서 전에 오늘 꼭 끝낼 일을 포스트잇에 한 줄 적어 책상 모서리에 붙인다. 하교 전에 떼어 낸다. 했으면 표시, 못 했으면 이유 한 줄 — 나무라지 않고 기록만 한다.',
+    'Two: every mistake gets a second pass.': '둘: 틀린 문제는 반드시 두 번째까지.',
+    'The mistake book holds no copied questions, only three lines: where it went wrong, why, and how to avoid it next time. Every Friday the committee spends ten minutes flipping through each other’s books — whoever’s book is empty buys the soy milk.':
+      '오답 노트에는 문제를 옮겨 적지 않고 세 줄만 쓴다. 어디서 틀렸는지, 왜인지, 다음엔 어떻게 막을지. 매주 금요일 위원회가 십 분 동안 서로 노트를 넘겨 본다. 노트가 빈 사람이 두유를 산다.',
+    'Three: groups explain to each other.': '셋: 모둠끼리 서로 설명하기.',
+    'In the last self-study period on Wednesdays, each of the eight groups sends one person to explain the hardest problem of the week. If you cannot explain it, you have not really got it — the whole class agrees this is our most useful lesson.':
+      '수요일 마지막 자습에 여덟 모둠이 한 명씩 나와 이번 주 가장 어려운 문제를 설명한다. 설명하지 못하면 진짜로 이해한 것이 아니다. 학급 모두가 이 수업이 가장 쓸모 있다고 인정한다.',
+    'Swap “I get it” for “I can explain it”.': '「알겠어」를 「설명할 수 있어」로 바꾼다.',
+    'Morning reading starts at 7:20, first period at 8:00. Wednesday’s third afternoon period is group explanation; Friday’s last period is clubs.':
+      '아침 독서는 7:20 시작, 1교시는 8:00. 수요일 오후 3교시는 모둠 설명, 금요일 마지막 교시는 동아리.',
+    'This week’s focus in eight subjects, one reminder from each teacher, and the clumsy methods we worked out ourselves.':
+      '여덟 교과의 이번 주 중점, 선생님의 한마디, 그리고 우리가 직접 찾은 서툰 방법.',
+    'Filter by subject type to see what each lesson covers this week and how to practise it.':
+      '교과 종류로 걸러 이번 주 각 수업이 무엇을 다루고 어떻게 연습할지 본다.',
+    'The loud parts get photographed; the quiet parts get written down.': '떠들썩한 부분은 사진으로, 조용한 부분은 글로 남긴다.',
+    'A term is not long, but long enough to collect days we will keep bringing up later.':
+      '한 학기는 길지 않지만, 나중에 자꾸 꺼낼 날들을 모으기에는 충분하다.',
+    'Not every shot is good, but every shot belongs to a particular day.': '모든 사진이 잘 찍힌 것은 아니지만, 모든 사진은 어떤 구체적인 하루에 해당한다.',
+    'Click any photo to enlarge it; use the arrow keys to browse.': '사진을 클릭하면 커지고, 좌우 방향키로 넘긴다.',
+    'Certificates fade, but they remember a day we really did it.': '상장은 바래지만, 그날 우리가 정말 해냈다는 것을 기억한다.',
+    'Listed by date of award; the full record is in the honours book on the back wall.':
+      '수상 날짜 순으로 배열한다. 전체 명단은 교실 뒤 벽의 명예 책에 있다.',
+    'Not the neatest handwriting — the ones where you can see the thinking.': '글씨가 가장 예쁜 것이 아니라, 생각의 흔적이 보이는 것들.',
+    'School · Class': '학교 · 반', 'School · Year · Class': '학교 · 학년 · 반',
+    'Classroom': '교실', 'Lesson': '수업', 'Sports meet': '운동회', 'Campus': '교내',
+    '01 / Archive': '01 / 아카이브', '02 / Learning': '02 / 배움', '03 / Moments': '03 / 순간', '04 / Album': '04 / 앨범',
+    'Mon': '월', 'Tue': '화', 'Wed': '수', 'Thu': '목', 'Fri': '금', 'Sat': '토', 'Sun': '일'
+  };
+
+  var DICTS = { ja: I18N_JA, ko: I18N_KO };
+  var TITLES = {
+    en: NAMES_EN,
+    ja: { home: 'ホーム', archive: 'アーカイブ', members: 'メンバー', study: '学び', subjects: '学科', moments: '瞬間', gallery: 'ギャラリー', honors: '栄誉' },
+    ko: { home: '홈', archive: '아카이브', members: '멤버', study: '배움', subjects: '교과', moments: '순간', gallery: '갤러리', honors: '명예' }
+  };
+  var LANG_ATTR = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
+  var MOTTO_PREFIX = { en: 'Motto: ', ja: '班訓：', ko: '교훈: ' };
+  var DASH_PREFIX = { en: '— ', ja: '— ', ko: '— ' };
+
   var LANG = 'zh';
-  try { LANG = localStorage.getItem('c17lang') === 'en' ? 'en' : 'zh'; } catch (e) { LANG = 'zh'; }
+  try {
+    var savedLang = localStorage.getItem('c17lang');
+    if (savedLang && LANG_ATTR[savedLang]) LANG = savedLang;
+  } catch (e) { LANG = 'zh'; }
   var zhText = new WeakMap();
   var I18N_NORM = {};
   Object.keys(I18N_EN).forEach(function (k) { I18N_NORM[k.replace(/\s+/g, '')] = I18N_EN[k]; });
 
+  /* 中文原文 → 当前语言：先查英文表，再查日/韩表（它们的键就是英文译文） */
+  function trFixed(key) {
+    var en = I18N_EN[key];
+    if (en === undefined) en = I18N_NORM[key.replace(/\s+/g, '')];
+    if (LANG === 'zh' || en === undefined) return undefined;
+    if (LANG === 'en') return en;
+    var d = DICTS[LANG];
+    return (d && d[en] !== undefined) ? d[en] : en;
+  }
+
   function trData(s) {
     var t = String(s == null ? '' : s).trim();
-    return I18N_DATA[t] || s;
+    if (LANG === 'zh') return s;
+    var en = Object.prototype.hasOwnProperty.call(I18N_DATA, t) ? I18N_DATA[t] : t;
+    if (LANG === 'en') return en;
+    var d = DICTS[LANG];
+    return (d && d[en] !== undefined) ? d[en] : en;
   }
 
   function applyComposed() {
     var p = (SITE && SITE.profile) || {};
-    var en = LANG === 'en';
-    var cls = en ? trData(p.className) : p.className;
+    var zh = LANG === 'zh';
+    var tv = function (v) { return zh ? v : trData(v); };
+    var cls = tv(p.className);
     var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
-    set('brandSub', en ? [p.school, p.subName].filter(Boolean).map(trData).join(' · ')
-                      : [p.school, p.subName].filter(Boolean).join(' · '));
-    set('footerSub', en ? [p.school, p.subName].filter(Boolean).map(trData).join(' · ')
-                        : [p.school, p.subName].filter(Boolean).join(' · '));
-    set('heroEyebrow', en ? [p.school, p.year, p.subName].filter(Boolean).map(trData).join(' · ')
-                        : [p.school, p.year, p.subName].filter(Boolean).join(' · '));
-    set('mottoSig', p.motto ? ((en ? trData(p.mottoSub) : p.mottoSub) + '　|　' + (cls || '')) : '');
-    set('footerMotto', p.motto ? ((en ? 'Motto: ' : '班训：') + (en ? trData(p.motto) : p.motto)) : '');
+    set('brandSub', [p.school, p.subName].filter(Boolean).map(tv).join(' · '));
+    set('footerSub', [p.school, p.subName].filter(Boolean).map(tv).join(' · '));
+    set('heroEyebrow', [p.school, p.year, p.subName].filter(Boolean).map(tv).join(' · '));
+    set('mottoSig', p.motto ? (tv(p.mottoSub) + '　|　' + (cls || '')) : '');
+    set('footerMotto', p.motto ? ((zh ? '班训：' : MOTTO_PREFIX[LANG]) + tv(p.motto)) : '');
     set('footerNote', '© ' + new Date().getFullYear() + ' ' + (cls || '') +
-      (p.footerNote ? ' · ' + (en ? trData(p.footerNote) : p.footerNote) : ''));
+      (p.footerNote ? ' · ' + tv(p.footerNote) : ''));
     var q = p.teacherQuote || {};
-    if (q.from) set('quoteFrom', (en ? '— ' : '—— ') + (en ? trData(q.from) : q.from));
+    if (q.from) set('quoteFrom', (zh ? '—— ' : DASH_PREFIX[LANG]) + tv(q.from));
   }
 
   function applyLang() {
-    var en = LANG === 'en';
+    var translated = LANG !== 'zh';
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentNode;
         if (!p) return NodeFilter.FILTER_REJECT;
         var tag = p.nodeName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'OPTION' || tag === 'TITLE') return NodeFilter.FILTER_REJECT;
+        /* 译成空串的节点（例如数字后面的量词）也要收进来，否则切回中文时回不去 */
+        if (zhText.has(n)) return NodeFilter.FILTER_ACCEPT;
         return (n.nodeValue && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
@@ -1181,33 +1532,38 @@ ul{margin:0;padding:0;list-style:none}
       if (!zhText.has(node)) zhText.set(node, raw);
       base = zhText.get(node);
       key = base.trim();
-      hit = I18N_EN[key] || I18N_NORM[key.replace(/\s+/g, '')];
-      if (!hit && Object.prototype.hasOwnProperty.call(I18N_DATA, key)) hit = I18N_DATA[key];
-      if (en && hit !== undefined) node.nodeValue = base.replace(key, hit);
-      else if (!en) node.nodeValue = base;
+      hit = trFixed(key);
+      if (!hit && Object.prototype.hasOwnProperty.call(I18N_DATA, key)) hit = trData(key);
+      /* 「54 张」这种数字 + 量词的拼串，单独兜一下 */
+      if (hit === undefined) {
+        var m = key.match(/^(\d+)\s*[张枚장]\s*$/);
+        if (m) hit = m[1] + (LANG === 'ja' ? ' 枚' : LANG === 'ko' ? ' 장' : LANG === 'en' ? ' photos' : ' 张');
+      }
+      if (translated && hit !== undefined) node.nodeValue = base.replace(key, hit);
+      else if (!translated) node.nodeValue = base;
     }
     /* 图片说明也跟一下 */
     Array.prototype.forEach.call(document.querySelectorAll('img[alt]'), function (img) {
       if (!img.hasAttribute('data-alt-zh')) img.setAttribute('data-alt-zh', img.getAttribute('alt') || '');
       var a = img.getAttribute('data-alt-zh');
-      var t = I18N_EN[a.trim()];
-      if (!t && Object.prototype.hasOwnProperty.call(I18N_DATA, a.trim())) t = I18N_DATA[a.trim()];
-      img.setAttribute('alt', (en && t !== undefined) ? t : a);
+      var t = trFixed(a.trim());
+      if (!t && Object.prototype.hasOwnProperty.call(I18N_DATA, a.trim())) t = trData(a.trim());
+      img.setAttribute('alt', (translated && t !== undefined) ? t : a);
     });
     document.documentElement.setAttribute('data-lang', LANG);
-    document.documentElement.setAttribute('lang', en ? 'en' : 'zh-CN');
+    document.documentElement.setAttribute('lang', LANG_ATTR[LANG] || 'zh-CN');
     var sel = $('langSel');
     if (sel) sel.value = LANG;
     if (SITE) {
       applyComposed();
-      var n = (en ? trData((SITE.profile || {}).className) : (SITE.profile || {}).className) || '班级主页';
+      var n = trData((SITE.profile || {}).className) || '班级主页';
       var r = currentRoute();
-      document.title = n + ' · ' + (en ? (NAMES_EN[r] || '') : (NAMES[r] || ''));
+      document.title = n + ' · ' + (((LANG === 'zh' ? NAMES : TITLES[LANG]) || {})[r] || '');
     }
   }
 
   function setLang(v) {
-    LANG = v === 'en' ? 'en' : 'zh';
+    LANG = LANG_ATTR[v] ? v : 'zh';
     try { localStorage.setItem('c17lang', LANG); } catch (e) {}
     applyLang();
   }
@@ -1326,7 +1682,7 @@ ul{margin:0;padding:0;list-style:none}
       return n;
     };
     $('statsBox').innerHTML = (d.stats || []).map(function (s) {
-      return '<div class="stat"><b data-count="' + statValue(s) + '">0<i>' +
+      return '<div class="stat"><b><span data-count="' + statValue(s) + '">0</span><i>' +
         esc(s.suffix || '') + '</i></b><span>' + esc(s.label || '') + '</span></div>';
     }).join('') || '<div class="empty">暂未添加数据</div>';
 
@@ -1466,7 +1822,7 @@ ul{margin:0;padding:0;list-style:none}
       { value: (d.timeline || []).length, suffix: '次', label: '活动记录' },
       { value: 100, suffix: '%', label: '全员参与率' }
     ].map(function (s) {
-      return '<div class="stat"><b data-count="' + s.value + '">0<i>' + s.suffix + '</i></b><span>' + s.label + '</span></div>';
+      return '<div class="stat"><b><span data-count="' + s.value + '">0</span><i>' + s.suffix + '</i></b><span>' + s.label + '</span></div>';
     }).join('');
 
     $('collectiveList').innerHTML = col.map(function (h) {
@@ -1556,15 +1912,14 @@ ul{margin:0;padding:0;list-style:none}
       if (node.dataset.done === '1') return;
       node.dataset.done = '1';
       var target = parseInt(node.getAttribute('data-count'), 10) || 0;
-      var suffix = node.querySelector('i') ? node.querySelector('i').outerHTML : '';
       var start = null;
       function step(ts) {
         if (!start) start = ts;
         var p = Math.min(1, (ts - start) / 1100);
-        node.innerHTML = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        node.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(step);
       }
-      node.innerHTML = '0' + suffix;
+      node.textContent = '0';
       requestAnimationFrame(step);
     });
   }
