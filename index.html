@@ -1016,6 +1016,7 @@ ul{margin:0;padding:0;list-style:none}
   var I18N_EN = {
     '站点更新': 'Site update', '这次改了什么': 'What changed',
     '每个新版本只提示一次': 'Shown once per new version', '知道了': 'Got it',
+    '这次更新会一直提示，直到后台关掉': 'Shown on every visit until it is switched off in the admin panel',
     '首页': 'Home', '班级档案': 'Archive', '学习成长': 'Learning', '精彩瞬间': 'Moments',
     '班级成员': 'Members', '学科天地': 'Subjects', '活动掠影': 'Gallery', '荣誉墙': 'Honors',
     '班级相册': 'Album', '班级公告': 'Notices', '班级首页': 'Home',
@@ -1182,6 +1183,7 @@ ul{margin:0;padding:0;list-style:none}
   var I18N_JA = {
     'Site update': 'サイト更新', 'What changed': '今回の変更',
     'Shown once per new version': '新しい版で一度だけ表示', 'Got it': '了解しました',
+    'Shown on every visit until it is switched off in the admin panel': '管理画面で止めるまで毎回表示されます',
     'Home': 'ホーム', 'Archive': 'アーカイブ', 'Learning': '学び', 'Moments': '瞬間',
     'Members': 'メンバー', 'Subjects': '学科', 'Gallery': 'ギャラリー', 'Honors': '栄誉',
     'Album': 'アルバム', 'Notices': 'お知らせ',
@@ -1343,6 +1345,7 @@ ul{margin:0;padding:0;list-style:none}
   var I18N_KO = {
     'Site update': '사이트 업데이트', 'What changed': '이번 변경 내용',
     'Shown once per new version': '새 버전마다 한 번만 표시', 'Got it': '확인',
+    'Shown on every visit until it is switched off in the admin panel': '관리자 화면에서 끄기 전까지 매번 표시됩니다',
     'Home': '홈', 'Archive': '아카이브', 'Learning': '배움', 'Moments': '순간',
     'Members': '멤버', 'Subjects': '교과', 'Gallery': '갤러리', 'Honors': '명예',
     'Album': '앨범', 'Notices': '공지',
@@ -1556,7 +1559,10 @@ ul{margin:0;padding:0;list-style:none}
     if (q.from) set('quoteFrom', (zh ? '—— ' : DASH_PREFIX[LANG]) + tv(q.from));
   }
 
+  var LANG_WATCH = null, LANG_WT = 0;
+
   function applyLang() {
+    if (LANG_WATCH) LANG_WATCH.mute = true;
     var translated = LANG !== 'zh';
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
@@ -1603,6 +1609,20 @@ ul{margin:0;padding:0;list-style:none}
       var r = currentRoute();
       document.title = n + ' · ' + (((LANG === 'zh' ? NAMES : TITLES[LANG]) || {})[r] || '');
     }
+    if (LANG_WATCH) setTimeout(function () { LANG_WATCH.mute = false; }, 0);
+  }
+
+  /* 页面后面还会不断重建节点（换路由、相册轨道、图片加载完），这里兜一层：
+     只要语言不是中文，DOM 一变就补一次翻译，避免「加载完又回中文」 */
+  function startLangWatch() {
+    if (!window.MutationObserver || LANG_WATCH) return;
+    LANG_WATCH = new MutationObserver(function () {
+      if (LANG_WATCH.mute || LANG === 'zh') return;
+      clearTimeout(LANG_WT);
+      LANG_WT = setTimeout(function () { if (LANG !== 'zh') applyLang(); }, 160);
+    });
+    LANG_WATCH.observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('load', function () { if (LANG !== 'zh') applyLang(); });
   }
 
   function setLang(v) {
@@ -2184,6 +2204,7 @@ ul{margin:0;padding:0;list-style:none}
     langSel.addEventListener('change', function () { setLang(langSel.value); });
   }
   applyLang();
+  startLangWatch();
 
   if (!location.hash) {
     try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; }
