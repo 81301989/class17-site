@@ -1870,7 +1870,7 @@ ul{margin:0;padding:0;list-style:none}
     /* 相册 */
     $('galleryGrid').innerHTML = gal.map(function (g, i) {
       return '<figure class="shot' + (i % 4 === 1 ? ' tall' : '') + '" data-full="' + esc(g.img) + '" data-cap="' + esc(g.cap) + '">' +
-        '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '">' +
+        '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async">' +
         '<figcaption><span>' + esc(g.cap) + '</span><em>' + esc(g.date) + '</em></figcaption></figure>';
     }).join('') || '<div class="empty">相册还是空的，去后台上传第一张照片吧。</div>';
     bindGallery();
