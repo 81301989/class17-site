@@ -1558,7 +1558,7 @@ ul{margin:0;padding:0;list-style:none}
     var tip = document.getElementById('bootTip');
     if (tip) { tip.textContent = '数据读取失败'; tip.style.color = '#b04a3c'; }
     document.body.insertAdjacentHTML('afterbegin',
-      '<div style="position:fixed;top:0;left:0;right:0;z-index:200;padding:12px 20px;background:#b04a3c;color:#fff;font-size:13px;">静态版数据读取失败：' + esc(msg) + '</div>');
+      '<div style="position:fixed;top:0;left:0;right:0;z-index:200;padding:12px 20px;background:#b04a3c;color:#fff;font-size:13px;">页面数据读取失败：' + esc(msg) + '</div>');
     render();
     setTimeout(hideBoot, 1400);
   }
