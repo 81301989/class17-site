@@ -164,7 +164,13 @@
   }
  ],
  "works": [],
- "timeline": [],
+ "timeline": [
+  {
+   "date": "2026.10.29",
+   "title": "秋游",
+   "desc": "这是我们上初中以来第一次户外实践活动。"
+  }
+ ],
  "gallery": [
   {
    "img": "uploads/gal-eb58091b13c1d277.jpg",
