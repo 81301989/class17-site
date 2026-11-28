@@ -45,6 +45,12 @@ ul{margin:0;padding:0;list-style:none}
 .brand-text strong{font-family:var(--serif);font-size:19px;letter-spacing:.06em}
 .brand-text small{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
 .nav-desktop{display:flex;align-items:center;gap:6px}
+.lang-box{position:relative;display:flex;align-items:center;margin-left:6px}
+.lang-box select{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:12px;letter-spacing:.06em;
+  color:var(--ink-soft);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:4px;
+  padding:7px 22px 7px 10px;cursor:pointer;transition:.2s;width:104px}
+.lang-box select:hover{color:var(--teal);border-color:rgba(31,74,82,.4)}
+.lang-box::after{content:"⌄";position:absolute;right:9px;top:50%;transform:translateY(-58%);font-size:11px;color:var(--muted);pointer-events:none}
 .nav-item{position:relative}
 .nav-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:4px;font-size:14.5px;color:var(--ink-soft);letter-spacing:.05em;transition:.25s}
 .nav-link:hover{color:var(--teal);background:rgba(31,74,82,.05)}
@@ -374,6 +380,8 @@ ul{margin:0;padding:0;list-style:none}
   .wrap,.hero-inner,.page-hero-inner{padding:0 20px}
   .brand-text small{display:none}
   .brand-text strong{font-size:16px}
+  .lang-box{margin-left:auto}
+  .lang-box select{width:88px;font-size:11px;padding:6px 20px 6px 8px}
   .section{padding:58px 0}
   .hero{min-height:72vh}
   .hero-inner{padding-bottom:56px}
@@ -459,6 +467,13 @@ ul{margin:0;padding:0;list-style:none}
         <div class="submenu"><a href="#/moments">精彩瞬间总览</a><a href="#/gallery">活动掠影</a><a href="#/honors">荣誉墙</a></div>
       </div>
     </nav>
+
+    <div class="lang-box">
+      <select id="langSel" aria-label="语言 / Language" title="语言 / Language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </div>
 
     <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -955,6 +970,119 @@ ul{margin:0;padding:0;list-style:none}
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
+
+  /* ---------- 语言 ----------
+     只翻固定文案（导航、栏目标题、按钮、提示），后台填的正文原样保留。
+     用「整段文字精确匹配」的方式替换，切回中文时按存下的原文还原。 */
+  var I18N_EN = {
+    '首页': 'Home', '班级档案': 'Archive', '学习成长': 'Learning', '精彩瞬间': 'Moments',
+    '班级成员': 'Members', '学科天地': 'Subjects', '活动掠影': 'Gallery', '荣誉墙': 'Honors',
+    '班级相册': 'Album', '班级公告': 'Notices', '班级首页': 'Home',
+    '班级档案总览': 'Archive overview', '学习成长总览': 'Learning overview', '精彩瞬间总览': 'Moments overview',
+    '二级 · 班级档案': 'Archive', '二级 · 学习成长': 'Learning', '二级 · 精彩瞬间': 'Moments',
+    '三级 · 班级成员': 'Members', '三级 · 学科天地': 'Subjects', '三级 · 活动掠影': 'Gallery', '三级 · 荣誉墙': 'Honors',
+    '三个章节，外加一册相册': 'Three chapters and one album',
+    '三个章节，': 'Three chapters,', '外加一册相册': 'and an album',
+    '三个小方法，谁都能上手': 'Three methods, anyone can try',
+    '三个小方法，': 'Three methods,', '谁都能上手': 'anyone can try',
+    '这学期的日子，排成一条线': 'This term, on a timeline',
+    '这学期的日子，': 'This term,', '排成一条线': 'on a timeline',
+    '二级页面': 'Section', '三级页面': 'Sub page',
+    '关于我们': 'About us',
+    '班训、班风与': 'Motto, spirit &',
+    '班级公约': 'Class rules',
+    '班委分工': 'Committee duties',
+    '班主任寄语': 'From the homeroom teacher',
+    '班委成员': 'Committee',
+    '八个学习小组': 'Eight study groups',
+    '科任老师': 'Subject teachers',
+    '三件我们坚持在做的事': 'Three things we keep doing',
+    '每周课表': 'Weekly timetable',
+    '三个小方法，谁都能上手': 'Three methods anyone can use',
+    '本月学习之星': 'Stars of the month',
+    '下一步计划': 'Next steps',
+    '本周学科重点': 'This week by subject',
+    '优秀作品与作业': 'Best work & homework',
+    '这学期的日子，排成一条线': 'This term, on a timeline',
+    '三个被拍下来的瞬间': 'Three moments on camera',
+    '这面墙是怎么满起来的': 'How this wall filled up',
+    '集体荣誉': 'Collective honors',
+    '个人荣誉': 'Individual honors',
+    '班级公告': 'Notices',
+    '本周速览': 'Week at a glance',
+    '本周关键词': 'Keywords this week',
+    '班级照片': 'Class photo',
+    '班训': 'Motto', '班风': 'Spirit', '口号': 'Slogan',
+    '认识我们': 'Meet us', '看活动掠影': 'See the gallery',
+    '进入档案': 'Enter archive', '进入成长': 'Enter learning', '进入瞬间': 'Enter moments',
+    '查看班级成员 →': 'View members →',
+    '活动掠影 →': 'Gallery →', '荣誉墙 →': 'Honors →', '进入学科天地 →': 'Subject focus →',
+    '全部': 'All', '语言': 'Languages', '数理生': 'Sciences', '人文': 'Humanities', '实践': 'Practice',
+    '学科': 'Subject', '教师': 'Teacher', '节次 / 时间': 'Period / Time',
+    '本周重点': 'Focus this week', '老师的一句话': 'Teacher\u2019s note',
+    '页面导航': 'Navigation', '三级页面': 'Sub pages', '更多': 'More', '管理': 'Admin', '管理后台': 'Admin panel',
+    '返回顶部': 'Back to top', '打开菜单': 'Open menu',
+    '正在加载班级内容…': 'Loading class content…',
+    '暂无': 'None yet', '暂无公告': 'No notices yet', '暂无关键词': 'No keywords yet',
+    '暂无集体荣誉': 'No collective honors yet', '暂无个人奖项': 'No individual awards yet',
+    '暂无学科内容': 'No subjects yet', '暂无活动记录': 'No activities yet',
+    '暂无作品': 'No works yet', '暂无班委': 'No committee yet', '暂无小组': 'No groups yet',
+    '暂无方法': 'No methods yet', '暂无内容': 'Nothing yet', '暂未填写': 'Not filled in yet',
+    '暂未排课': 'Timetable empty', '暂未添加数据': 'No figures yet', '还没有照片': 'No photos yet'
+  };
+  var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors' };
+
+  var LANG = 'zh';
+  try { LANG = localStorage.getItem('c17lang') === 'en' ? 'en' : 'zh'; } catch (e) { LANG = 'zh'; }
+  var zhText = new WeakMap();
+  var I18N_NORM = {};
+  Object.keys(I18N_EN).forEach(function (k) { I18N_NORM[k.replace(/\s+/g, '')] = I18N_EN[k]; });
+
+  function applyLang() {
+    var en = LANG === 'en';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'OPTION' || tag === 'TITLE') return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('.stat')) return NodeFilter.FILTER_REJECT;   /* 首页数据条是后台数据，不翻 */
+        return (n.nodeValue && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var node, raw, key, base, hit;
+    while ((node = walker.nextNode())) {
+      raw = node.nodeValue;
+      if (!zhText.has(node)) zhText.set(node, raw);
+      base = zhText.get(node);
+      key = base.trim();
+      hit = I18N_EN[key] || I18N_NORM[key.replace(/\s+/g, '')];
+      if (en && hit) node.nodeValue = base.replace(key, hit);
+      else if (!en) node.nodeValue = base;
+    }
+    /* 图片说明也跟一下 */
+    Array.prototype.forEach.call(document.querySelectorAll('img[alt]'), function (img) {
+      if (!img.hasAttribute('data-alt-zh')) img.setAttribute('data-alt-zh', img.getAttribute('alt') || '');
+      var a = img.getAttribute('data-alt-zh');
+      var t = I18N_EN[a.trim()];
+      img.setAttribute('alt', (en && t) ? t : a);
+    });
+    document.documentElement.setAttribute('data-lang', LANG);
+    document.documentElement.setAttribute('lang', en ? 'en' : 'zh-CN');
+    var sel = $('langSel');
+    if (sel) sel.value = LANG;
+    if (SITE) {
+      var n = (SITE.profile || {}).className || '班级主页';
+      var r = currentRoute();
+      document.title = n + ' · ' + (en ? (NAMES_EN[r] || '') : (NAMES[r] || ''));
+    }
+  }
+
+  function setLang(v) {
+    LANG = v === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('c17lang', LANG); } catch (e) {}
+    applyLang();
+  }
   var SITE = null;
   var PARENT = { members: 'archive', subjects: 'study', gallery: 'moments', honors: 'moments' };
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
@@ -1233,6 +1361,7 @@ ul{margin:0;padding:0;list-style:none}
     document.title = title();
     refreshReveal();
     animateCounters();
+    applyLang();
   }
 
   function renderSubjects(list) {
@@ -1277,6 +1406,7 @@ ul{margin:0;padding:0;list-style:none}
     refreshReveal();
     animateCounters();
     onScroll();
+    applyLang();
   }
 
   /* ---------- 动效 ---------- */
@@ -1519,6 +1649,14 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   window.addEventListener('hashchange', render);
+
+  /* 语言切换 */
+  var langSel = $('langSel');
+  if (langSel) {
+    langSel.value = LANG;
+    langSel.addEventListener('change', function () { setLang(langSel.value); });
+  }
+  applyLang();
 
   if (!location.hash) {
     try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; }
