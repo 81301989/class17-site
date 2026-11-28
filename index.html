@@ -2085,6 +2085,8 @@ ul{margin:0;padding:0;list-style:none}
     if (!ALB.photos.length) return;
     ALB.cycIdx = 0;
     var step = function () {
+      /* 鼠标停在某个小圆上时不要自动切换，否则中间大图会“变成另一张” */
+      if (ALB.paused || ALB.hot) return;
       showLens(ALB.photos[ALB.cycIdx % ALB.photos.length]);
       ALB.cycIdx++;
     };
