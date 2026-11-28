@@ -327,6 +327,29 @@ ul{margin:0;padding:0;list-style:none}
 .lb-prev{left:32px;top:50%;transform:translateY(-50%)}
 .lb-next{right:32px;top:50%;transform:translateY(-50%)}
 
+/* ---------- 更新提示弹窗 ---------- */
+.upanel{position:fixed;inset:0;z-index:145;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(10,28,32,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.35s}
+.upanel.is-open{opacity:1;visibility:visible}
+.ucard{width:min(520px,100%);max-height:min(560px,86vh);overflow:auto;background:var(--paper);border:1px solid var(--line);
+  border-radius:5px;box-shadow:0 26px 64px -22px rgba(12,38,44,.45);padding:28px 28px 22px;transform:translateY(14px);transition:.35s}
+.upanel.is-open .ucard{transform:none}
+.u-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal-light);margin:0}
+.u-title{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--ink);margin:8px 0 6px}
+.u-ver{font-size:12px;letter-spacing:.1em;color:var(--muted);margin:0 0 18px}
+.u-list{list-style:none;margin:0 0 6px;padding:0}
+.u-list li{position:relative;padding:0 0 0 20px;margin:0 0 12px;font-size:14px;line-height:1.85;color:var(--ink-soft)}
+.u-list li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--teal);opacity:.55}
+.u-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.u-note{font-size:11px;color:var(--muted);letter-spacing:.06em;margin:0}
+.u-ok{border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:3px;padding:9px 22px;
+  font-size:13px;letter-spacing:.14em;cursor:pointer;transition:.25s}
+.u-ok:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.u-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border:0;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;border-radius:50%}
+.u-close:hover{background:rgba(31,74,82,.08);color:var(--teal)}
+.ucard{position:relative}
+@media (max-width:640px){.ucard{padding:24px 20px 18px}.u-title{font-size:19px}.u-list li{font-size:13px;line-height:1.8}}
+
 .honor-banner{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
 .honor-banner img{width:100%;height:100%;object-fit:cover;min-height:280px}
 .honor-banner .hb-text{padding:42px}
@@ -963,7 +986,21 @@ ul{margin:0;padding:0;list-style:none}
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
-<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 10, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "manual"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": "uploads/img-7f4d6b3f304a57e2.jpg"}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [], "gallery": [{"img": "uploads/gal-eb58091b13c1d277.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-184c7249f92ef40e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-8b448d70743e622f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bd42b765fc3421ff.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-208e5f8662d67c9c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e003d4d559a39837.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bef0db45ae945c71.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-567b7fc825e6d8bc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9496a7ad20291516.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d7615cbe4b51f0c5.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7dec9858d05153f8.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-311579e963f996c4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2c736b26674577ce.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-87fcf25b9ad2eb40.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-035d9c3ec8f5b242.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a617d8b6ca2f3765.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6b19fa9234bf046e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7bdf7ff8c0a39ec7.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7c158746fcb6583b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9b4bd3c78f63df5d.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4fa493114841559a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2937dd883f34f251.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4bd6142a512cdbf4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9e25f1e39f6021ec.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-79ecff9d5a61e908.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-b90bb3ad5f628a9b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4e165ff8e15270b2.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bb7c2dd3be4f72e0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-83c7daa37ad5047c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-92af0b1181a836cc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-19a7ad148318ff2e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e615f7786f5316af.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-525d32872cd1472f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-17fa3b15aa430e34.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ca340a396e0e60fb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1633d3fd5acf5086.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-22af2ea2edfd0afb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-becb44ec56ad285a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-52dd9f6ee1e9f6c0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-3ffe33a80bfafb3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5e6beb50b0fc3cda.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e1bd303a82dcc775.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d563c38be8e5a950.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c573093a2e77e554.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a4d62e3f31c2694c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-f20846badf23f9a4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-96ebe5afa07a7b8a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-cd87390e27d09963.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-052de28215729156.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6cf6b3fb3ed269f3.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5fd76c682bf27e3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1b310338bbac5eed.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ed4096e4eefe287c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c2ffc0a9a02c46d5.jpg", "cap": "", "date": "10 / 29"}], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 1420, "fadeMs": 500, "tip": "正在加载班级内容…", "mark": "17"}}</script>
+<div class="upanel" id="updatePanel" role="dialog" aria-modal="true" aria-labelledby="upTitle" aria-hidden="true">
+  <div class="ucard">
+    <button class="u-close" id="upClose" aria-label="关闭">✕</button>
+    <p class="u-eyebrow" id="upEyebrow">站点更新</p>
+    <h3 class="u-title" id="upTitle">这次改了什么</h3>
+    <p class="u-ver" id="upVer"></p>
+    <ul class="u-list" id="upList"></ul>
+    <div class="u-actions">
+      <p class="u-note" id="upNote">每个新版本只提示一次</p>
+      <button class="u-ok" id="upOk">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 10, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "manual"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": "uploads/img-7f4d6b3f304a57e2.jpg"}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [], "gallery": [{"img": "uploads/gal-eb58091b13c1d277.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-184c7249f92ef40e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-8b448d70743e622f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bd42b765fc3421ff.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-208e5f8662d67c9c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e003d4d559a39837.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bef0db45ae945c71.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-567b7fc825e6d8bc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9496a7ad20291516.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d7615cbe4b51f0c5.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7dec9858d05153f8.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-311579e963f996c4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2c736b26674577ce.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-87fcf25b9ad2eb40.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-035d9c3ec8f5b242.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a617d8b6ca2f3765.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6b19fa9234bf046e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7bdf7ff8c0a39ec7.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7c158746fcb6583b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9b4bd3c78f63df5d.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4fa493114841559a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2937dd883f34f251.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4bd6142a512cdbf4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9e25f1e39f6021ec.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-79ecff9d5a61e908.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-b90bb3ad5f628a9b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4e165ff8e15270b2.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bb7c2dd3be4f72e0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-83c7daa37ad5047c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-92af0b1181a836cc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-19a7ad148318ff2e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e615f7786f5316af.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-525d32872cd1472f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-17fa3b15aa430e34.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ca340a396e0e60fb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1633d3fd5acf5086.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-22af2ea2edfd0afb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-becb44ec56ad285a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-52dd9f6ee1e9f6c0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-3ffe33a80bfafb3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5e6beb50b0fc3cda.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e1bd303a82dcc775.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d563c38be8e5a950.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c573093a2e77e554.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a4d62e3f31c2694c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-f20846badf23f9a4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-96ebe5afa07a7b8a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-cd87390e27d09963.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-052de28215729156.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6cf6b3fb3ed269f3.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5fd76c682bf27e3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1b310338bbac5eed.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ed4096e4eefe287c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c2ffc0a9a02c46d5.jpg", "cap": "", "date": "10 / 29"}], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 1420, "fadeMs": 500, "tip": "正在加载班级内容…", "mark": "17"}, "updates": {"enabled": true, "ver": "2026.11.28.2", "date": "2026-11-28", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "once", "items": ["界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。", "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。", "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。", "荣誉墙与班级相册的统计已重新校对，展示数据与页面内容保持一致。"], "itemsEn": ["Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.", "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.", "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.", "The statistics on the honors wall and in the class album have been checked again and now match what the pages display."], "itemsJa": ["日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。", "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。", "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。", "栄誉の壁とクラスアルバムの集計を見直し、表示されるデータとページの内容を一致させました。"], "itemsKo": ["일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.", "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.", "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.", "명예의 벽과 학급 앨범의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
 <script>
 (function () {
   'use strict';
@@ -977,6 +1014,8 @@ ul{margin:0;padding:0;list-style:none}
      只翻固定文案（导航、栏目标题、按钮、提示），后台填的正文原样保留。
      用「整段文字精确匹配」的方式替换，切回中文时按存下的原文还原。 */
   var I18N_EN = {
+    '站点更新': 'Site update', '这次改了什么': 'What changed',
+    '每个新版本只提示一次': 'Shown once per new version', '知道了': 'Got it',
     '首页': 'Home', '班级档案': 'Archive', '学习成长': 'Learning', '精彩瞬间': 'Moments',
     '班级成员': 'Members', '学科天地': 'Subjects', '活动掠影': 'Gallery', '荣誉墙': 'Honors',
     '班级相册': 'Album', '班级公告': 'Notices', '班级首页': 'Home',
@@ -1141,6 +1180,8 @@ ul{margin:0;padding:0;list-style:none}
      这两本词典的键是「英文译文」，查法：中文原文 → 英文 → 目标语言。
      英文没翻的条目会回落中文；日韩没翻的条目会回落英文。 */
   var I18N_JA = {
+    'Site update': 'サイト更新', 'What changed': '今回の変更',
+    'Shown once per new version': '新しい版で一度だけ表示', 'Got it': '了解しました',
     'Home': 'ホーム', 'Archive': 'アーカイブ', 'Learning': '学び', 'Moments': '瞬間',
     'Members': 'メンバー', 'Subjects': '学科', 'Gallery': 'ギャラリー', 'Honors': '栄誉',
     'Album': 'アルバム', 'Notices': 'お知らせ',
@@ -1300,6 +1341,8 @@ ul{margin:0;padding:0;list-style:none}
   };
 
   var I18N_KO = {
+    'Site update': '사이트 업데이트', 'What changed': '이번 변경 내용',
+    'Shown once per new version': '새 버전마다 한 번만 표시', 'Got it': '확인',
     'Home': '홈', 'Archive': '아카이브', 'Learning': '배움', 'Moments': '순간',
     'Members': '멤버', 'Subjects': '교과', 'Gallery': '갤러리', 'Honors': '명예',
     'Album': '앨범', 'Notices': '공지',
@@ -1566,6 +1609,7 @@ ul{margin:0;padding:0;list-style:none}
     LANG = LANG_ATTR[v] ? v : 'zh';
     try { localStorage.setItem('c17lang', LANG); } catch (e) {}
     applyLang();
+    if (typeof refreshUpdateOpen === 'function') refreshUpdateOpen();
   }
   var SITE = null;
   var PARENT = { members: 'archive', subjects: 'study', gallery: 'moments', honors: 'moments' };
@@ -2145,6 +2189,79 @@ ul{margin:0;padding:0;list-style:none}
     try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; }
   }
 
+  /* ---------- 更新提示：打开网页时弹一次「这次改了什么」 ---------- */
+  var UPD_KEY = 'c17updateSeen';
+  var LAST_UPD = null;
+
+  function normList(a) {
+    if (Object.prototype.toString.call(a) !== '[object Array]') return [];
+    return a.map(function (x) { return String(x == null ? '' : x).trim(); }).filter(function (x) { return x; });
+  }
+
+  /* 每条改动按当前语言取译文；某条没翻译就回落到中文那一条 */
+  function updList(u) {
+    var zh = normList(u.items);
+    var key = LANG === 'en' ? 'itemsEn' : LANG === 'ja' ? 'itemsJa' : LANG === 'ko' ? 'itemsKo' : '';
+    var tr = key ? normList(u[key]) : [];
+    return zh.map(function (t, i) { return (tr[i] && tr[i].trim()) ? tr[i].trim() : t; });
+  }
+
+  function paintUpdate(u) {
+    var items = updList(u);
+    if (!items.length) return false;
+    var tk = LANG === 'en' ? 'titleEn' : LANG === 'ja' ? 'titleJa' : LANG === 'ko' ? 'titleKo' : '';
+    $('upEyebrow').textContent = u.eyebrow || '站点更新';
+    $('upTitle').textContent = (tk && String(u[tk] == null ? '' : u[tk]).trim()) || u.title || '本次更新内容';
+    $('upVer').textContent = [String(u.ver == null ? '' : u.ver).trim(), String(u.date == null ? '' : u.date).trim()]
+      .filter(function (x) { return x; }).join(' · ');
+    $('upList').innerHTML = items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('upNote').textContent = (u.mode === 'always') ? '这次更新会一直提示，直到后台关掉' : '每个新版本只提示一次';
+    return true;
+  }
+
+  /* 弹窗开着的时候切换语言，正文也跟着换 */
+  function refreshUpdateOpen() {
+    var panel = $('updatePanel');
+    if (!panel || !panel.classList.contains('is-open') || !LAST_UPD) return;
+    paintUpdate(LAST_UPD);
+    if (typeof applyLang === 'function') applyLang();
+  }
+
+  function showUpdate(u) {
+    var panel = $('updatePanel');
+    if (!panel || !u || u.enabled === false) return;
+    var zh = normList(u.items);
+    if (!zh.length) return;
+
+    var once = (u.mode !== 'always');
+    var seenKey = String(u.ver == null ? '' : u.ver).trim() || ('auto:' + zh.join('|'));   /* 没填版本号就用内容当指纹 */
+    if (once) {
+      try { if (localStorage.getItem(UPD_KEY) === seenKey) return; } catch (e) {}
+    }
+
+    LAST_UPD = u;
+    if (!paintUpdate(u)) return;
+
+    panel.classList.add('is-open');
+    panel.setAttribute('aria-hidden', 'false');
+    if (typeof applyLang === 'function') applyLang();
+
+    function close() {
+      panel.classList.remove('is-open');
+      panel.setAttribute('aria-hidden', 'true');
+      if (once) { try { localStorage.setItem(UPD_KEY, seenKey); } catch (e) {} }
+    }
+    $('upOk').onclick = close;
+    $('upClose').onclick = close;
+    panel.onclick = function (e) { if (e.target === panel) close(); };
+    document.addEventListener('keydown', function onKey(e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+        close();
+        document.removeEventListener('keydown', onKey);
+      }
+    });
+  }
+
   var BOOT_FADE = 500;          /* 加载动画淡出时长，后台「加载动画」可调 */
 
   function hideBoot() {
@@ -2170,6 +2287,7 @@ ul{margin:0;padding:0;list-style:none}
     var hold = (typeof ba.minMs === 'number' && ba.minMs >= 0) ? ba.minMs : 1420;
     if (ba.enabled === false) hold = 0;
     setTimeout(hideBoot, hold);
+    setTimeout(function () { showUpdate(siteData.updates); }, hold + 260);
   }
 
   function snapshot() {
