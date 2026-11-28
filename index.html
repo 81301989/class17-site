@@ -1032,11 +1032,137 @@ ul{margin:0;padding:0;list-style:none}
   };
   var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors' };
 
+  /* 后台填的正文：按原文逐条给英文，改过原文的条目会退回中文显示 */
+  var I18N_DATA = {
+    '五十个名字，一屋子光。': 'Fifty names, one room full of light.',
+    '我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。': 'We read under the ginkgo trees, run on the track, and turn every ordinary day into one worth remembering.',
+    '以梦为马，不负韶华': 'Dreams as our steed, youth never wasted',
+    '向上 · 向善 · 向远方': 'Aim high · Be kind · Look far',
+    '十七同心，星火成炬': 'Seventeen as one, sparks into a torch',
+    '关于17班': 'About Class 17',
+    '我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。':
+      'We are not a class that sits in total silence. Between lessons someone argues about the auxiliary line in a geometry problem; before nap time someone rushes to share a passage they read last night. We believe the best sound in a classroom is someone speaking carefully — and someone listening just as carefully.',
+    '上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。': 'Be back in your seat three minutes before the bell; books, pencil case and notebook lined up neatly.',
+    '发言先举手，别人说的时候不打断，有不同意见等他说完。': 'Raise your hand before speaking; never interrupt, and wait until they finish if you disagree.',
+    '作业当天清，错题当天改；不会的题，先问同学再问老师。': 'Homework finished the same day, mistakes corrected the same day; stuck on a problem, ask a classmate first, then the teacher.',
+    '教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。': 'No scraps of paper left behind, push your chair back when you leave, wipe the blackboard tray once a day.',
+    '同学有困难先伸手，解决不了再报告老师，不围观、不取笑。': 'Help a classmate first when they are stuck; if you cannot solve it, tell the teacher — never crowd around or laugh.',
+    '班长': 'Class monitor', '副班长': 'Vice monitor', '学习委员': 'Study officer', '纪律委员': 'Discipline officer',
+    '生活委员': 'Life officer', '体育委员': 'Sports officer', '文艺委员': 'Arts officer', '宣传委员': 'Publicity officer',
+    '：统筹班级事务，每周五主持班委会复盘。': ': runs class affairs and chairs the Friday committee review.',
+    '：协助班长，负责考勤与请假登记。': ': assists the monitor, keeps attendance and leave records.',
+    '：收发作业、统计错题本、组织小组互助。': ': collects homework, tracks the mistake notebook, organises group peer help.',
+    '：课堂纪律记录，只记录不告状，先提醒再上报。': ': records classroom discipline — records only, never tells tales; a reminder first, a report only if needed.',
+    '：班费、饮水、卫生与图书角管理。': ': class funds, drinking water, cleaning and the book corner.',
+    '：集合整队、运动会报名与器材借还。': ': lines everyone up, handles sports-meet entries and equipment.',
+    '：班歌、汇演节目与教室布置。': ': class song, show programmes and classroom decoration.',
+    '：黑板报、班级相册与这个网页的内容更新。': ': blackboard posters, the class album and updating this site.',
+    '「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」':
+      '“I care less about the score on your first test than about whether, a term from now, you are more willing to say what you think in class.”',
+    '全班同学': 'Classmates', '学习小组': 'Study groups', '科任老师': 'Subject teachers', '集体与个人荣誉': 'Honors',
+    '集体荣誉': 'Collective honors', '个人奖项': 'Individual awards', '活动记录': 'Activities', '全员参与率': 'Participation',
+    '人': '', '组': '', '位': '', '项': '', '次': '',
+    '值日班长': 'Monitor on duty',
+    '王思懿': 'Wang Siyi', '劳动委员': 'Labor officer', '七17': 'Class 17',
+    '热爱劳动，才能做好一个真正的劳动委员。': 'Only someone who genuinely likes the work can do this job properly.',
+    '三色笔记法': 'Three-colour notes',
+    '黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。':
+      'Black for the framework of knowledge, blue for the examples the teacher adds, red only for “the bit I never expected”. When revising, read the red first — that is your blind spot.',
+    '20 分钟专注块': 'The 20-minute focus block',
+    '手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。':
+      'Phone far away, timer set for 20 minutes on one thing only, then a 3-minute break. Four blocks make 80 minutes — better than two hours of grinding.',
+    '讲给别人听': 'Explain it to someone',
+    '合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。':
+      'Close the book and write it out once, then explain it to a person. Where you get stuck is exactly what you have not really understood.',
+    '12 月：启动「师徒结对」，每组两对，一带一。': 'December: start “mentor pairs” — two pairs per group, one guiding one.',
+    '12 月：建立班级共享错题库，按学科分类。': 'December: build a shared class mistake bank, sorted by subject.',
+    '1 月：期末复习周，每天一节「自由提问课」。': 'January: finals week, one “ask anything” lesson every day.',
+    '语文': 'Chinese', '龚老师': 'Ms. Gong',
+    '《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。':
+      'Paired reading of “The Walk” and “Autumn Remembered”, learning to write deep feeling through small events; 20 classical function words to pass.',
+    '「写作文别急着抒情，先把那天下午的光线写清楚。」': '“Don’t rush to pour on emotion in an essay — first describe the light that afternoon.”',
+    '所有的荣誉都会在后黑板旁边。': 'Every honour ends up beside the back blackboard.',
+    '冬运会团体奖': 'Winter sports meet — team award', '校级': 'School level',
+    '把想做的事写下来，把写下来的事做出来。青春不是用来等待的，是用来奔跑的。':
+      'Write down what you mean to do, then do what you wrote. Youth is not for waiting; it is for running.',
+    '向上是成绩与能力，向善是对待同学的方式，向远方是别忘了自己想去哪里。':
+      'Aiming high is about marks and ability; being kind is how you treat classmates; looking far means never forgetting where you want to go.',
+    '运动会入场式上喊得最响的一句。': 'The loudest line we shout at the sports-meet parade.',
+    'CLASS MOTTO · 班训': 'CLASS MOTTO',
+    '红色为语文、数学、英语主科时段，金色为体艺课程。课表随月考与活动周微调，以班级公告栏为准。':
+      'Red marks the main subjects — Chinese, maths, English; gold marks arts and PE. The timetable shifts with exam weeks; the class notice board is the final word.',
+    '相册还是空的，去后台上传第一张照片吧。': 'The album is empty — upload the first photo from the admin page.',
+    '本网页由孙浩城所作': 'Made by Sun Haocheng',
+    '无锡市天一实验学校': 'Wuxi Tianyi Experimental School',
+    '初一（17）班': 'Grade 7, Class 17', '2026级': 'Class of 2026',
+    '七17班网页': 'Class 17 Site', '七17班': 'Class 17',
+    /* 页面导语与正文段落 */
+    '从课桌上的笔记，到操场上的呐喊——最后那一格，装着几十张照片。': 'From notes on the desk to shouts on the field — the last panel holds dozens of photographs.',
+    '班训、班委与公约。先认识这间教室里的人，再谈我们要去的地方。': 'Motto, committee, rules. Meet the people in this room first, then where we mean to go.',
+    '一张课表、三种方法、八门学科的本周重点，把分数背后的东西真正学会。': 'A timetable, three methods and this week’s focus in eight subjects — learning what is behind the marks.',
+    '运动会、读书会、义卖与荣誉墙。那些热闹的、明亮的、被反复提起的时刻。': 'Sports meet, reading nights, the charity sale and the honours wall — the loud, bright moments we keep retelling.',
+    '照片自己绕着圈慢慢转，像表盘上的小图标。鼠标挪上去会停住并放大，滚一下滚轮直接进相册。': 'The photos drift slowly in a circle like small dial markers. Hover and they pause and grow; scroll once to enter the album.',
+    '一间教室要先有名字、有约定、有分工，才慢慢长出它自己的性格。': 'A classroom needs a name, some agreements and a division of work before it grows a character of its own.',
+    '三句话定方向，六条约定管日常。公约是开学第二周全班投票定下的，每人签了名。': 'Three lines set the direction, six rules run the day. The rules were voted on in week two, and everyone signed.',
+    '四十六个人，八个小组，十一位老师。名字后面，是各自的性格与位置。': 'Forty-six people, eight groups, eleven teachers. Behind each name, a temperament and a place.',
+    '八个岗位，八个人。他们不是「管人的」，是先把事情做好的那几个。': 'Eight posts, eight people. They are not there to manage anyone — they are the ones who get things done first.',
+    '按性格和学科长短处混编。小组不比分，只比「这周谁把谁讲明白了」。': 'Groups are mixed by temperament and by strengths across subjects. They compete on one thing only: who explained what to whom this week.',
+    '分数是结果，方法才是能带走的东西。这一页记录我们怎么学。': 'Marks are the result; methods are what you take with you. This page records how we learn.',
+    '开学第一个月，班里最常听见的一句话是「这题我会，就是写不对」。于是我们把学习这件事拆成了三件可执行的小事。': 'In the first month the line we heard most was “I get it, I just can’t write it down”. So we broke learning into three things we can actually do.',
+    '一是每天一个小目标。': 'One: a small goal every day.',
+    '早读前在便利贴上写一句今天必须完成的事，贴在自己桌角。放学前撕掉，完成就打勾，没完成就写一句原因——不追究，只记录。': 'Before morning reading, write one thing you must finish today on a sticky note and put it on your desk corner. Tear it off before school ends: tick it if done, or write one line on why not — no blame, just a record.',
+    '二是错题必须过第二遍。': 'Two: every mistake gets a second pass.',
+    '错题本不抄题，只写三行：错在哪、为什么错、下次怎么防。每周五班委会抽十分钟互相翻一遍，谁的本子空了，谁请喝豆奶。': 'The mistake book holds no copied questions, only three lines: where it went wrong, why, and how to avoid it next time. Every Friday the committee spends ten minutes flipping through each other’s books — whoever’s book is empty buys the soy milk.',
+    '三是小组互讲。': 'Three: groups explain to each other.',
+    '每周三最后一节自习，八个小组各派一人讲一道本周最难的题。讲不明白，说明还没真懂——这是全班公认最有效的一节课。': 'In the last self-study period on Wednesdays, each of the eight groups sends one person to explain the hardest problem of the week. If you cannot explain it, you have not really got it — the whole class agrees this is our most useful lesson.',
+    '把「我懂了」，换成「我能讲清楚」。': 'Swap “I get it” for “I can explain it”.',
+    '早读 7:20 开始，第一节 8:00。周三下午第三节为小组互讲，周五最后一节为社团活动。': 'Morning reading starts at 7:20, first period at 8:00. Wednesday’s third afternoon period is group explanation; Friday’s last period is clubs.',
+    '八门学科的本周重点、老师的一句提醒，还有我们自己摸索出来的笨办法。': 'This week’s focus in eight subjects, one reminder from each teacher, and the clumsy methods we worked out ourselves.',
+    '按学科类别筛选，看看这一周每门课在讲什么、该怎么练。': 'Filter by subject type to see what each lesson covers this week and how to practise it.',
+    '热闹的部分被拍下来，安静的部分被写下来。': 'The loud parts get photographed; the quiet parts get written down.',
+    '一个学期不长，但足够攒下一些以后会反复提起的日子。': 'A term is not long, but long enough to collect days we will keep bringing up later.',
+    '不是每张都拍得好，但每张都对应一个具体的日子。': 'Not every shot is good, but every shot belongs to a particular day.',
+    '点击任意一张照片可以放大，用左右方向键翻阅。': 'Click any photo to enlarge it; use the arrow keys to browse.',
+    '奖状会褪色，但它记着某一天我们确实做到过。': 'Certificates fade, but they remember a day we really did it.',
+    '名单按获奖时间排列，完整名单见教室后墙荣誉册。': 'Listed by date of award; the full record is in the honours book on the back wall.',
+    '不是「字写得最漂亮」的，是「看得见思考痕迹」的那几份。': 'Not the neatest handwriting — the ones where you can see the thinking.',
+    '学校 · 班级': 'School · Class', '学校 · 年级 · 班级': 'School · Year · Class',
+    '教室': 'Classroom', '课堂': 'Lesson', '运动会': 'Sports meet', '校园': 'Campus', '张': '',
+    '档案': 'Archive', '成长': 'Learning', '瞬间': 'Moments', '相册': 'Album',
+    '星期一': 'Mon', '星期二': 'Tue', '星期三': 'Wed', '星期四': 'Thu', '星期五': 'Fri',
+    '星期六': 'Sat', '星期日': 'Sun', '星期天': 'Sun',
+    '进入相册': 'Enter album'
+  };
+
   var LANG = 'zh';
   try { LANG = localStorage.getItem('c17lang') === 'en' ? 'en' : 'zh'; } catch (e) { LANG = 'zh'; }
   var zhText = new WeakMap();
   var I18N_NORM = {};
   Object.keys(I18N_EN).forEach(function (k) { I18N_NORM[k.replace(/\s+/g, '')] = I18N_EN[k]; });
+
+  function trData(s) {
+    var t = String(s == null ? '' : s).trim();
+    return I18N_DATA[t] || s;
+  }
+
+  function applyComposed() {
+    var p = (SITE && SITE.profile) || {};
+    var en = LANG === 'en';
+    var cls = en ? trData(p.className) : p.className;
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('brandSub', en ? [p.school, p.subName].filter(Boolean).map(trData).join(' · ')
+                      : [p.school, p.subName].filter(Boolean).join(' · '));
+    set('footerSub', en ? [p.school, p.subName].filter(Boolean).map(trData).join(' · ')
+                        : [p.school, p.subName].filter(Boolean).join(' · '));
+    set('heroEyebrow', en ? [p.school, p.year, p.subName].filter(Boolean).map(trData).join(' · ')
+                        : [p.school, p.year, p.subName].filter(Boolean).join(' · '));
+    set('mottoSig', p.motto ? ((en ? trData(p.mottoSub) : p.mottoSub) + '　|　' + (cls || '')) : '');
+    set('footerMotto', p.motto ? ((en ? 'Motto: ' : '班训：') + (en ? trData(p.motto) : p.motto)) : '');
+    set('footerNote', '© ' + new Date().getFullYear() + ' ' + (cls || '') +
+      (p.footerNote ? ' · ' + (en ? trData(p.footerNote) : p.footerNote) : ''));
+    var q = p.teacherQuote || {};
+    if (q.from) set('quoteFrom', (en ? '— ' : '—— ') + (en ? trData(q.from) : q.from));
+  }
 
   function applyLang() {
     var en = LANG === 'en';
@@ -1046,7 +1172,6 @@ ul{margin:0;padding:0;list-style:none}
         if (!p) return NodeFilter.FILTER_REJECT;
         var tag = p.nodeName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'OPTION' || tag === 'TITLE') return NodeFilter.FILTER_REJECT;
-        if (p.closest && p.closest('.stat')) return NodeFilter.FILTER_REJECT;   /* 首页数据条是后台数据，不翻 */
         return (n.nodeValue && n.nodeValue.trim()) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
@@ -1057,7 +1182,8 @@ ul{margin:0;padding:0;list-style:none}
       base = zhText.get(node);
       key = base.trim();
       hit = I18N_EN[key] || I18N_NORM[key.replace(/\s+/g, '')];
-      if (en && hit) node.nodeValue = base.replace(key, hit);
+      if (!hit && Object.prototype.hasOwnProperty.call(I18N_DATA, key)) hit = I18N_DATA[key];
+      if (en && hit !== undefined) node.nodeValue = base.replace(key, hit);
       else if (!en) node.nodeValue = base;
     }
     /* 图片说明也跟一下 */
@@ -1065,14 +1191,16 @@ ul{margin:0;padding:0;list-style:none}
       if (!img.hasAttribute('data-alt-zh')) img.setAttribute('data-alt-zh', img.getAttribute('alt') || '');
       var a = img.getAttribute('data-alt-zh');
       var t = I18N_EN[a.trim()];
-      img.setAttribute('alt', (en && t) ? t : a);
+      if (!t && Object.prototype.hasOwnProperty.call(I18N_DATA, a.trim())) t = I18N_DATA[a.trim()];
+      img.setAttribute('alt', (en && t !== undefined) ? t : a);
     });
     document.documentElement.setAttribute('data-lang', LANG);
     document.documentElement.setAttribute('lang', en ? 'en' : 'zh-CN');
     var sel = $('langSel');
     if (sel) sel.value = LANG;
     if (SITE) {
-      var n = (SITE.profile || {}).className || '班级主页';
+      applyComposed();
+      var n = (en ? trData((SITE.profile || {}).className) : (SITE.profile || {}).className) || '班级主页';
       var r = currentRoute();
       document.title = n + ' · ' + (en ? (NAMES_EN[r] || '') : (NAMES[r] || ''));
     }
