@@ -1,1 +1,0 @@
-class17 static site

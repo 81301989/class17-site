@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>班级主页</title>
+<meta name="description" content="班级主页：班级档案、学习成长、精彩瞬间与荣誉墙。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1c2b2d;--ink-soft:#415556;--muted:#71817f;
+  --teal:#1f4a52;--teal-deep:#123840;--teal-light:#2f6b72;
+  --gold:#bf8a3c;--gold-soft:#e3cfae;--clay:#b04a3c;
+  --cream:#faf7f0;--paper:#fffdf8;--line:rgba(28,43,45,.13);
+  --shadow:0 18px 44px -28px rgba(18,56,64,.55);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --nav-h:70px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding-top:var(--nav-h);
+  font-family:var(--sans);font-weight:400;color:var(--ink);
+  background:var(--cream);
+  background-image:radial-gradient(circle at 12% 18%,rgba(191,138,60,.07),transparent 42%),
+                    radial-gradient(circle at 88% 62%,rgba(31,74,82,.06),transparent 46%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.75;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.28;margin:0;letter-spacing:.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 32px}
+
+/* 顶部 */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120}
+.scroll-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--clay));transition:width .1s linear}
+.site-header{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:rgba(250,247,240,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{height:100%;width:min(1280px,100%);margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid rgba(31,74,82,.18);background:#fff}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-family:var(--serif);font-size:19px;letter-spacing:.06em}
+.brand-text small{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.nav-desktop{display:flex;align-items:center;gap:6px}
+.nav-item{position:relative}
+.nav-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:4px;font-size:14.5px;color:var(--ink-soft);letter-spacing:.05em;transition:.25s}
+.nav-link:hover{color:var(--teal);background:rgba(31,74,82,.05)}
+.nav-link.is-current{color:var(--teal-deep);font-weight:500}
+.nav-link.is-current::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:1px;background:var(--gold)}
+.nav-link .caret{width:6px;height:6px;border-right:1px solid var(--muted);border-bottom:1px solid var(--muted);transform:rotate(45deg);margin-top:-4px}
+.submenu{position:absolute;top:calc(100% - 2px);left:0;min-width:172px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.22s}
+.nav-item:hover .submenu,.nav-item:focus-within .submenu{opacity:1;visibility:visible;transform:translateY(0)}
+.submenu a{display:block;padding:9px 12px;font-size:13.5px;color:var(--ink-soft);border-radius:4px}
+.submenu a:hover{background:rgba(31,74,82,.06);color:var(--teal-deep)}
+.submenu a.is-current{color:var(--clay)}
+.nav-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:4px;background:transparent;cursor:pointer;padding:0;position:relative}
+.nav-toggle span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ink);transition:.28s}
+.nav-toggle span:nth-child(1){top:15px}
+.nav-toggle span:nth-child(2){top:20.5px}
+.nav-toggle span:nth-child(3){top:26px}
+.nav-toggle.is-open span:nth-child(1){top:20.5px;transform:rotate(45deg)}
+.nav-toggle.is-open span:nth-child(2){opacity:0}
+.nav-toggle.is-open span:nth-child(3){top:20.5px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:var(--nav-h) 0 0 auto;width:min(320px,84vw);z-index:99;background:var(--paper);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .32s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:18px 22px 40px}
+.drawer.is-open{transform:translateX(0)}
+.drawer-group{margin-bottom:18px}
+.drawer-group>p{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.drawer a{display:block;padding:11px 4px;font-size:14.5px;color:var(--ink-soft);border-bottom:1px solid rgba(28,43,45,.06)}
+.drawer a.is-current{color:var(--clay);font-weight:500}
+.drawer-mask{position:fixed;inset:var(--nav-h) 0 0 0;background:rgba(18,56,64,.32);z-index:98;opacity:0;visibility:hidden;transition:.3s}
+.drawer-mask.is-open{opacity:1;visibility:visible}
+
+/* 视图 */
+.view{display:none}
+.view.is-active{display:block;animation:viewIn .5s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+.hero-slides{position:absolute;inset:0;overflow:hidden;background:#0e2b30}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;
+  opacity:0;transition:opacity 1.5s ease;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform,opacity}
+.hero-slide.is-on{opacity:1}
+.hero-dots{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:9px;z-index:3}
+.hero-dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.32);cursor:pointer;transition:.3s}
+.hero-dots i.is-on{background:rgba(255,255,255,.92)}
+
+/* 页面切换时的顶部进度条 */
+.route-load{position:fixed;left:0;top:0;height:2px;width:100%;z-index:125;pointer-events:none;overflow:hidden}
+.route-load i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal-light));
+  box-shadow:0 0 10px rgba(31,74,82,.4)}
+.route-load.run i{animation:routeSweep .6s cubic-bezier(.3,.9,.3,1) forwards}
+@keyframes routeSweep{0%{width:0;opacity:1}70%{width:88%}100%{width:100%;opacity:0}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(100deg,rgba(8,26,30,.62) 0%,rgba(8,26,30,.34) 46%,rgba(8,26,30,.06) 78%),
+  linear-gradient(180deg,rgba(10,32,36,.30) 0%,rgba(10,32,36,.04) 32%,rgba(10,32,36,.58) 76%,rgba(10,32,36,.84) 100%)}
+.hero-inner{position:relative;z-index:2;width:min(1180px,100%);margin:0 auto;padding:0 32px 84px}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;color:#f0e3cd;margin-bottom:22px}
+.hero-eyebrow::before{content:"";width:34px;height:1px;background:var(--gold-soft)}
+.hero h1{font-size:clamp(40px,6.2vw,74px);letter-spacing:.06em;text-shadow:0 8px 30px rgba(0,0,0,.28)}
+.hero-sub{margin-top:18px;font-family:var(--serif);font-size:clamp(17px,2vw,21px);color:#f4ecde;letter-spacing:.06em}
+.hero-desc{margin-top:16px;max-width:560px;font-size:14.5px;color:rgba(255,255,255,.86);font-weight:300}
+.hero-actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:3px;font-size:14px;letter-spacing:.1em;transition:.28s;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#a9762c);color:#fff;box-shadow:0 14px 28px -16px rgba(191,138,60,.9)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(191,138,60,.95)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+/* 区块 */
+.section{padding:88px 0}
+.section.tight{padding:64px 0}
+.section-head{max-width:720px;margin-bottom:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.24em;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.section-head h2{font-size:clamp(26px,3.2vw,34px)}
+.section-head h2 em{font-style:normal;color:var(--teal);position:relative}
+.section-lead{margin-top:16px;font-size:14.5px;color:var(--ink-soft);font-weight:300;max-width:640px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:30px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);color:var(--teal);line-height:1.1;letter-spacing:.02em}
+.stat b i{font-style:normal;font-size:14px;color:var(--muted);margin-left:4px;letter-spacing:.1em}
+.stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+
+.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.entry-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:.4s cubic-bezier(.2,.7,.3,1);position:relative}
+.entry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(191,138,60,.4)}
+.entry-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e4d8}
+.entry-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.entry-card:hover .entry-media img{transform:scale(1.055)}
+.entry-num{position:absolute;top:14px;left:16px;font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:#fff;background:rgba(18,56,64,.55);padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:2px}
+.entry-body{padding:26px 26px 30px;display:flex;flex-direction:column;flex:1}
+.entry-body h3{font-size:20px;letter-spacing:.06em}
+.entry-body p{margin-top:12px;font-size:13.5px;color:var(--ink-soft);font-weight:300;flex:1}
+.entry-more{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;color:var(--teal)}
+.entry-more::after{content:"";width:16px;height:1px;background:var(--gold);transition:width .3s}
+.entry-card:hover .entry-more::after{width:30px}
+
+.split{display:grid;grid-template-columns:1.35fr .95fr;gap:52px;align-items:start}
+.notice-list{border-top:1px solid var(--line)}
+.notice{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.notice-date{flex:0 0 62px;font-family:var(--serif);text-align:center;color:var(--teal);line-height:1.15}
+.notice-date b{display:block;font-size:24px}
+.notice-date span{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.notice-main{flex:1}
+.notice-main h4{font-size:15.5px;font-weight:500;letter-spacing:.02em}
+.notice-main p{margin-top:6px;font-size:13px;color:var(--muted);font-weight:300}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--clay);border:1px solid rgba(176,74,60,.3);padding:1px 8px;border-radius:2px;background:rgba(176,74,60,.04);white-space:nowrap}
+.tag.teal{color:var(--teal);border-color:rgba(31,74,82,.3);background:rgba(31,74,82,.05)}
+.side-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px}
+.side-card+.side-card{margin-top:22px}
+.side-card h4{font-size:15px;letter-spacing:.1em;margin-bottom:16px}
+.side-card .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(28,43,45,.1);font-size:13px}
+.side-card .row:last-child{border-bottom:0}
+.side-card .row span{color:var(--muted)}
+.chip-set{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink-soft);background:rgba(255,255,255,.5)}
+
+.motto-band{background:linear-gradient(120deg,var(--teal-deep),var(--teal) 62%,#2a6570);color:#fff;padding:74px 0;position:relative;overflow:hidden}
+.motto-band::before{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border:1px solid rgba(255,255,255,.16);border-radius:50%}
+.motto-band::after{content:"";position:absolute;right:60px;bottom:-120px;width:220px;height:220px;border:1px solid rgba(191,138,60,.3);border-radius:50%}
+.motto-band .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.motto-band p.small{font-size:11.5px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:20px}
+.motto-band h2{font-size:clamp(26px,4vw,40px);letter-spacing:.16em}
+.motto-band .sig{margin-top:20px;font-size:12.5px;letter-spacing:.2em;color:rgba(255,255,255,.66)}
+
+/* 二级页头 */
+.page-hero{position:relative;min-height:min(46vh,420px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.page-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,32,36,.3),rgba(10,32,36,.72))}
+.page-hero.plain{background:linear-gradient(120deg,var(--teal-deep),#22555e 60%,#2d6a70)}
+.page-hero.plain::after{background:linear-gradient(180deg,rgba(10,32,36,.12),rgba(10,32,36,.42))}
+.page-hero-inner{position:relative;z-index:2;width:min(1180px,100%);margin:0 auto;padding:0 32px 56px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:rgba(255,255,255,.72);letter-spacing:.06em;margin-bottom:22px}
+.crumbs a{border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
+.crumbs a:hover{color:#fff;border-color:#fff}
+.crumbs em{font-style:normal;color:var(--gold-soft)}
+.page-hero h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:.08em}
+.page-hero .lead{margin-top:16px;max-width:640px;font-size:14px;color:rgba(255,255,255,.85);font-weight:300}
+.page-level{position:absolute;top:28px;right:32px;z-index:3;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:2px}
+
+/* 内容 */
+.article{display:grid;grid-template-columns:.9fr 1.5fr;gap:56px;align-items:start}
+.article h2{font-size:26px;letter-spacing:.06em}
+.article .body p{font-size:14.5px;color:var(--ink-soft);font-weight:300;margin-bottom:18px}
+.article .body p.lead{font-size:15.5px;color:var(--ink);font-weight:400}
+.drop::first-letter{float:left;font-family:var(--serif);font-size:52px;line-height:.9;padding:6px 12px 0 0;color:var(--teal)}
+.pull{margin:34px 0;padding-left:22px;border-left:2px solid var(--gold);font-family:var(--serif);font-size:17px;color:var(--teal);line-height:1.7}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px;transition:.35s}
+.card:hover{box-shadow:var(--shadow);border-color:rgba(191,138,60,.35);transform:translateY(-3px)}
+.card h3{font-size:19px;letter-spacing:.05em}
+.card h3 .idx{font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.14em;margin-right:8px}
+.card p{margin-top:12px;font-size:13.5px;color:var(--ink-soft);font-weight:300}
+.card ul{margin-top:14px}
+.card li{position:relative;padding-left:16px;font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold-soft)}
+
+.emblem-block{display:grid;grid-template-columns:300px 1fr;gap:46px;align-items:center}
+.emblem-img{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:50%;padding:18px;box-shadow:0 24px 50px -34px rgba(18,56,64,.7)}
+.emblem-img img{border-radius:50%;aspect-ratio:1/1;object-fit:cover;width:100%}
+.emblem-notes li{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:15px 0;border-bottom:1px dashed rgba(28,43,45,.12);font-size:13.5px}
+.emblem-notes li:last-child{border-bottom:0}
+.emblem-notes b{font-family:var(--serif);color:var(--teal);letter-spacing:.06em}
+.emblem-notes span{color:var(--ink-soft);font-weight:300}
+
+.member-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.member{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 22px;text-align:center;transition:.35s}
+.member:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.avatar{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;color:#fff;letter-spacing:.08em;background:linear-gradient(135deg,var(--teal),var(--teal-light));box-shadow:0 10px 22px -14px rgba(18,56,64,.9)}
+.member:nth-child(3n) .avatar{background:linear-gradient(135deg,#a9762c,var(--gold))}
+.member:nth-child(3n+1) .avatar{background:linear-gradient(135deg,#8f4438,var(--clay))}
+.avatar.has-photo{overflow:hidden;padding:0;background:#e9e3d6}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.member h4{font-size:16px;letter-spacing:.08em}
+.member .role{margin-top:6px;font-size:11.5px;letter-spacing:.16em;color:var(--gold)}
+.member p{margin-top:12px;font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.7}
+
+.group-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:24px;transition:.35s;position:relative;overflow:hidden}
+.group-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.group-card::after{content:"";position:absolute;right:-26px;bottom:-26px;width:76px;height:76px;border:1px solid rgba(191,138,60,.22);border-radius:50%}
+.group-card .g-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.group-card h4{font-size:17px;letter-spacing:.08em}
+.group-card .g-num{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.12em;white-space:nowrap}
+.group-card .g-motto{margin-top:12px;font-family:var(--serif);font-size:13.5px;color:var(--teal);line-height:1.7}
+.group-card .g-meta{margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+.teacher-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--paper)}
+.teacher-table th,.teacher-table td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.teacher-table thead th{background:rgba(31,74,82,.055);font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:500}
+.teacher-table td:first-child,.teacher-table td:nth-child(3){color:var(--teal);font-family:var(--serif);letter-spacing:.06em;width:110px}
+.teacher-table tr:hover td{background:rgba(191,138,60,.045)}
+
+.timetable-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.timetable{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+.timetable th,.timetable td{padding:12px 10px;text-align:center;border-bottom:1px solid rgba(28,43,45,.08);border-right:1px solid rgba(28,43,45,.05)}
+.timetable thead th{background:var(--teal);color:#fff;font-weight:400;letter-spacing:.1em;font-size:12.5px}
+.timetable thead th:first-child{background:var(--teal-deep)}
+.timetable tbody th{background:rgba(31,74,82,.05);font-family:var(--serif);font-weight:500;color:var(--teal);width:92px}
+.timetable tbody th small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);letter-spacing:.04em;font-weight:300}
+.timetable td.is-core{color:var(--clay);font-weight:500}
+.timetable td.is-art{color:var(--gold)}
+.timetable tbody tr:last-child th,.timetable tbody tr:last-child td{border-bottom:0}
+
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter-btn{padding:8px 18px;border:1px solid var(--line);background:var(--paper);border-radius:20px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;transition:.25s;font-family:var(--sans);letter-spacing:.08em}
+.filter-btn:hover{border-color:var(--gold);color:var(--teal)}
+.filter-btn.is-active{background:var(--teal);border-color:var(--teal);color:#fff}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.subject{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px;transition:.35s;display:flex;flex-direction:column;gap:14px}
+.subject:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.subject-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.subject-top h3{font-size:22px;letter-spacing:.1em}
+.subject-top .s-mark{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;color:#fff;background:var(--teal);letter-spacing:.04em}
+.subject .s-teacher{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.subject .s-block{border-top:1px dashed rgba(28,43,45,.12);padding-top:14px}
+.subject .s-block b{display:block;font-size:11px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;font-weight:500}
+.subject .s-block p{font-size:13px;color:var(--ink-soft);font-weight:300}
+
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(191,138,60,.15))}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
+.tl-date{font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:var(--gold)}
+.tl-item h4{margin-top:8px;font-size:17px;letter-spacing:.05em}
+.tl-item p{margin-top:8px;font-size:13.5px;color:var(--ink-soft);font-weight:300;max-width:560px}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:180px;gap:18px}
+.shot{position:relative;overflow:hidden;border-radius:5px;cursor:zoom-in;border:1px solid var(--line);background:#0f2a2f;margin:0}
+.shot.tall{grid-row:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .4s}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;color:#fff;font-size:12.5px;letter-spacing:.06em;background:linear-gradient(180deg,transparent,rgba(10,32,36,.78));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shot figcaption em{font-style:normal;font-size:11px;color:var(--gold-soft);letter-spacing:.12em;white-space:nowrap}
+/* ---------- 首页相册环 ---------- */
+.album-media{background:radial-gradient(circle at 50% 42%,#f7f3e7,#e6dfce 72%);display:grid;place-items:center}
+.mini-orbit{position:relative;height:90%;aspect-ratio:1/1;max-width:94%}
+.mini-orbit::before{content:"";position:absolute;left:50%;top:50%;width:72%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(31,74,82,.16);animation:miniSpin 70s linear infinite}
+@keyframes miniSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.morb{position:absolute;left:0;top:0;margin:0;border-radius:50%;overflow:hidden;border:1.5px solid rgba(255,255,255,.94);box-shadow:0 6px 14px -9px rgba(18,56,64,.85);background:#e6dfd1;transition:opacity .25s,box-shadow .25s;will-change:transform}
+.morb img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-orbit.is-focus .morb{opacity:.52}
+.mini-orbit.is-focus .morb.is-hot{opacity:1;box-shadow:0 10px 18px -8px rgba(18,56,64,.75)}
+.mini-hole{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:#f4efe1;box-shadow:inset 0 0 0 1px rgba(31,74,82,.14),0 8px 18px -14px rgba(18,56,64,.9);display:grid;place-items:center;z-index:6}
+.mini-hole img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.mini-hole.is-live img{opacity:1}
+.mini-hole span{position:relative;z-index:2;font-size:9px;letter-spacing:.05em;color:#7d8a88;transition:opacity .25s}
+.mini-hole.is-live span{opacity:0}
+
+.orbit-stage{position:relative;width:min(740px,90vw);aspect-ratio:1/1;margin:0 auto}
+.orbit-hole{position:absolute;left:50%;top:50%;width:clamp(132px,24%,214px);aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#eee7d8;box-shadow:inset 0 0 0 1px rgba(31,74,82,.1),0 22px 46px -28px rgba(18,56,64,.85);display:flex;align-items:center;justify-content:center;z-index:6}
+.orbit-hole img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .4s ease,transform .6s ease}
+.orbit-hole.is-live img{opacity:1;transform:scale(1)}
+.orbit-hole-text{position:relative;z-index:2;font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:var(--muted);text-align:center;padding:0 18px;line-height:1.7;transition:opacity .3s}
+.orbit-hole.is-live .orbit-hole-text{opacity:0}
+.orb{position:absolute;left:50%;top:50%;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.94);background:#e6dfd1;box-shadow:0 12px 26px -18px rgba(18,56,64,.9);cursor:pointer;opacity:0;z-index:2;
+  transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) scale(.2);
+  transition:opacity .28s ease,transform .16s ease-out,box-shadow .28s}
+.orb.is-in{opacity:1;transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) scale(var(--s,1));
+  animation:orbIn .62s cubic-bezier(.2,.85,.3,1) backwards;animation-delay:var(--delay,0s)}
+@keyframes orbIn{from{opacity:0;transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) scale(.28)}}
+.orb img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-stage.is-focus .orb{opacity:.48}
+.orbit-stage.is-focus .orb.is-hot{opacity:1;z-index:5;box-shadow:0 18px 34px -18px rgba(18,56,64,.95);border-color:#fff}
+.orbit-meta{margin:22px 0 0;text-align:center;font-size:12.5px;letter-spacing:.08em;color:var(--muted);min-height:18px}
+@media (max-width:640px){.orbit-hole{width:clamp(104px,28%,150px)}.orbit-stage{width:min(520px,94vw)}}
+
+.lightbox{position:fixed;inset:0;z-index:130;background:rgba(9,26,30,.92);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;visibility:hidden;transition:.3s}
+.lightbox.is-open{opacity:1;visibility:visible}
+.lightbox img{max-width:min(1040px,92vw);max-height:76vh;object-fit:contain;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-cap{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:rgba(255,255,255,.82);font-size:13px;letter-spacing:.08em}
+.lb-close,.lb-prev,.lb-next{position:absolute;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;width:44px;height:44px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.25s}
+.lb-close:hover,.lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.14)}
+.lb-close{top:28px;right:32px}
+.lb-prev{left:32px;top:50%;transform:translateY(-50%)}
+.lb-next{right:32px;top:50%;transform:translateY(-50%)}
+
+.honor-banner{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.honor-banner img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.honor-banner .hb-text{padding:42px}
+.honor-list{border-top:1px solid var(--line)}
+.honor-row{display:grid;grid-template-columns:88px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.honor-row .yr{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.1em}
+.honor-row h4{font-size:15px;font-weight:500}
+.honor-row p{margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:300}
+.honor-row .lv{font-size:11px;letter-spacing:.14em;padding:3px 10px;border:1px solid rgba(31,74,82,.3);border-radius:2px;color:var(--teal);white-space:nowrap}
+.honor-row .lv.gold{color:var(--gold);border-color:rgba(191,138,60,.42)}
+.person-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.person{border:1px solid var(--line);border-radius:6px;padding:24px;background:var(--paper);transition:.3s}
+.person:hover{border-color:rgba(191,138,60,.4);box-shadow:var(--shadow)}
+.person .p-name{font-family:var(--serif);font-size:16px;letter-spacing:.08em}
+.person .p-award{margin-top:10px;font-size:13px;color:var(--ink-soft);font-weight:300}
+.person .p-rank{margin-top:12px;font-size:11px;letter-spacing:.14em;color:var(--clay)}
+
+.site-footer{background:var(--teal-deep);color:rgba(255,255,255,.78);padding:62px 0 34px}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.13)}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand img{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);object-fit:cover;background:#fff}
+.footer-brand strong{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.08em;color:#fff}
+.footer-brand span{font-size:12px;letter-spacing:.08em}
+.footer-links{display:flex;gap:34px;flex-wrap:wrap;font-size:12.5px}
+.footer-links a{display:block;padding:4px 0;color:rgba(255,255,255,.66)}
+.footer-links a:hover{color:var(--gold-soft)}
+.footer-links p{font-size:11px;letter-spacing:.18em;color:var(--gold-soft);margin-bottom:12px}
+.footer-bottom{margin-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.52)}
+
+.to-top{position:fixed;right:28px;bottom:28px;z-index:90;width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,74,82,.25);background:rgba(255,253,248,.9);backdrop-filter:blur(8px);color:var(--teal);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:.3s;font-size:16px}
+.to-top.is-show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.08s}
+.reveal[data-delay="2"]{transition-delay:.16s}
+.reveal[data-delay="3"]{transition-delay:.24s}
+.empty{padding:26px;border:1px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:13px;background:rgba(255,255,255,.4)}
+
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg{animation:none}.view.is-active{animation:none}}
+@media (max-width:1024px){
+  .nav-desktop{display:none}.nav-toggle{display:block}
+  .split,.article{grid-template-columns:1fr;gap:36px}
+  .grid-4,.member-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3,.entry-grid{grid-template-columns:1fr 1fr}
+  .emblem-block{grid-template-columns:240px 1fr;gap:32px}
+}
+@media (max-width:760px){
+  :root{--nav-h:62px}
+  .wrap,.hero-inner,.page-hero-inner{padding:0 20px}
+  .brand-text small{display:none}
+  .brand-text strong{font-size:16px}
+  .section{padding:58px 0}
+  .hero{min-height:72vh}
+  .hero-inner{padding-bottom:56px}
+  .entry-grid,.grid-3,.grid-2,.grid-4,.member-grid,.subject-grid,.person-grid,.gallery,.honor-banner{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-left:0;border-top:1px solid var(--line);padding:22px 18px}
+  .stat:nth-child(2n){border-left:1px solid var(--line)}
+  .stat:first-child,.stat:nth-child(2){border-top:0}
+  .emblem-block{grid-template-columns:1fr;gap:26px}
+  .emblem-img{max-width:240px;margin:0 auto}
+  .honor-row{grid-template-columns:64px 1fr;row-gap:6px}
+  .honor-row .lv{grid-column:2;justify-self:start}
+  .gallery{grid-auto-rows:200px}
+  .shot.tall{grid-row:span 1}
+  .footer-top{flex-direction:column;gap:26px}
+  .to-top{right:16px;bottom:16px}
+  .page-level{display:none}
+  .motto-band{padding:56px 0}
+  .motto-band h2{letter-spacing:.1em}
+}
+
+/* ---------- 启动加载动画 ---------- */
+.boot{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;background:radial-gradient(circle at 50% 34%,#ffffff 0%,var(--cream) 58%,#f2ece0 100%);
+  transition:opacity .5s ease,visibility .5s ease}
+.boot.done{opacity:0;visibility:hidden}
+.boot-mark{position:relative;width:96px;height:96px;border-radius:50%;padding:12px;background:var(--paper);
+  border:1px solid var(--line);box-shadow:0 18px 44px -26px rgba(18,56,64,.75);animation:bootBreath 2.2s ease-in-out infinite}
+.boot-mark img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+.boot-mark::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(31,74,82,.16);
+  animation:bootRing 1.9s ease-out infinite}
+.boot-name{font-family:var(--serif);font-size:22px;letter-spacing:.32em;color:var(--teal);margin-left:.32em}
+.boot-bar{width:186px;height:2px;background:rgba(31,74,82,.12);border-radius:2px;overflow:hidden}
+.boot-bar i{display:block;width:38%;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--teal-light),var(--gold));
+  animation:bootSlide 1.25s cubic-bezier(.5,0,.35,1) infinite}
+.boot-tip{font-size:12px;letter-spacing:.2em;color:var(--muted);min-height:16px}
+@keyframes bootBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes bootRing{0%{transform:scale(.82);opacity:.9}70%{opacity:0}100%{transform:scale(1.18);opacity:0}}
+@keyframes bootSlide{0%{transform:translateX(-105%)}100%{transform:translateX(300%)}}
+
+/* ---------- 视图切换淡入 ---------- */
+.view.is-active{animation:viewIn .36s cubic-bezier(.2,.7,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .boot-mark,.boot-mark::after,.boot-bar i,.view.is-active{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="boot" id="boot">
+  <div class="boot-mark"><img src="assets/emblem.png" alt=""></div>
+  <div class="boot-name" id="bootName">17 班</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-tip" id="bootTip">正在加载班级内容…</div>
+</div>
+
+<div class="scroll-progress"><span id="progressBar"></span></div>
+<div class="route-load" id="routeLoad"><i></i></div>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#/home">
+      <img class="brand-mark" id="brandMark" src="assets/emblem.png" alt="班徽">
+      <span class="brand-text">
+        <strong id="brandName">班级主页</strong>
+        <small id="brandSub">学校 · 班级</small>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="主导航">
+      <div class="nav-item"><a class="nav-link" href="#/home" data-route="home">首页</a></div>
+      <div class="nav-item">
+        <a class="nav-link" href="#/archive" data-route="archive">班级档案<i class="caret"></i></a>
+        <div class="submenu"><a href="#/archive">班级档案总览</a><a href="#/members">班级成员</a></div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#/study" data-route="study">学习成长<i class="caret"></i></a>
+        <div class="submenu"><a href="#/study">学习成长总览</a><a href="#/subjects">学科天地</a></div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#/moments" data-route="moments">精彩瞬间<i class="caret"></i></a>
+        <div class="submenu"><a href="#/moments">精彩瞬间总览</a><a href="#/gallery">活动掠影</a><a href="#/honors">荣誉墙</a></div>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-label="移动端导航">
+  <div class="drawer-group"><p>首页</p><a href="#/home" data-route="home">班级首页</a></div>
+  <div class="drawer-group"><p>二级 · 班级档案</p><a href="#/archive" data-route="archive">班级档案总览</a><a href="#/members" data-route="members">三级 · 班级成员</a></div>
+  <div class="drawer-group"><p>二级 · 学习成长</p><a href="#/study" data-route="study">学习成长总览</a><a href="#/subjects" data-route="subjects">三级 · 学科天地</a></div>
+  <div class="drawer-group"><p>二级 · 精彩瞬间</p><a href="#/moments" data-route="moments">精彩瞬间总览</a><a href="#/gallery" data-route="gallery">三级 · 活动掠影</a><a href="#/honors" data-route="honors">三级 · 荣誉墙</a></div>
+</aside>
+
+<main>
+
+<!-- ===== 首页 ===== -->
+<section class="view is-active" id="view-home">
+  <div class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide is-on" style="background-image:url('assets/hero.jpg')"></div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow" id="heroEyebrow">学校 · 年级 · 班级</div>
+      <h1 id="heroTitle">班级主页</h1>
+      <p class="hero-sub" id="heroTagline"></p>
+      <p class="hero-desc" id="heroText"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/archive">认识我们</a>
+        <a class="btn btn-ghost" href="#/gallery">看活动掠影</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:-1px">
+    <div class="stats" id="statsBox"></div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Three Chapters</div>
+        <h2>三个章节，<em>外加一册相册</em></h2>
+        <p class="section-lead">从班徽的含义，到课桌上的笔记，再到操场上的呐喊——最后那一格，装着几十张照片。</p>
+      </div>
+      <div class="entry-grid">
+        <a class="entry-card reveal" href="#/archive">
+          <div class="entry-media"><img id="entryImg1" src="assets/classroom.jpg" alt="教室"><span class="entry-num">01 / 档案</span></div>
+          <div class="entry-body"><h3>班级档案</h3><p>班徽、班训、班委与公约。先认识这间教室里的人，再谈我们要去的地方。</p><span class="entry-more">进入档案</span></div>
+        </a>
+        <a class="entry-card reveal" href="#/study" data-delay="1">
+          <div class="entry-media"><img id="entryImg2" src="assets/study.jpg" alt="课堂"><span class="entry-num">02 / 成长</span></div>
+          <div class="entry-body"><h3>学习成长</h3><p>一张课表、三种方法、八门学科的本周重点，把分数背后的东西真正学会。</p><span class="entry-more">进入成长</span></div>
+        </a>
+        <a class="entry-card reveal" href="#/moments" data-delay="2">
+          <div class="entry-media"><img id="entryImg3" src="assets/sports.jpg" alt="运动会"><span class="entry-num">03 / 瞬间</span></div>
+          <div class="entry-body"><h3>精彩瞬间</h3><p>运动会、读书会、义卖与荣誉墙。那些热闹的、明亮的、被反复提起的时刻。</p><span class="entry-more">进入瞬间</span></div>
+        </a>
+        <a class="entry-card entry-album reveal" href="#/gallery" data-delay="3" id="albumCard">
+          <div class="entry-media album-media">
+            <div class="mini-orbit" id="miniOrbit">
+              <div class="mini-hole" id="miniHole">
+                <img id="miniLens" alt="">
+                <span id="miniHoleText">相册</span>
+              </div>
+            </div>
+            <span class="entry-num">04 / 相册</span>
+          </div>
+          <div class="entry-body"><h3>班级相册</h3><p>照片自己绕着圈慢慢转，像表盘上的小图标。鼠标挪上去会停住并放大，滚一下滚轮直接进相册。</p><span class="entry-more">进入相册</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="section-head reveal" style="margin-bottom:26px">
+            <div class="eyebrow">Notice Board</div>
+            <h2>班级公告</h2>
+          </div>
+          <div class="notice-list reveal" id="noticeList"></div>
+        </div>
+        <div>
+          <div class="side-card reveal" data-delay="1">
+            <h4>本周速览</h4>
+            <div id="sideRows"></div>
+          </div>
+          <div class="side-card reveal" data-delay="2">
+            <h4>本周关键词</h4>
+            <div class="chip-set" id="keywords"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="motto-band">
+    <div class="wrap">
+      <p class="small">CLASS MOTTO · 班训</p>
+      <h2 id="mottoText"></h2>
+      <p class="sig" id="mottoSig"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 班级档案 ===== -->
+<section class="view" id="view-archive">
+  <div class="page-hero">
+    <img class="bg" id="archiveImg" src="assets/classroom.jpg" alt="教室">
+    <span class="page-level">二级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>班级档案</em></div>
+      <h1>班级档案</h1>
+      <p class="lead">一间教室要先有名字、有约定、有分工，才慢慢长出它自己的性格。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="article">
+        <div class="reveal">
+          <div class="eyebrow">Profile</div>
+          <h2 id="introTitle">关于我们</h2>
+          <div class="pull" style="margin-top:26px" id="introPull"></div>
+        </div>
+        <div class="body reveal" data-delay="1" id="introBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="emblem-block">
+        <div class="emblem-img reveal"><img id="emblemImg" src="assets/emblem.png" alt="班徽"></div>
+        <div class="reveal" data-delay="1">
+          <div class="eyebrow">Class Emblem</div>
+          <h2 style="font-size:26px;margin-bottom:14px">一枚班徽的四个意思</h2>
+          <ul class="emblem-notes" id="emblemNotes"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Rules & Roles</div>
+        <h2>班训、班风与<em>班级公约</em></h2>
+        <p class="section-lead">三句话定方向，六条约定管日常。公约是开学第二周全班投票定下的，每人签了名。</p>
+      </div>
+      <div class="grid-3" id="mottoCards"></div>
+      <div class="grid-2" style="margin-top:26px">
+        <div class="card reveal">
+          <h3>班级公约</h3>
+          <ul id="rulesList"></ul>
+        </div>
+        <div class="card reveal" data-delay="1">
+          <h3>班委分工</h3>
+          <ul id="committeeList"></ul>
+        </div>
+      </div>
+      <div style="margin-top:36px;display:flex;justify-content:center">
+        <a class="btn btn-primary reveal" href="#/members" style="letter-spacing:.14em">查看班级成员 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 班级成员 ===== -->
+<section class="view" id="view-members">
+  <div class="page-hero plain">
+    <span class="page-level">三级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><a href="#/archive">班级档案</a><span>/</span><em>班级成员</em></div>
+      <h1>班级成员</h1>
+      <p class="lead">四十六个人，八个小组，十一位老师。名字后面，是各自的性格与位置。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Homeroom Teacher</div><h2>班主任寄语</h2></div>
+      <div class="card reveal" style="padding:38px">
+        <p id="quoteText" style="font-family:var(--serif);font-size:17px;line-height:1.9;color:var(--teal)"></p>
+        <p id="quoteFrom" style="margin-top:18px;font-size:13.5px;color:var(--muted)"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Class Committee</div>
+        <h2>班委成员</h2>
+        <p class="section-lead">八个岗位，八个人。他们不是「管人的」，是先把事情做好的那几个。</p>
+      </div>
+      <div class="member-grid" id="committeeGrid"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Study Groups</div>
+        <h2>八个学习小组</h2>
+        <p class="section-lead">按性格和学科长短处混编。小组不比分，只比「这周谁把谁讲明白了」。</p>
+      </div>
+      <div class="grid-4" id="groupsGrid"></div>
+      <p style="margin-top:18px;font-size:12.5px;color:var(--muted);letter-spacing:.04em" id="groupSummary"></p>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Faculty</div><h2>科任老师</h2></div>
+      <div class="reveal" style="overflow-x:auto">
+        <table class="teacher-table">
+          <thead><tr><th>学科</th><th>教师</th><th>学科</th><th>教师</th></tr></thead>
+          <tbody id="teacherBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 学习成长 ===== -->
+<section class="view" id="view-study">
+  <div class="page-hero">
+    <img class="bg" id="studyImg" src="assets/study.jpg" alt="课堂">
+    <span class="page-level">二级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>学习成长</em></div>
+      <h1>学习成长</h1>
+      <p class="lead">分数是结果，方法才是能带走的东西。这一页记录我们怎么学。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="article">
+        <div class="reveal">
+          <div class="eyebrow">How We Learn</div>
+          <h2>三件我们坚持在做的事</h2>
+          <p class="pull" style="margin-top:26px">把「我懂了」，换成「我能讲清楚」。</p>
+        </div>
+        <div class="body reveal" data-delay="1">
+          <p class="drop">开学第一个月，班里最常听见的一句话是「这题我会，就是写不对」。于是我们把学习这件事拆成了三件可执行的小事。</p>
+          <p><b>一是每天一个小目标。</b>早读前在便利贴上写一句今天必须完成的事，贴在自己桌角。放学前撕掉，完成就打勾，没完成就写一句原因——不追究，只记录。</p>
+          <p><b>二是错题必须过第二遍。</b>错题本不抄题，只写三行：错在哪、为什么错、下次怎么防。每周五班委会抽十分钟互相翻一遍，谁的本子空了，谁请喝豆奶。</p>
+          <p><b>三是小组互讲。</b>每周三最后一节自习，八个小组各派一人讲一道本周最难的题。讲不明白，说明还没真懂——这是全班公认最有效的一节课。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Timetable</div>
+        <h2>每周课表</h2>
+        <p class="section-lead">早读 7:20 开始，第一节 8:00。周三下午第三节为小组互讲，周五最后一节为社团活动。</p>
+      </div>
+      <div class="timetable-wrap reveal">
+        <table class="timetable">
+          <thead id="timetableHead"></thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:12px;color:var(--muted)">红色为语文、数学、英语主科时段，金色为体艺课程。课表随月考与活动周微调，以班级公告栏为准。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Methods</div><h2>三个小方法，<em>谁都能上手</em></h2></div>
+      <div class="grid-3" id="methodsGrid"></div>
+      <div class="grid-2" style="margin-top:34px">
+        <div class="card reveal">
+          <h3>本月学习之星</h3>
+          <ul id="starsList"></ul>
+        </div>
+        <div class="card reveal" data-delay="1">
+          <h3>下一步计划</h3>
+          <ul id="plansList"></ul>
+        </div>
+      </div>
+      <div style="margin-top:36px;display:flex;justify-content:center">
+        <a class="btn btn-primary reveal" href="#/subjects" style="letter-spacing:.14em">进入学科天地 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 学科天地 ===== -->
+<section class="view" id="view-subjects">
+  <div class="page-hero plain">
+    <span class="page-level">三级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><a href="#/study">学习成长</a><span>/</span><em>学科天地</em></div>
+      <h1>学科天地</h1>
+      <p class="lead">八门学科的本周重点、老师的一句提醒，还有我们自己摸索出来的笨办法。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Subjects</div>
+        <h2>本周学科重点</h2>
+        <p class="section-lead">按学科类别筛选，看看这一周每门课在讲什么、该怎么练。</p>
+      </div>
+      <div class="filters reveal" id="subjectFilters">
+        <button class="filter-btn is-active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="lang">语言</button>
+        <button class="filter-btn" data-filter="science">数理生</button>
+        <button class="filter-btn" data-filter="human">人文</button>
+        <button class="filter-btn" data-filter="practice">实践</button>
+      </div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Showcase</div>
+        <h2>优秀作品与作业</h2>
+        <p class="section-lead">不是「字写得最漂亮」的，是「看得见思考痕迹」的那几份。</p>
+      </div>
+      <div class="grid-3" id="worksGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 精彩瞬间 ===== -->
+<section class="view" id="view-moments">
+  <div class="page-hero">
+    <img class="bg" id="momentsImg" src="assets/sports.jpg" alt="运动会">
+    <span class="page-level">二级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>精彩瞬间</em></div>
+      <h1>精彩瞬间</h1>
+      <p class="lead">一个学期不长，但足够攒下一些以后会反复提起的日子。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="article">
+        <div class="reveal">
+          <div class="eyebrow">Our Timeline</div>
+          <h2>这学期的日子，<br>排成一条线</h2>
+          <p class="pull" style="margin-top:26px">热闹的部分被拍下来，安静的部分被写下来。</p>
+        </div>
+        <div class="reveal" data-delay="1">
+          <div class="timeline" id="timelineBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Moments</div><h2>三个被拍下来的瞬间</h2></div>
+      <div class="grid-3" id="momentCards"></div>
+      <div style="margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary reveal" href="#/gallery" style="letter-spacing:.14em">活动掠影 →</a>
+        <a class="btn btn-ghost reveal" href="#/honors" style="border-color:rgba(31,74,82,.3);color:var(--teal);letter-spacing:.14em">荣誉墙 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 活动掠影 ===== -->
+<section class="view" id="view-gallery">
+  <div class="page-hero">
+    <img class="bg" id="galleryImg" src="assets/hero.jpg" alt="校园">
+    <span class="page-level">三级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><a href="#/moments">精彩瞬间</a><span>/</span><em>活动掠影</em></div>
+      <h1>活动掠影</h1>
+      <p class="lead">点击任意一张照片可以放大，用左右方向键翻阅。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Photo Album</div>
+        <h2>班级相册</h2>
+        <p class="section-lead" id="galleryLead">不是每张都拍得好，但每张都对应一个具体的日子。</p>
+      </div>
+      <div class="gallery reveal" id="galleryGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 荣誉墙 ===== -->
+<section class="view" id="view-honors">
+  <div class="page-hero">
+    <img class="bg" id="honorsImg" src="assets/honor.jpg" alt="荣誉墙">
+    <span class="page-level">三级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><a href="#/moments">精彩瞬间</a><span>/</span><em>荣誉墙</em></div>
+      <h1>荣誉墙</h1>
+      <p class="lead">奖状会褪色，但它记着某一天我们确实做到过。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap"><div class="stats" id="honorStats"></div></div>
+  </div>
+
+  <div class="section tight">
+    <div class="wrap">
+      <div class="honor-banner reveal">
+        <img id="honorBannerImg" src="assets/honor.jpg" alt="荣誉墙">
+        <div class="hb-text">
+          <div class="eyebrow">Since</div>
+          <h2 style="font-size:26px">这面墙是怎么满起来的</h2>
+          <p id="wallNote" style="margin-top:16px;font-size:14px;color:var(--ink-soft);font-weight:300"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">Collective</div><h2>集体荣誉</h2></div>
+      <div class="honor-list" id="collectiveList"></div>
+    </div>
+  </div>
+
+  <div class="section tight" style="background:rgba(31,74,82,.035)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Individual</div>
+        <h2>个人荣誉</h2>
+        <p class="section-lead">名单按获奖时间排列，完整名单见教室后墙荣誉册。</p>
+      </div>
+      <div class="person-grid" id="personalGrid"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img id="footerMark" src="assets/emblem.png" alt="班徽">
+        <div>
+          <strong id="footerName">班级主页</strong>
+          <span id="footerSub"></span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <p>页面导航</p>
+          <a href="#/home">首页</a>
+          <a href="#/archive">班级档案</a>
+          <a href="#/study">学习成长</a>
+          <a href="#/moments">精彩瞬间</a>
+        </div>
+        <div>
+          <p>三级页面</p>
+          <a href="#/members">班级成员</a>
+          <a href="#/subjects">学科天地</a>
+          <a href="#/gallery">活动掠影</a>
+          <a href="#/honors">荣誉墙</a>
+        </div>
+        <div>
+          <p>更多</p>
+          <a href="#/gallery">班级相册</a>
+          <a href="#/home">班级公告</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerNote">© 班级主页</span>
+      <span id="footerMotto"></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">↑</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <img id="lbImg" src="assets/hero.jpg" alt="预览图">
+  <button class="lb-next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班静态版", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "emblem": [{"k": "书页", "v": "摊开的书，是我们每天最常做的事，也是这个班最朴素的底色。"}, {"k": "幼苗", "v": "向上生长，安静拔节。不急着开花，先扎稳根。"}, {"k": "星芒", "v": "十七点星光，代表十七班；也提醒我们，每个人都该有自己的光。"}, {"k": "水波", "v": "江南的波纹，是「澜」。彼此相连，才推得动更远的地方。"}], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": "本网页由孙浩城所作"}, "images": {"emblem": "assets/emblem.png", "hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}]}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 10, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "manual"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": "uploads/img-7f4d6b3f304a57e2.jpg"}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [], "gallery": [{"img": "uploads/gal-eb58091b13c1d277.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-184c7249f92ef40e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-8b448d70743e622f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bd42b765fc3421ff.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-208e5f8662d67c9c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e003d4d559a39837.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bef0db45ae945c71.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-567b7fc825e6d8bc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9496a7ad20291516.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d7615cbe4b51f0c5.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7dec9858d05153f8.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-311579e963f996c4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2c736b26674577ce.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-87fcf25b9ad2eb40.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-035d9c3ec8f5b242.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a617d8b6ca2f3765.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6b19fa9234bf046e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7bdf7ff8c0a39ec7.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-7c158746fcb6583b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9b4bd3c78f63df5d.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4fa493114841559a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-2937dd883f34f251.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4bd6142a512cdbf4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-9e25f1e39f6021ec.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-79ecff9d5a61e908.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-b90bb3ad5f628a9b.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-4e165ff8e15270b2.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-bb7c2dd3be4f72e0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-83c7daa37ad5047c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-92af0b1181a836cc.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-19a7ad148318ff2e.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e615f7786f5316af.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-525d32872cd1472f.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-17fa3b15aa430e34.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ca340a396e0e60fb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1633d3fd5acf5086.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-22af2ea2edfd0afb.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-becb44ec56ad285a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-52dd9f6ee1e9f6c0.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-3ffe33a80bfafb3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5e6beb50b0fc3cda.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-e1bd303a82dcc775.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-d563c38be8e5a950.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c573093a2e77e554.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-a4d62e3f31c2694c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-f20846badf23f9a4.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-96ebe5afa07a7b8a.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-cd87390e27d09963.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-052de28215729156.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-6cf6b3fb3ed269f3.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-5fd76c682bf27e3c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-1b310338bbac5eed.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-ed4096e4eefe287c.jpg", "cap": "", "date": "10 / 29"}, {"img": "uploads/gal-c2ffc0a9a02c46d5.jpg", "cap": "", "date": "10 / 29"}], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}}</script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  var SITE = null;
+  var PARENT = { members: 'archive', subjects: 'study', gallery: 'moments', honors: 'moments' };
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var io = null;
+
+  function title() {
+    var n = (SITE && SITE.profile && SITE.profile.className) || '班级主页';
+    return n + ' · ' + ((SITE && SITE.profile && SITE.profile.school) || '');
+  }
+
+  /* ---------- 首屏大图轮播（多张交替 + 缓慢放大） ---------- */
+  var heroTimer = null;
+
+  function setHero(urls) {
+    var box = document.getElementById('heroSlides');
+    var dots = document.getElementById('heroDots');
+    if (!box) return;
+    urls = (urls || []).map(function (x) { return typeof x === 'string' ? x : (x && x.img); }).filter(Boolean);
+    if (!urls.length) urls = ['assets/hero.jpg'];
+    box.innerHTML = urls.map(function (u, i) {
+      return '<div class="hero-slide' + (i === 0 ? ' is-on' : '') + '" style="background-image:url(&quot;' + esc(u) + '&quot;)"></div>';
+    }).join('');
+    if (dots) {
+      dots.innerHTML = urls.length > 1 ? urls.map(function (_, i) {
+        return '<i data-idx="' + i + '"' + (i === 0 ? ' class="is-on"' : '') + '></i>';
+      }).join('') : '';
+    }
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    if (urls.length > 1) {
+      var nodes = box.querySelectorAll('.hero-slide');
+      var idx = 0;
+      var go = function (next) {
+        nodes[idx].classList.remove('is-on');
+        idx = next % nodes.length;
+        nodes[idx].classList.add('is-on');
+        if (dots) {
+          Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === idx); });
+        }
+      };
+      heroTimer = setInterval(function () { go(idx + 1); }, 7000);
+      if (dots) {
+        dots.addEventListener('click', function (ev) {
+          var t = ev.target.closest('[data-idx]');
+          if (!t) return;
+          go(parseInt(t.getAttribute('data-idx'), 10));
+        });
+      }
+    }
+  }
+
+  function flashRoute() {
+    var el = document.getElementById('routeLoad');
+    if (!el) return;
+    el.classList.remove('run');
+    void el.offsetWidth;
+    el.classList.add('run');
+  }
+
+  /* ---------- 渲染 ---------- */
+  function renderSite(d) {
+    SITE = d;
+    var p = d.profile || {}, im = d.images || {};
+
+    if (im.emblem) { $('brandMark').src = im.emblem; $('footerMark').src = im.emblem; }
+    var heroList = (im.heroSlides && im.heroSlides.length) ? im.heroSlides : (im.hero ? [im.hero] : []);
+    setHero(heroList);
+    var firstHero = heroList.map(function (x) { return typeof x === 'string' ? x : (x && x.img); }).filter(Boolean)[0];
+    if (firstHero && $('galleryImg')) { $('galleryImg').src = firstHero; }
+    if (im.classroom) { $('entryImg1').src = im.classroom; $('archiveImg').src = im.classroom; }
+    if (im.study) { $('entryImg2').src = im.study; $('studyImg').src = im.study; }
+    if (im.sports) { $('entryImg3').src = im.sports; $('momentsImg').src = im.sports; }
+    if (im.honor) { $('honorsImg').src = im.honor; $('honorBannerImg').src = im.honor; }
+
+    $('brandName').textContent = p.className || '班级主页';
+    $('brandSub').textContent = (p.school || '') + ' · ' + (p.subName || '');
+    $('heroEyebrow').textContent = [p.school, p.year, p.subName].filter(Boolean).join(' · ');
+    $('heroTitle').textContent = p.className || '';
+    $('heroTagline').textContent = p.tagline || '';
+    $('heroText').textContent = p.heroText || '';
+    $('mottoText').textContent = p.motto || '';
+    $('mottoSig').textContent = (p.mottoSub || '') + '　|　' + (p.className || '');
+
+    /* 数据条：可以选「手动填写」或按实际列表自动统计；列表还没录时用手填的数，不会归零 */
+    var statValue = function (s) {
+      var manual = Math.max(0, parseInt(s.value, 10) || 0);
+      var auto = s.auto || 'manual';
+      var n = null;
+      if (auto === 'teachers') n = (d.teachers || []).length;
+      else if (auto === 'groups') n = (d.groups || []).length;
+      else if (auto === 'members') {
+        n = (d.groups || []).reduce(function (a, g) { return a + (parseInt(g.size, 10) || 0); }, 0);
+        if (!n) n = (d.committeeMembers || []).length;
+      }
+      else if (auto === 'honors') {
+        var h = d.honors || {};
+        n = (h.collective || []).length + (h.personal || []).length;
+      }
+      if (n === null || n === 0) return manual;
+      return n;
+    };
+    $('statsBox').innerHTML = (d.stats || []).map(function (s) {
+      return '<div class="stat"><b data-count="' + statValue(s) + '">0<i>' +
+        esc(s.suffix || '') + '</i></b><span>' + esc(s.label || '') + '</span></div>';
+    }).join('') || '<div class="empty">暂未添加数据</div>';
+
+    /* 公告 */
+    $('noticeList').innerHTML = (d.notices || []).map(function (n) {
+      var cls = (n.tag || '') === '通知' ? 'tag' : 'tag teal';
+      return '<div class="notice"><div class="notice-date"><b>' + esc(n.day) + '</b><span>' + esc(n.month) + '</span></div>' +
+        '<div class="notice-main"><h4>' + esc(n.title) + '</h4><p>' + esc(n.desc) + '</p></div>' +
+        (n.tag ? '<span class="' + cls + '">' + esc(n.tag) + '</span>' : '') + '</div>';
+    }).join('') || '<div class="empty">暂无公告</div>';
+
+    $('sideRows').innerHTML = (d.sideRows || []).map(function (r) {
+      return '<div class="row"><span>' + esc(r.k) + '</span><b>' + esc(r.v) + '</b></div>';
+    }).join('') || '<div class="empty">暂无内容</div>';
+
+    $('keywords').innerHTML = (d.keywords || []).map(function (k) {
+      return '<span class="chip">' + esc(k) + '</span>';
+    }).join('') || '<div class="empty">暂无关键词</div>';
+
+    /* 档案 */
+    $('introTitle').textContent = p.introTitle || '关于我们';
+    $('introPull').textContent = p.tagline || '';
+    $('introBody').innerHTML = (p.intro || []).map(function (t, i) {
+      return '<p class="' + (i === 0 ? 'lead' : '') + '">' + esc(t) + '</p>';
+    }).join('');
+    if (im.emblem) { $('emblemImg').src = im.emblem; }
+    $('emblemNotes').innerHTML = (p.emblem || []).map(function (e) {
+      return '<li><b>' + esc(e.k) + '</b><span>' + esc(e.v) + '</span></li>';
+    }).join('') || '<li><span>暂未填写班徽寓意</span></li>';
+
+    $('mottoCards').innerHTML = [
+      { idx: '01', t: '班训', v: p.motto, d: '把想做的事写下来，把写下来的事做出来。青春不是用来等待的，是用来奔跑的。' },
+      { idx: '02', t: '班风', v: p.mottoSub, d: '向上是成绩与能力，向善是对待同学的方式，向远方是别忘了自己想去哪里。' },
+      { idx: '03', t: '口号', v: p.slogan, d: '运动会入场式上喊得最响的一句。' }
+    ].map(function (c, i) {
+      return '<div class="card reveal" data-delay="' + Math.min(i, 3) + '"><h3><span class="idx">' + c.idx + '</span>' + c.t + '</h3>' +
+        '<p style="font-family:var(--serif);font-size:17px;color:var(--teal)">' + esc(c.v) + '</p><p>' + c.d + '</p></div>';
+    }).join('');
+
+    $('rulesList').innerHTML = (p.rules || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') || '<li>暂未填写</li>';
+    $('committeeList').innerHTML = (p.committee || []).map(function (c) {
+      return '<li><b>' + esc(c.role) + '</b>：' + esc(c.desc) + '</li>';
+    }).join('') || '<li>暂未填写</li>';
+
+    /* 成员 */
+    var q = p.teacherQuote || {};
+    $('quoteText').textContent = q.text || '';
+    $('quoteFrom').textContent = q.from ? '—— ' + q.from : '';
+    $('committeeGrid').innerHTML = (d.committeeMembers || []).map(function (m, i) {
+      var head = m.avatar
+        ? '<img src="' + esc(m.avatar) + '" alt="' + esc(m.name) + '">'
+        : esc((m.name || '?').slice(0, 1));
+      return '<div class="member reveal" data-delay="' + (i % 4) + '"><div class="avatar' + (m.avatar ? ' has-photo' : '') + '">' + head + '</div>' +
+        '<h4>' + esc(m.name) + '</h4><div class="role">' + esc(m.role) + '</div><p>' + esc(m.note) + '</p></div>';
+    }).join('') || '<div class="empty">暂无班委</div>';
+
+    var groups = d.groups || [];
+    $('groupsGrid').innerHTML = groups.map(function (g, i) {
+      return '<div class="group-card reveal" data-delay="' + (i % 4) + '"><div class="g-top"><h4>' + esc(g.name) + '</h4>' +
+        '<span class="g-num">' + esc(g.size) + '人</span></div>' +
+        '<p class="g-motto">「' + esc(g.motto) + '」</p>' +
+        '<p class="g-meta">组长：' + esc(g.leader) + ' · 强项：' + esc(g.strength) + '</p></div>';
+    }).join('') || '<div class="empty">暂无小组</div>';
+    var total = groups.reduce(function (s, g) { return s + (parseInt(g.size, 10) || 0); }, 0);
+    $('groupSummary').textContent = groups.length
+      ? '共 ' + groups.length + ' 个小组、合计 ' + total + ' 人：' + groups.map(function (g) { return g.name + ' ' + g.size; }).join(' · ')
+      : '';
+
+    var teachers = d.teachers || [];
+    var rows = '';
+    for (var i = 0; i < teachers.length; i += 2) {
+      var a = teachers[i], b = teachers[i + 1];
+      rows += '<tr><td>' + esc(a.subject) + '</td><td>' + esc(a.teacher) + '</td><td>' + (b ? esc(b.subject) : '') + '</td><td>' + (b ? esc(b.teacher) : '') + '</td></tr>';
+    }
+    $('teacherBody').innerHTML = rows || '<tr><td colspan="4">暂无</td></tr>';
+
+    /* 课表 */
+    var tt = d.timetable || {};
+    var days = tt.days || [];
+    $('timetableHead').innerHTML = '<tr><th>节次 / 时间</th>' + days.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr>';
+    var periods = tt.periods || [];
+    var cells = tt.cells || [];
+    $('timetableBody').innerHTML = periods.map(function (pr, ri) {
+      var row = cells[ri] || [];
+      var tds = days.map(function (_, ci) {
+        var v = row[ci] || '';
+        var cls = /语文|数学|英语/.test(v) ? ' class="is-core"' : (/体育|音乐|美术/.test(v) ? ' class="is-art"' : '');
+        return '<td' + cls + '>' + esc(v) + '</td>';
+      }).join('');
+      return '<tr><th>' + esc(pr.name) + '<small>' + esc(pr.time) + '</small></th>' + tds + '</tr>';
+    }).join('') || '<tr><td colspan="6">暂未排课</td></tr>';
+
+    var study = d.study || {};
+    $('methodsGrid').innerHTML = (study.methods || []).map(function (m, i) {
+      return '<div class="card reveal" data-delay="' + Math.min(i, 3) + '"><h3><span class="idx">0' + (i + 1) + '</span>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p></div>';
+    }).join('') || '<div class="empty">暂无方法</div>';
+    $('starsList').innerHTML = (study.stars || []).map(function (s, i) {
+      var idx = s.indexOf('：');
+      return i === 0 && idx > 0 ? '<li><b>' + esc(s.slice(0, idx)) + '</b>：' + esc(s.slice(idx + 1)) + '</li>' : '<li>' + esc(s) + '</li>';
+    }).join('') || '<li>暂无</li>';
+    $('plansList').innerHTML = (study.plans || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') || '<li>暂无</li>';
+
+    /* 学科 */
+    renderSubjects(d.subjects || []);
+    $('worksGrid').innerHTML = (d.works || []).map(function (w, i) {
+      var teal = /数学|生物|信息/.test(w.tag || '');
+      return '<div class="card reveal" data-delay="' + Math.min(i, 3) + '"><span class="tag' + (teal ? ' teal' : '') + '">' + esc(w.tag) + '</span>' +
+        '<h3 style="margin-top:14px;font-size:18px">' + esc(w.title) + '</h3><p>' + esc(w.desc) + '</p></div>';
+    }).join('') || '<div class="empty">暂无作品</div>';
+
+    /* 时间线 */
+    $('timelineBox').innerHTML = (d.timeline || []).map(function (t) {
+      return '<div class="tl-item"><div class="tl-date">' + esc(t.date) + '</div><h4>' + esc(t.title) + '</h4><p>' + esc(t.desc) + '</p></div>';
+    }).join('') || '<div class="empty">暂无活动记录</div>';
+
+    /* 首页三个瞬间 = 相册前三张 */
+    var gal = d.gallery || [];
+    $('momentCards').innerHTML = gal.slice(0, 3).map(function (g, i) {
+      return '<div class="card reveal" data-delay="' + i + '" style="padding:0;overflow:hidden">' +
+        '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '" style="aspect-ratio:4/3;object-fit:cover">' +
+        '<div style="padding:22px 24px 26px"><h3 style="font-size:17px">' + esc(g.cap || '班级照片') + '</h3>' +
+        '<p>' + esc(g.date) + '</p></div></div>';
+    }).join('') || '<div class="empty">还没有照片</div>';
+
+    /* 相册 */
+    $('galleryGrid').innerHTML = gal.map(function (g, i) {
+      return '<figure class="shot' + (i % 4 === 1 ? ' tall' : '') + '" data-full="' + esc(g.img) + '" data-cap="' + esc(g.cap) + '">' +
+        '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '">' +
+        '<figcaption><span>' + esc(g.cap) + '</span><em>' + esc(g.date) + '</em></figcaption></figure>';
+    }).join('') || '<div class="empty">相册还是空的，去后台上传第一张照片吧。</div>';
+    bindGallery();
+    buildAlbum(gal);
+
+    /* 荣誉 */
+    var hs = d.honors || {};
+    $('wallNote').textContent = hs.wallNote || '';
+    var col = hs.collective || [], per = hs.personal || [];
+    $('honorStats').innerHTML = [
+      { value: col.length, suffix: '项', label: '集体荣誉' },
+      { value: per.length, suffix: '项', label: '个人奖项' },
+      { value: (d.timeline || []).length, suffix: '次', label: '活动记录' },
+      { value: 100, suffix: '%', label: '全员参与率' }
+    ].map(function (s) {
+      return '<div class="stat"><b data-count="' + s.value + '">0<i>' + s.suffix + '</i></b><span>' + s.label + '</span></div>';
+    }).join('');
+
+    $('collectiveList').innerHTML = col.map(function (h) {
+      var gold = /第一|一等/.test((h.title || '') + (h.level || ''));
+      return '<div class="honor-row"><div class="yr">' + esc(h.year) + '</div><div><h4>' + esc(h.title) + '</h4><p>' + esc(h.desc) + '</p></div>' +
+        '<span class="lv' + (gold ? ' gold' : '') + '">' + esc(h.level) + '</span></div>';
+    }).join('') || '<div class="empty">暂无集体荣誉</div>';
+
+    $('personalGrid').innerHTML = per.map(function (h, i) {
+      return '<div class="person reveal" data-delay="' + (i % 3) + '"><div class="p-name">' + esc(h.name) + '</div>' +
+        '<div class="p-award">' + esc(h.award) + '</div><div class="p-rank">' + esc(h.rank) + '</div></div>';
+    }).join('') || '<div class="empty">暂无个人奖项</div>';
+
+    /* 页脚 */
+    $('footerName').textContent = p.className || '班级主页';
+    $('footerSub').textContent = (p.school || '') + ' · ' + (p.subName || '');
+    $('footerMotto').textContent = p.motto ? '班训：' + p.motto : '';
+    $('footerNote').textContent = '© ' + new Date().getFullYear() + ' ' + (p.className || '') + (p.footerNote ? ' · ' + p.footerNote : '');
+
+    document.title = title();
+    refreshReveal();
+    animateCounters();
+  }
+
+  function renderSubjects(list) {
+    $('subjectGrid').innerHTML = list.map(function (s, i) {
+      return '<article class="subject reveal" data-delay="' + (i % 2) + '" data-cat="' + esc(s.cat || '') + '">' +
+        '<div class="subject-top"><h3>' + esc(s.name) + '</h3><span class="s-mark">' + esc(s.mark || (s.name || '').slice(0, 1)) + '</span></div>' +
+        '<p class="s-teacher">' + esc(s.teacher) + '</p>' +
+        '<div class="s-block"><b>本周重点</b><p>' + esc(s.focus) + '</p></div>' +
+        '<div class="s-block"><b>老师的一句话</b><p>' + esc(s.advice) + '</p></div></article>';
+    }).join('') || '<div class="empty">暂无学科内容</div>';
+  }
+
+  /* ---------- 路由 ---------- */
+  function currentRoute() {
+    var raw = (location.hash || '').replace(/^#\/?/, '').trim();
+    return views.some(function (v) { return v.id === 'view-' + raw; }) ? raw : 'home';
+  }
+  var NAMES = { home: '首页', archive: '班级档案', members: '班级成员', study: '学习成长', subjects: '学科天地', moments: '精彩瞬间', gallery: '活动掠影', honors: '荣誉墙' };
+
+  var firstRenderDone = false;
+
+  function render() {
+    var route = currentRoute();
+    views.forEach(function (v) { v.classList.toggle('is-active', v.id === 'view-' + route); });
+    if (firstRenderDone) flashRoute();
+    firstRenderDone = true;
+    var key = PARENT[route] || route;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-route]'), function (a) {
+      a.classList.toggle('is-current', a.getAttribute('data-route') === key);
+    });
+    closeDrawer();
+    window.scrollTo(0, 0);
+    if (ALB && ALB.orbs.length) {
+      if (route === 'home') {
+        miniResize();
+        if (!ALB.raf) miniPlace();
+      } else {
+        if (ALB.raf) { cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
+      }
+    }
+    if (SITE) document.title = ((SITE.profile || {}).className || '班级主页') + ' · ' + (NAMES[route] || '');
+    refreshReveal();
+    animateCounters();
+    onScroll();
+  }
+
+  /* ---------- 动效 ---------- */
+  function refreshReveal() {
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) {
+      if (el.classList.contains('is-in')) return;
+      if (!io) { el.classList.add('is-in'); return; }
+      if (el.offsetParent === null) { io.observe(el); return; }   /* 非当前视图：等切换后再判断 */
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        el.classList.add('is-in');
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+
+  function animateCounters() {
+    Array.prototype.forEach.call(document.querySelectorAll('.view.is-active [data-count]'), function (node) {
+      if (node.dataset.done === '1') return;
+      node.dataset.done = '1';
+      var target = parseInt(node.getAttribute('data-count'), 10) || 0;
+      var suffix = node.querySelector('i') ? node.querySelector('i').outerHTML : '';
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / 1100);
+        node.innerHTML = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      node.innerHTML = '0' + suffix;
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- 滚动 ---------- */
+  var bar = $('progressBar'), toTop = $('toTop');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0).toFixed(1) + '%';
+    toTop.classList.toggle('is-show', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- 抽屉 ---------- */
+  var toggle = $('navToggle'), drawer = $('drawer'), mask = $('drawerMask');
+  function closeDrawer() {
+    drawer.classList.remove('is-open'); mask.classList.remove('is-open');
+    toggle.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  function openDrawer() {
+    drawer.classList.add('is-open'); mask.classList.add('is-open');
+    toggle.classList.add('is-open'); toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  toggle.addEventListener('click', function () { drawer.classList.contains('is-open') ? closeDrawer() : openDrawer(); });
+  mask.addEventListener('click', closeDrawer);
+  Array.prototype.forEach.call(drawer.querySelectorAll('a'), function (a) { a.addEventListener('click', closeDrawer); });
+
+  /* ---------- 筛选 ---------- */
+  $('subjectFilters').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.filter-btn');
+    if (!btn) return;
+    Array.prototype.forEach.call(this.querySelectorAll('.filter-btn'), function (b) { b.classList.toggle('is-active', b === btn); });
+    var cat = btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(document.querySelectorAll('#subjectGrid .subject'), function (card) {
+      var show = cat === 'all' || card.getAttribute('data-cat') === cat;
+      card.style.display = show ? '' : 'none';
+      if (show) card.classList.add('is-in');
+    });
+  });
+
+  /* ---------- 首页相册小环（卡片内自动旋转） ---------- */
+  var ALB = { orbs: [], photos: [], angle: 0, paused: false, raf: 0, cyc: 0, cycIdx: 0, hot: null, wheelLock: 0 };
+  ALB.speed = 0.0017;
+
+  function miniStageSize() {
+    var st = $('miniOrbit');
+    return st ? (st.clientWidth || 150) : 150;
+  }
+
+  function miniPlace() {
+    var st = $('miniOrbit');
+    if (!st || !ALB.orbs.length) return;
+    var s = miniStageSize();
+    var cx = s / 2, cy = s / 2;
+    if (!ALB.paused) ALB.angle += ALB.speed;
+    ALB.orbs.forEach(function (el) {
+      var dir = el._ring === 'outer' ? 1 : -1;
+      var a = el._a0 + ALB.angle * dir;
+      var px = cx + Math.cos(a) * s * el._r;
+      var py = cy + Math.sin(a) * s * el._r;
+      el.style.transform = 'translate(' + (px - el._w / 2).toFixed(1) + 'px,' + (py - el._h / 2).toFixed(1) + 'px)';
+    });
+    ALB.raf = requestAnimationFrame(miniPlace);
+  }
+
+  function miniResize() {
+    var st = $('miniOrbit');
+    if (!st || !ALB.orbs.length) return;
+    var s = miniStageSize();
+    var base = Math.max(16, Math.round(s * 0.165));
+    ALB.orbs.forEach(function (el) {
+      var sz = el._ring === 'outer' ? base : Math.round(base * 0.8);
+      el.style.width = el.style.height = sz + 'px';
+      el._w = el._h = sz;
+    });
+  }
+
+  function showLens(g) {
+    var img = $('miniLens'), hole = $('miniHole');
+    if (!img || !hole || !g) return;
+    img.src = g.img;
+    img.alt = g.cap || '班级照片';
+    hole.classList.add('is-live');
+  }
+
+  function stopCycle() { if (ALB.cyc) { clearInterval(ALB.cyc); ALB.cyc = 0; } }
+
+  function startCycle() {
+    stopCycle();
+    if (!ALB.photos.length) return;
+    ALB.cycIdx = 0;
+    var step = function () {
+      showLens(ALB.photos[ALB.cycIdx % ALB.photos.length]);
+      ALB.cycIdx++;
+    };
+    step();
+    ALB.cyc = setInterval(step, 2400);
+  }
+
+  function goAlbum() {
+    if (Date.now() - ALB.wheelLock < 900) return;
+    ALB.wheelLock = Date.now();
+    location.hash = '#/gallery';
+  }
+
+  function bindMini(st) {
+    st._bound = true;
+    st.addEventListener('mouseenter', function () { ALB.paused = true; });
+    st.addEventListener('mouseleave', function () {
+      ALB.paused = false;
+      ALB.hot = null;
+      st.classList.remove('is-focus');
+      $('miniHole').classList.remove('is-live');
+      Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (el) { el.classList.remove('is-hot'); });
+    });
+    st.addEventListener('mouseover', function (ev) {
+      var o = ev.target && ev.target.closest ? ev.target.closest('.morb') : null;
+      if (!o || o === ALB.hot) return;
+      ALB.hot = o;
+      st.classList.add('is-focus');
+      Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (el) { el.classList.toggle('is-hot', el === o); });
+      showLens(o._g);
+    });
+    st.addEventListener('wheel', function (ev) { ev.preventDefault(); goAlbum(); }, { passive: false });
+  }
+
+  function buildAlbum(gal) {
+    var st = $('miniOrbit');
+    if (!st) return;
+    var list = (gal || []).filter(function (g) { return g && g.img; });
+    ALB.photos = list;
+    Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (n) { n.remove(); });
+    ALB.orbs = [];
+    ALB.angle = 0;
+    if (ALB.raf) { cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
+    stopCycle();
+    if (!list.length) {
+      $('miniHoleText').textContent = '暂无照片';
+      $('miniHole').classList.remove('is-live');
+      return;
+    }
+    var outer = Math.min(11, list.length);
+    var inner = Math.max(0, Math.min(6, list.length - outer));
+    var idx = 0;
+    var frag = document.createDocumentFragment();
+    [{ ring: 'outer', num: outer, r: 0.36, off: 0 }, { ring: 'inner', num: inner, r: 0.235, off: 0.55 }].forEach(function (rd) {
+      for (var i = 0; i < rd.num; i++) {
+        var g = list[idx % list.length];
+        var el = document.createElement('figure');
+        el.className = 'morb';
+        el._g = g;
+        el._ring = rd.ring;
+        el._r = rd.r;
+        el._a0 = (i / rd.num) * Math.PI * 2 + rd.off;
+        el.style.width = el.style.height = '20px';
+        el.innerHTML = '<img src="' + esc(g.img) + '" alt="' + esc(g.cap || '班级照片') + '" loading="lazy">';
+        frag.appendChild(el);
+        ALB.orbs.push(el);
+        idx++;
+      }
+    });
+    st.appendChild(frag);
+    miniResize();
+    $('miniHoleText').textContent = list.length + ' 张';
+    $('miniHole').classList.remove('is-live');
+    miniPlace();
+    if (!st._bound) bindMini(st);
+  }
+
+  window.addEventListener('resize', function () {
+    if (ALB.orbs.length) miniResize();
+  });
+
+  /* ---------- 灯箱 ---------- */
+  var shots = [], index = 0, lb = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap');
+  function bindGallery() {
+    shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+    shots.forEach(function (fig, i) {
+      fig.addEventListener('click', function () { showShot(i); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; });
+    });
+  }
+  function showShot(i) {
+    if (!shots.length) return;
+    index = (i + shots.length) % shots.length;
+    var fig = shots[index], img = fig.querySelector('img');
+    lbImg.src = fig.getAttribute('data-full') || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = (fig.getAttribute('data-cap') || img.alt) + '　' + (index + 1) + ' / ' + shots.length;
+  }
+  function closeLb() { lb.classList.remove('is-open'); document.body.style.overflow = ''; }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); showShot(index + 1); });
+  $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); showShot(index - 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowRight') showShot(index + 1);
+    if (e.key === 'ArrowLeft') showShot(index - 1);
+  });
+
+  /* ---------- 初始化 ---------- */
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  }
+
+  window.addEventListener('hashchange', render);
+
+  if (!location.hash) {
+    try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; }
+  }
+
+  function hideBoot() {
+    var boot = document.getElementById('boot');
+    if (!boot) return;
+    boot.classList.add('done');
+    setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 700);
+  }
+
+  function paint(siteData) {
+    renderSite(siteData);
+    render();
+    var bname = (siteData.profile || {}).className || '17 班';
+    var bnode = document.getElementById('bootName');
+    if (bnode) bnode.textContent = bname;
+    document.documentElement.classList.add('ready');
+    setTimeout(hideBoot, 1420);
+  }
+
+  function snapshot() {
+    try { return JSON.parse(document.getElementById('siteData').textContent); }
+    catch (e) { return null; }
+  }
+
+  function failText(msg) {
+    var tip = document.getElementById('bootTip');
+    if (tip) { tip.textContent = '数据读取失败'; tip.style.color = '#b04a3c'; }
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div style="position:fixed;top:0;left:0;right:0;z-index:200;padding:12px 20px;background:#b04a3c;color:#fff;font-size:13px;">静态版数据读取失败：' + esc(msg) + '</div>');
+    render();
+    setTimeout(hideBoot, 1400);
+  }
+
+  (function bootData() {
+    var snap = snapshot();
+    var painted = false;
+    function paintOnce(d) {
+      if (painted) return;
+      painted = true;
+      paint(d);
+    }
+    if (location.protocol === 'file:') {          /* 双击本地打开：浏览器禁止读文件，直接用内嵌快照 */
+      if (snap) return paintOnce(snap);
+      return failText('没有内嵌数据');
+    }
+    setTimeout(function () { if (!painted && snap) paintOnce(snap); }, 2200);  /* 网络太慢先给快照，别白屏 */
+    fetch('data/site.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { paintOnce(d); })
+      .catch(function (err) { if (snap) paintOnce(snap); else failText(err.message); });
+  })();
+})();
+</script>
+</body>
+</html>
