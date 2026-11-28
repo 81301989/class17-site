@@ -13,7 +13,6 @@
   "intro": [
    "我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"
   ],
-  "emblem": [],
   "rules": [
    "上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。",
    "发言先举手，别人说的时候不打断，有不同意见等他说完。",
@@ -62,7 +61,6 @@
   "footerNote": "本网页由孙浩城所作"
  },
  "images": {
-  "emblem": "assets/emblem.png",
   "hero": "uploads/img-11db80faf7a38d5c.jpg",
   "classroom": "uploads/section-classroom.jpg",
   "study": "uploads/section-study.jpg",
@@ -449,5 +447,12 @@
    }
   ],
   "personal": []
+ },
+ "bootAnim": {
+  "enabled": true,
+  "minMs": 1420,
+  "fadeMs": 500,
+  "tip": "正在加载班级内容…",
+  "mark": "17"
  }
 }
