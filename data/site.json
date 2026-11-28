@@ -90,7 +90,7 @@
    "auto": "manual"
   },
   {
-   "value": 10,
+   "value": 11,
    "suffix": "位",
    "label": "科任老师",
    "auto": "manual"
@@ -99,7 +99,7 @@
    "value": 1,
    "suffix": "项",
    "label": "集体与个人荣誉",
-   "auto": "manual"
+   "auto": "honors"
   }
  ],
  "notices": [],
