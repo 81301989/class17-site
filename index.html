@@ -135,7 +135,7 @@ ul{margin:0;padding:0;list-style:none}
 .stat b i{font-style:normal;font-size:14px;color:var(--muted);margin-left:4px;letter-spacing:.1em}
 .stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
 
-.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .entry-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:.4s cubic-bezier(.2,.7,.3,1);position:relative}
 .entry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(191,138,60,.4)}
 .entry-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e4d8}
@@ -463,6 +463,30 @@ ul{margin:0;padding:0;list-style:none}
 .album-lock .lock-btn:hover{background:var(--teal-light,#3a7a86)}
 .album-lock .lock-err{margin:0;min-height:18px;font-size:13px;color:#b04a3c;letter-spacing:.04em}
 .lock-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#e9eef0,#dbe4e7);color:#7b8b91;font-size:30px;border:1px solid rgba(31,77,87,.10)}
+
+/* ---------- 课间十分钟 ---------- */
+.kiosk-stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f1c23}
+.kiosk-lock{padding:54px 26px 44px;text-align:center;background:var(--paper)}
+.kiosk-lock .kl-badge{display:inline-block;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.28em;color:var(--gold);border:1px solid rgba(191,138,60,.5);padding:6px 12px;border-radius:2px}
+.kiosk-lock h3{margin-top:20px;font-size:24px}
+.kiosk-lock p{margin:12px auto 0;max-width:560px;font-size:13.5px;color:var(--ink-soft);font-weight:300;line-height:1.9}
+.kl-row{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.kl-row input{width:170px;padding:12px 8px;text-align:center;font:700 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.26em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--teal);outline:none}
+.kl-row input:focus{border-color:var(--gold)}
+.kl-msg{margin-top:14px;font-size:12.5px;color:#b04a3c;min-height:18px}
+.kiosk-game{display:block}
+.kg-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:rgba(0,0,0,.28);color:#efe7d6;font-size:12.5px;letter-spacing:.06em}
+.kg-hud b{font-family:var(--serif);font-size:16px;color:#ffd479}
+#pgCanvas{display:block;width:100%;height:auto;background:#87c9e8;touch-action:none}
+.kg-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(9,20,26,.82);color:#f4ede1;text-align:center;padding:20px;z-index:5}
+.kg-overlay h3{font-size:26px;color:#ffe3a1}
+.kg-overlay p{font-size:13.5px;color:#cfc6b6;max-width:470px}
+.kg-overlay .btn{border-color:#ffd479;color:#ffd479;background:transparent}
+.kg-pad{display:none;gap:10px;padding:12px;justify-content:center;background:rgba(0,0,0,.3)}
+.kg-pad button{width:66px;height:44px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#f4ede1;font-size:16px;font-family:inherit}
+.kg-pad button:active{background:rgba(255,212,121,.25)}
+@media (max-width:760px){.kg-pad{display:flex}}
+.kiosk-lock[hidden],.kiosk-game[hidden],.kg-overlay[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -908,6 +932,9 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ===== 课间十分钟 ===== -->
+
+
 </main>
 
 <footer class="site-footer">
@@ -983,6 +1010,34 @@ ul{margin:0;padding:0;list-style:none}
      只翻固定文案（导航、栏目标题、按钮、提示），后台填的正文原样保留。
      用「整段文字精确匹配」的方式替换，切回中文时按存下的原文还原。 */
   var I18N_EN = {
+    '键盘：← → 移动，↑ 或空格起跳；手机用画面下方的按键。踩到小怪头才算得分，从侧面撞上就重来。': 'Keyboard: ← → to move, ↑ or Space to jump; on a phone use the buttons below the screen. Stomping a monster on the head scores; hitting it from the side restarts the round.',
+    '课间十分钟': 'Break Time',
+    '再外加课间十分钟': 'plus ten minutes of break',
+    '外加课间十分钟': 'plus ten minutes of break',
+    '04 / 课间': '04 / Break',
+    '进入游戏': 'Play',
+    '小游戏': 'Mini game',
+    '下课铃响，脑子放空十分钟：往右跑、踩扁小怪、收集金币，跑到旗子就算过关。': 'The bell rings and you get ten empty minutes: run right, stomp the little monsters, collect coins, and reach the flag to clear the round.',
+    '从课桌上的笔记，到操场上的呐喊，再到下课铃响后的十分钟——四扇门，通向同一间教室。': 'From notes on the desk to cheers on the track, and to the ten minutes after the bell — four doors lead into the same classroom.',
+    '下课铃响后的十分钟：横版闯关、踩小怪、收金币。要通行密钥才能开局。': 'Ten minutes after the bell: a side-scrolling run, stomping little monsters and collecting coins. A passkey is required to start.',
+    '这局要通行密钥': 'This round needs a passkey',
+    '四位字母或数字，向班主任要一把。同一时间只有一把有效密钥，换了新的，旧的立即作废；刷新页面也会重新上锁。': 'Four letters or digits — ask the class teacher for one. Only one key works at a time; a new key cancels the old one, and refreshing the page locks it again.',
+    '通行密钥': 'Passkey',
+    '进入': 'Enter',
+    '密钥格式不对：四位字母或数字': 'The key must be four letters or digits',
+    '正在验证…': 'Checking…',
+    '密钥不正确，请再试一次': 'Wrong key, please try again',
+    '连接不上本地服务，请通过「启动站点.bat」打开': 'Cannot reach the local service. Please open the site through 启动站点.bat',
+    '准备好了吗': 'Ready?',
+    '按开始，跑到最右边的旗子。': 'Press Start and run to the flag on the far right.',
+    '开始': 'Start',
+    '得分': 'Score',
+    '← → 移动，↑ 跳跃': '← → move, ↑ jump',
+    '通关！': 'Cleared!',
+    '跑到终点啦。': 'You reached the flag.',
+    '再来一局': 'Play again',
+    '被撞到了，再来一次': 'Ouch — try again',
+    '别急，先退后两步，等它转身再踩过去。': 'Back off two steps, wait for it to turn, then jump on its head.',
     '站点更新': 'Site update', '这次改了什么': 'What changed',
     '每个新版本只提示一次': 'Shown once per new version', '知道了': 'Got it',
     '这次更新会一直提示，直到后台关掉': 'Shown on every visit until it is switched off in the admin panel',
@@ -1045,7 +1100,7 @@ ul{margin:0;padding:0;list-style:none}
     '暂无方法': 'No methods yet', '暂无内容': 'Nothing yet', '暂未填写': 'Not filled in yet',
     '暂未排课': 'Timetable empty', '暂未添加数据': 'No figures yet', '还没有照片': 'No photos yet'
   };
-  var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors' };
+  var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors', kiosk: 'Break Time' };
 
   /* 后台填的正文：按原文逐条给英文，改过原文的条目会退回中文显示 */
   var I18N_DATA = {
@@ -1154,6 +1209,34 @@ ul{margin:0;padding:0;list-style:none}
      这两本词典的键是「英文译文」，查法：中文原文 → 英文 → 目标语言。
      英文没翻的条目会回落中文；日韩没翻的条目会回落英文。 */
   var I18N_JA = {
+    'Keyboard: ← → to move, ↑ or Space to jump; on a phone use the buttons below the screen. Stomping a monster on the head scores; hitting it from the side restarts the round.': 'キーボード：← → で移動、↑ またはスペースでジャンプ。スマホでは画面下のボタンを使います。敵の頭を踏むと得点、横からぶつかると最初からやり直しです。',
+    'Break Time': '休み時間',
+    'plus ten minutes of break': 'さらに十分の休み時間',
+    'plus ten minutes of break': 'さらに十分の休み時間',
+    '04 / Break': '04 / 休み',
+    'Play': '遊ぶ',
+    'Mini game': 'ミニゲーム',
+    'The bell rings and you get ten empty minutes: run right, stomp the little monsters, collect coins, and reach the flag to clear the round.': 'チャイムが鳴って十分間だけ頭を空に：右へ走り、小さな敵を踏み、コインを集め、旗まで行けばクリアです。',
+    'From notes on the desk to cheers on the track, and to the ten minutes after the bell — four doors lead into the same classroom.': '机の上のノートから、グラウンドの声援、そしてチャイムの後の十分へ——四つの扉は同じ教室につながっています。',
+    'Ten minutes after the bell: a side-scrolling run, stomping little monsters and collecting coins. A passkey is required to start.': 'チャイムの後の十分：横スクロールのステージ、小さな敵を踏んでコインを集めます。開始には合言葉が必要です。',
+    'This round needs a passkey': 'この回は合言葉が必要です',
+    'Four letters or digits — ask the class teacher for one. Only one key works at a time; a new key cancels the old one, and refreshing the page locks it again.': '四桁の英字または数字で、担任の先生に聞いてください。有効な合言葉は常に一つだけ。新しいものを作ると古いものはすぐ無効になり、ページを更新すると再びロックされます。',
+    'Passkey': '合言葉',
+    'Enter': '入る',
+    'The key must be four letters or digits': '合言葉は英字か数字の四桁です',
+    'Checking…': '確認中…',
+    'Wrong key, please try again': '合言葉が違います。もう一度お試しください',
+    'Cannot reach the local service. Please open the site through 启动站点.bat': 'ローカルサービスに接続できません。「启动站点.bat」から開いてください',
+    'Ready?': '準備はいい？',
+    'Press Start and run to the flag on the far right.': 'スタートを押して、一番右の旗まで走ってください。',
+    'Start': 'スタート',
+    'Score': 'スコア',
+    '← → move, ↑ jump': '← → 移動、↑ ジャンプ',
+    'Cleared!': 'クリア！',
+    'You reached the flag.': 'ゴールの旗に着きました。',
+    'Play again': 'もう一回',
+    'Ouch — try again': 'ぶつかりました。もう一度',
+    'Back off two steps, wait for it to turn, then jump on its head.': '少し下がって、敵が向きを変えたら頭を踏んでください。',
     'Site update': 'サイト更新', 'What changed': '今回の変更',
     'Shown once per new version': '新しい版で一度だけ表示', 'Got it': '了解しました',
     'Shown on every visit until it is switched off in the admin panel': '管理画面で止めるまで毎回表示されます',
@@ -1320,6 +1403,34 @@ ul{margin:0;padding:0;list-style:none}
   };
 
   var I18N_KO = {
+    'Keyboard: ← → to move, ↑ or Space to jump; on a phone use the buttons below the screen. Stomping a monster on the head scores; hitting it from the side restarts the round.': '키보드: ← → 이동, ↑ 또는 스페이스 점프. 휴대폰에서는 화면 아래 버튼을 사용하세요. 몬스터 머리를 밟으면 점수, 옆에서 부딪히면 처음부터 다시 시작합니다.',
+    'Break Time': '쉬는 시간',
+    'plus ten minutes of break': '그리고 10분의 쉬는 시간',
+    'plus ten minutes of break': '그리고 10분의 쉬는 시간',
+    '04 / Break': '04 / 쉬는 시간',
+    'Play': '게임 시작',
+    'Mini game': '미니 게임',
+    'The bell rings and you get ten empty minutes: run right, stomp the little monsters, collect coins, and reach the flag to clear the round.': '종이 울리고 십 분 동안 머리를 비우세요: 오른쪽으로 달리고, 작은 몬스터를 밟고, 코인을 모아 깃발에 닿으면 클리어입니다.',
+    'From notes on the desk to cheers on the track, and to the ten minutes after the bell — four doors lead into the same classroom.': '책상 위 노트에서 운동장의 함성, 그리고 종이 울린 뒤의 10분까지—네 개의 문이 같은 교실로 이어집니다.',
+    'Ten minutes after the bell: a side-scrolling run, stomping little monsters and collecting coins. A passkey is required to start.': '종이 울린 뒤 10분: 횡스크롤 달리기, 몬스터 밟기, 코인 모으기. 시작하려면 출입 키가 필요합니다.',
+    'This round needs a passkey': '이번 판은 출입 키가 필요합니다',
+    'Four letters or digits — ask the class teacher for one. Only one key works at a time; a new key cancels the old one, and refreshing the page locks it again.': '네 글자(영문 또는 숫자)를 담임 선생님께 받으세요. 유효한 키는 한 번에 하나뿐이고, 새 키를 만들면 옛 키는 즉시 무효가 되며, 페이지를 새로 고치면 다시 잠깁니다.',
+    'Passkey': '출입 키',
+    'Enter': '입장',
+    'The key must be four letters or digits': '키는 영문 또는 숫자 네 글자입니다',
+    'Checking…': '확인 중…',
+    'Wrong key, please try again': '키가 올바르지 않습니다. 다시 시도해 주세요',
+    'Cannot reach the local service. Please open the site through 启动站点.bat': '로컬 서비스에 연결할 수 없습니다. 「启动站点.bat」로 여세요',
+    'Ready?': '준비됐나요?',
+    'Press Start and run to the flag on the far right.': '시작을 누르고 맨 오른쪽 깃발까지 달리세요.',
+    'Start': '시작',
+    'Score': '점수',
+    '← → move, ↑ jump': '← → 이동, ↑ 점프',
+    'Cleared!': '클리어!',
+    'You reached the flag.': '결승 깃발에 닿았습니다.',
+    'Play again': '다시 하기',
+    'Ouch — try again': '부딪혔습니다. 다시 도전',
+    'Back off two steps, wait for it to turn, then jump on its head.': '조금 물러나서 몬스터가 방향을 바꾸면 머리를 밟으세요.',
     'Site update': '사이트 업데이트', 'What changed': '이번 변경 내용',
     'Shown once per new version': '새 버전마다 한 번만 표시', 'Got it': '확인',
     'Shown on every visit until it is switched off in the admin panel': '관리자 화면에서 끄기 전까지 매번 표시됩니다',
@@ -1488,8 +1599,8 @@ ul{margin:0;padding:0;list-style:none}
   var DICTS = { ja: I18N_JA, ko: I18N_KO };
   var TITLES = {
     en: NAMES_EN,
-    ja: { home: 'ホーム', archive: 'アーカイブ', members: 'メンバー', study: '学び', subjects: '学科', moments: '瞬間', gallery: 'ギャラリー', honors: '栄誉' },
-    ko: { home: '홈', archive: '아카이브', members: '멤버', study: '배움', subjects: '교과', moments: '순간', gallery: '갤러리', honors: '명예' }
+    ja: { home: 'ホーム', archive: 'アーカイブ', members: 'メンバー', study: '学び', subjects: '学科', moments: '瞬間', gallery: 'ギャラリー', honors: '栄誉', kiosk: '休み時間' },
+    ko: { home: '홈', archive: '아카이브', members: '멤버', study: '배움', subjects: '교과', moments: '순간', gallery: '갤러리', honors: '명예', kiosk: '쉬는 시간' }
   };
   var LANG_ATTR = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
   var MOTTO_PREFIX = { en: 'Motto: ', ja: '班訓：', ko: '교훈: ' };
@@ -1890,7 +2001,7 @@ ul{margin:0;padding:0;list-style:none}
     var raw = (location.hash || '').replace(/^#\/?/, '').trim();
     return views.some(function (v) { return v.id === 'view-' + raw; }) ? raw : 'home';
   }
-  var NAMES = { home: '首页', archive: '班级档案', members: '班级成员', study: '学习成长', subjects: '学科天地', moments: '精彩瞬间', gallery: '活动掠影', honors: '荣誉墙' };
+  var NAMES = { home: '首页', archive: '班级档案', members: '班级成员', study: '学习成长', subjects: '学科天地', moments: '精彩瞬间', gallery: '活动掠影', honors: '荣誉墙', kiosk: '课间十分钟' };
 
   var firstRenderDone = false;
 
@@ -1903,6 +2014,7 @@ ul{margin:0;padding:0;list-style:none}
     Array.prototype.forEach.call(document.querySelectorAll('[data-route]'), function (a) {
       a.classList.toggle('is-current', a.getAttribute('data-route') === key);
     });
+    if (route === 'kiosk') kioskEnter(); else if (PG) PG.pause();
     closeDrawer();
     window.scrollTo(0, 0);
     if (SITE) document.title = ((SITE.profile || {}).className || '班级主页') + ' · ' + (NAMES[route] || '');
@@ -1981,6 +2093,362 @@ ul{margin:0;padding:0;list-style:none}
       if (show) card.classList.add('is-in');
     });
   });
+
+
+  /* ---------- 课间十分钟：通行密钥 ---------- */
+  var KIOSK_ON = false;          /* 只记在内存里，刷新即重新上锁 */
+  var PG = null;
+
+  function kioskShow(locked) {
+    var lockEl = $('kioskLock'), gameEl = $('kioskGame');
+    if (!lockEl || !gameEl) return;
+    lockEl.hidden = !locked;
+    gameEl.hidden = locked;
+  }
+
+  function kioskOverlay(titleZh, descZh, btnZh) {
+    var ov = $('kgOverlay');
+    if (!ov) return;
+    $('kgTitle').textContent = trFixed(titleZh) || titleZh;
+    $('kgDesc').textContent = trFixed(descZh) || descZh;
+    $('kgBtn').textContent = trFixed(btnZh) || btnZh;
+    ov.hidden = false;
+  }
+
+  function kioskEnter() {
+    kioskShow(!KIOSK_ON);
+    if (KIOSK_ON) {
+      if (PG) PG.pause();
+      kioskOverlay('准备好了吗', '按开始，跑到最右边的旗子。', '开始');
+    }
+  }
+
+  function kioskUnlock() {
+    var input = $('kioskKey'), msg = $('kioskMsg'), btn = $('kioskGo');
+    if (!input || !msg || !btn) return;
+    var v = String(input.value || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 4);
+    input.value = v;
+    if (v.length !== 4) { msg.textContent = trFixed('密钥格式不对：四位字母或数字') || '密钥格式不对：四位字母或数字'; return; }
+    msg.textContent = trFixed('正在验证…') || '正在验证…';
+    btn.disabled = true;
+    fetch('/api/kiosk/verify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: v })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      btn.disabled = false;
+      if (!res.ok) {
+        var err = res.error || '密钥不正确，请再试一次';
+        msg.textContent = trFixed(err) || err;
+        return;
+      }
+      KIOSK_ON = true;
+      msg.textContent = '';
+      input.value = '';
+      kioskShow(false);
+      kioskOverlay('准备好了吗', '按开始，跑到最右边的旗子。', '开始');
+      var st = $('kioskStage');
+      if (st && st.scrollIntoView) st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      saveLangHack();
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = trFixed('连接不上本地服务，请通过「启动站点.bat」打开') || '连接不上本地服务，请通过「启动站点.bat」打开';
+    });
+  }
+  function saveLangHack() {}
+
+  if ($('kioskGo')) {
+    $('kioskGo').addEventListener('click', kioskUnlock);
+    $('kioskKey').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); kioskUnlock(); } });
+    $('kioskKey').addEventListener('input', function () {
+      this.value = String(this.value || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 4);
+    });
+  }
+
+  if ($('kgBtn')) $('kgBtn').addEventListener('click', function () { if (!PG) PG = makeGame(); if (PG) PG.start(); });
+
+  if ($('kgPadDummy')) { /* 占位，无实际用途 */ }
+
+  function bindPad(el) {
+    Array.prototype.forEach.call(el.querySelectorAll('button[data-k]'), function (b) {
+      var k = b.getAttribute('data-k');
+      function down(e) { e.preventDefault(); if (PG) PG.key(k, true); }
+      function up(e) { e.preventDefault(); if (PG) PG.key(k, false); }
+      b.addEventListener('pointerdown', down);
+      b.addEventListener('pointerup', up);
+      b.addEventListener('pointerleave', up);
+      b.addEventListener('pointercancel', up);
+    });
+  }
+
+  /* ---------- 横版闯关 ---------- */
+  function makeGame() {
+    var cv = $('pgCanvas');
+    if (!cv || !cv.getContext) return null;
+    var ctx = cv.getContext('2d');
+    var W = 960, H = 380, GROUND = 320, WORLD = 2760, FLAG = 2580;
+    var keys = { left: false, right: false, jump: false };
+    var on = false, raf = 0, t = 0, score = 0, won = false, dying = false, cam = 0, jumpHeld = false;
+    var p, coins, enemies, plats, pipes;
+
+    function hud() { var el = $('kgScore'); if (el) el.textContent = String(score); }
+
+    function reset() {
+      p = { x: 40, y: GROUND - 34, w: 22, h: 34, vx: 0, vy: 0, on: true, step: 0 };
+      score = 0; won = false; dying = false; t = 0; cam = 0; jumpHeld = false;
+      coins = [];
+      var cps = [[300,296],[344,296],[500,214],[540,214],[580,214],[790,184],[830,184],[870,184],
+                 [1080,224],[1120,224],[1160,224],[1480,204],[1520,204],[1560,204],[1880,214],[1920,214],[1960,214]];
+      for (var i = 0; i < cps.length; i++) coins.push({ x: cps[i][0], y: cps[i][1], got: 0 });
+      enemies = [
+        { x: 640, y: GROUND - 24, w: 24, h: 24, dir: -1, min: 560, max: 780, dead: 0 },
+        { x: 1340, y: GROUND - 24, w: 24, h: 24, dir: 1, min: 1220, max: 1520, dead: 0 },
+        { x: 2060, y: GROUND - 24, w: 24, h: 24, dir: -1, min: 1940, max: 2260, dead: 0 }
+      ];
+      plats = [
+        { x: 460, y: 230, w: 150 }, { x: 760, y: 200, w: 140 }, { x: 1040, y: 240, w: 170 },
+        { x: 1440, y: 220, w: 160 }, { x: 1840, y: 230, w: 170 }
+      ];
+      pipes = [
+        { x: 980, y: GROUND - 76, w: 46, h: 76 },
+        { x: 1700, y: GROUND - 58, w: 40, h: 58 },
+        { x: 2300, y: GROUND - 76, w: 46, h: 76 }
+      ];
+      hud();
+    }
+
+    function start() {
+      reset();
+      var ov = $('kgOverlay'); if (ov) ov.hidden = true;
+      on = true;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function pause() { on = false; cancelAnimationFrame(raf); }
+
+    function key(k, v) { if (keys[k] !== undefined) keys[k] = !!v; }
+
+    function hurt() {
+      if (dying) return;
+      dying = true; pause();
+      kioskOverlay('被撞到了，再来一次', '别急，先退后两步，等它转身再踩过去。', '再来一局');
+    }
+
+    function update() {
+      t++;
+      var acc = 0.62, maxV = 6.4;
+      if (keys.right) p.vx += acc;
+      if (keys.left) p.vx -= acc;
+      if (!keys.left && !keys.right) p.vx *= 0.86;
+      if (p.vx > maxV) p.vx = maxV;
+      if (p.vx < -maxV) p.vx = -maxV;
+      p.x += p.vx;
+      if (p.x < 0) { p.x = 0; p.vx = 0; }
+      if (p.x > WORLD - p.w) p.x = WORLD - p.w;
+
+      if (keys.jump && p.on && !jumpHeld) { p.vy = -12.4; p.on = false; jumpHeld = true; }
+      if (!keys.jump) jumpHeld = false;
+
+      p.vy += 0.62;
+      if (p.vy > 14) p.vy = 14;
+      var prevBottom = p.y + p.h;
+      p.y += p.vy;
+      p.on = false;
+      for (var i = 0; i < plats.length; i++) {
+        var pl = plats[i];
+        if (p.vy >= 0 && p.x + p.w > pl.x + 4 && p.x < pl.x + pl.w - 4) {
+          var pb = p.y + p.h;
+          if (prevBottom <= pl.y + 2 && pb >= pl.y) { p.y = pl.y - p.h; p.vy = 0; p.on = true; }
+        }
+      }
+      if (p.y + p.h >= GROUND) { p.y = GROUND - p.h; p.vy = 0; p.on = true; }
+      if (Math.abs(p.vx) > 0.6) p.step += Math.abs(p.vx) * 0.09;
+
+      for (var j = 0; j < enemies.length; j++) {
+        var e = enemies[j];
+        if (e.dead) continue;
+        e.x += e.dir * 1.5;
+        if (e.x < e.min) { e.x = e.min; e.dir = 1; }
+        if (e.x > e.max) { e.x = e.max; e.dir = -1; }
+        if (p.x + p.w > e.x + 3 && p.x < e.x + e.w - 3 && p.y + p.h > e.y + 3 && p.y < e.y + e.h) {
+          if (p.vy > 2 && (p.y + p.h - (e.y + 8)) < 16) { e.dead = 1; p.vy = -9; score += 2; hud(); }
+          else hurt();
+        }
+      }
+
+      for (var k = 0; k < coins.length; k++) {
+        var c = coins[k];
+        if (c.got) continue;
+        if (Math.abs((p.x + p.w / 2) - c.x) < 17 && Math.abs((p.y + p.h / 2) - c.y) < 22) { c.got = 1; score += 1; hud(); }
+      }
+
+      cam = Math.max(0, Math.min(WORLD - W, p.x - 320));
+
+      if (!won && p.x + p.w >= FLAG) {
+        won = true; pause();
+        kioskOverlay('通关！', '跑到终点啦。', '再来一局');
+      }
+    }
+
+    function cloud(x, y) {
+      ctx.beginPath();
+      ctx.arc(x, y, 16, 0, Math.PI * 2);
+      ctx.arc(x + 18, y + 4, 12, 0, Math.PI * 2);
+      ctx.arc(x - 18, y + 5, 11, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function draw() {
+      var g = ctx.createLinearGradient(0, 0, 0, GROUND);
+      g.addColorStop(0, '#8ed2f0'); g.addColorStop(0.7, '#cfe9ef'); g.addColorStop(1, '#e6f2e7');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(118,168,148,.32)';
+      for (var i = 0; i < 8; i++) {
+        var hx = i * 400 - cam * 0.5;
+        if (hx > -260 && hx < W + 260) {
+          ctx.beginPath(); ctx.moveTo(hx, GROUND);
+          ctx.quadraticCurveTo(hx + 95, GROUND - 150, hx + 210, GROUND);
+          ctx.fill();
+        }
+      }
+
+      ctx.fillStyle = 'rgba(255,255,255,.8)';
+      var cxs = [80, 520, 950, 1420, 1980, 2500];
+      for (var j = 0; j < cxs.length; j++) {
+        var sx = cxs[j] - cam * 0.32;
+        if (sx > -140 && sx < W + 140) cloud(sx, 62 + (j % 3) * 26);
+      }
+
+      ctx.fillStyle = '#4f8a55'; ctx.fillRect(0, GROUND, W, 14);
+      ctx.fillStyle = '#7a5a3d'; ctx.fillRect(0, GROUND + 14, W, H - GROUND - 14);
+      ctx.strokeStyle = 'rgba(255,255,255,.10)';
+      ctx.lineWidth = 1;
+      for (var bx = -(cam % 44); bx < W; bx += 44) {
+        ctx.beginPath(); ctx.moveTo(bx, GROUND + 16); ctx.lineTo(bx + 22, GROUND + 44); ctx.stroke();
+      }
+
+      for (var q = 0; q < pipes.length; q++) {
+        var pp = pipes[q], px = pp.x - cam;
+        if (px > -80 && px < W + 80) {
+          ctx.fillStyle = '#2f7d4f'; ctx.fillRect(px, pp.y + 12, pp.w, pp.h - 12);
+          ctx.fillStyle = '#3f9b62'; ctx.fillRect(px - 6, pp.y, pp.w + 12, 16);
+          ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(px + 4, pp.y + 18, 5, pp.h - 24);
+        }
+      }
+
+      for (var r = 0; r < plats.length; r++) {
+        var pl = plats[r], lx = pl.x - cam;
+        if (lx > -pl.w - 20 && lx < W + 20) {
+          ctx.fillStyle = '#8a6741'; ctx.fillRect(lx, pl.y + 8, pl.w, 22);
+          ctx.fillStyle = '#5da35f'; ctx.fillRect(lx - 3, pl.y, pl.w + 6, 9);
+          ctx.strokeStyle = 'rgba(255,255,255,.12)';
+          for (var b2 = lx + 10; b2 < lx + pl.w; b2 += 26) {
+            ctx.beginPath(); ctx.moveTo(b2, pl.y + 10); ctx.lineTo(b2 + 10, pl.y + 30); ctx.stroke();
+          }
+        }
+      }
+
+      for (var c2 = 0; c2 < coins.length; c2++) {
+        var cn = coins[c2];
+        if (cn.got) continue;
+        var cx = cn.x - cam;
+        if (cx < -20 || cx > W + 20) continue;
+        var wob = Math.abs(Math.cos(t * 0.08 + c2));
+        ctx.fillStyle = '#ffcf3f';
+        ctx.beginPath(); ctx.ellipse(cx, cn.y, 7 * (0.35 + wob * 0.65) + 1, 7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.ellipse(cx, cn.y, 2 * wob, 2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (var m = 0; m < enemies.length; m++) {
+        var en = enemies[m];
+        if (en.dead) continue;
+        var ex = en.x - cam;
+        if (ex < -40 || ex > W + 40) continue;
+        ctx.fillStyle = '#8b5a3c';
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ex, en.y, en.w, en.h, 6) : ctx.fillRect(ex, en.y, en.w, en.h);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(ex + 7, en.y + 9, 3.2, 0, Math.PI * 2); ctx.arc(ex + 17, en.y + 9, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#20140d';
+        ctx.beginPath(); ctx.arc(ex + 7 + en.dir, en.y + 9, 1.6, 0, Math.PI * 2); ctx.arc(ex + 17 + en.dir, en.y + 9, 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#6b422a';
+        ctx.fillRect(ex + 2, en.y + en.h - 3, 7, 3); ctx.fillRect(ex + 15, en.y + en.h - 3, 7, 3);
+      }
+
+      var fx = FLAG - cam;
+      if (fx > -40 && fx < W + 40) {
+        ctx.fillStyle = '#8a6741'; ctx.fillRect(fx, GROUND - 118, 4, 118);
+        ctx.fillStyle = '#f2c14e';
+        var wave = Math.sin(t * 0.07) * 5;
+        ctx.beginPath();
+        ctx.moveTo(fx + 4, GROUND - 118);
+        ctx.lineTo(fx + 42, GROUND - 106 + wave);
+        ctx.lineTo(fx + 4, GROUND - 88);
+        ctx.fill();
+        ctx.fillStyle = '#fff8e6';
+        ctx.beginPath(); ctx.arc(fx + 12, GROUND - 103 + wave * 0.3, 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      var px2 = p.x - cam, py2 = p.y;
+      ctx.fillStyle = 'rgba(0,0,0,.16)';
+      ctx.beginPath(); ctx.ellipse(px2 + p.w / 2, GROUND, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#2b4c73';
+      var leg = Math.sin(p.step) * 5;
+      ctx.fillRect(px2 + 2, py2 + 24, 7, 10 + (p.on ? leg : -4));
+      ctx.fillRect(px2 + 13, py2 + 24, 7, 10 - (p.on ? leg : 4));
+
+      ctx.fillStyle = '#f4f7fb';
+      ctx.fillRect(px2 + 1, py2 + 15, 20, 12);
+      ctx.fillStyle = '#2b4c73';
+      ctx.fillRect(px2 + 1, py2 + 15, 20, 4);
+
+      ctx.fillStyle = '#e9c79b';
+      ctx.fillRect(px2 + 5, py2 + 3, 13, 12);
+      ctx.fillStyle = '#3a2a20';
+      ctx.fillRect(px2 + 5, py2, 13, 6);
+      ctx.fillStyle = '#1d1410';
+      ctx.fillRect(px2 + (p.vx >= 0 ? 13 : 7), py2 + 8, 2, 2);
+
+      ctx.fillStyle = '#b5563f';
+      ctx.fillRect(px2 - 1, py2 + 18, 4, 8);
+
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.fillRect(0, 0, W, 2);
+    }
+
+    function frame() {
+      if (!on) return;
+      update();
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+
+    function down(e) {
+      if (!on && !won) return;
+      var k = e.key;
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A') { keys.left = true; e.preventDefault(); }
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { keys.right = true; e.preventDefault(); }
+      else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { keys.jump = true; e.preventDefault(); }
+    }
+    function up(e) {
+      var k = e.key;
+      if (k === 'ArrowLeft' || k === 'a' || k === 'A') keys.left = false;
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') keys.right = false;
+      else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') keys.jump = false;
+    }
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+
+    var pad = document.querySelector('.kg-pad');
+    if (pad) bindPad(pad);
+
+    reset();
+    draw();
+
+    return { start: start, pause: pause, key: key };
+  }
 
   /* ---------- 初始化 ---------- */
   if ('IntersectionObserver' in window) {
