@@ -186,7 +186,7 @@
  },
  "bootAnim": {
   "enabled": true,
-  "minMs": 1420,
+  "minMs": 140,
   "fadeMs": 500,
   "tip": "正在加载班级内容…",
   "mark": "17"
