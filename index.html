@@ -542,7 +542,7 @@ ul{margin:0;padding:0;list-style:none}
       <p class="hero-desc" id="heroText"></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/archive">认识我们</a>
-        
+        <a class="btn btn-ghost" href="#/moments">看精彩瞬间</a>
       </div>
     </div>
   </div>
@@ -555,22 +555,22 @@ ul{margin:0;padding:0;list-style:none}
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Three Chapters</div>
-        <h2>三个章节</h2>
-              </div>
+        <h2>三个章节，<em>一条路走到底</em></h2>
+        <p class="section-lead">从课桌上的笔记，到操场上的呐喊——档案、成长、瞬间，三扇门通向同一间教室。</p>
+      </div>
       <div class="entry-grid">
         <a class="entry-card reveal" href="#/archive">
-          <div class="entry-media"><img id="entryImg1" src="assets/classroom.jpg" alt="教室"><span class="entry-num">01 / 档案</span></div>
+          <div class="entry-media"><img loading="lazy" decoding="async" id="entryImg1" src="assets/classroom.jpg" alt="教室"><span class="entry-num">01 / 档案</span></div>
           <div class="entry-body"><h3>班级档案</h3><p>班训、班委与公约。先认识这间教室里的人，再谈我们要去的地方。</p><span class="entry-more">进入档案</span></div>
         </a>
         <a class="entry-card reveal" href="#/study" data-delay="1">
-          <div class="entry-media"><img id="entryImg2" src="assets/study.jpg" alt="课堂"><span class="entry-num">02 / 成长</span></div>
+          <div class="entry-media"><img loading="lazy" decoding="async" id="entryImg2" src="assets/study.jpg" alt="课堂"><span class="entry-num">02 / 成长</span></div>
           <div class="entry-body"><h3>学习成长</h3><p>一张课表、三种方法、八门学科的本周重点，把分数背后的东西真正学会。</p><span class="entry-more">进入成长</span></div>
         </a>
         <a class="entry-card reveal" href="#/moments" data-delay="2">
-          <div class="entry-media"><img id="entryImg3" src="assets/sports.jpg" alt="运动会"><span class="entry-num">03 / 瞬间</span></div>
+          <div class="entry-media"><img loading="lazy" decoding="async" id="entryImg3" src="assets/sports.jpg" alt="运动会"><span class="entry-num">03 / 瞬间</span></div>
           <div class="entry-body"><h3>精彩瞬间</h3><p>运动会、读书会、义卖与荣誉墙。那些热闹的、明亮的、被反复提起的时刻。</p><span class="entry-more">进入瞬间</span></div>
         </a>
-        
       </div>
     </div>
   </div>
@@ -611,7 +611,7 @@ ul{margin:0;padding:0;list-style:none}
 <!-- ===== 班级档案 ===== -->
 <section class="view" id="view-archive">
   <div class="page-hero">
-    <img class="bg" id="archiveImg" src="assets/classroom.jpg" alt="教室">
+    <img loading="lazy" decoding="async" class="bg" id="archiveImg" src="assets/classroom.jpg" alt="教室">
     <span class="page-level">二级页面</span>
     <div class="page-hero-inner">
       <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>班级档案</em></div>
@@ -718,7 +718,7 @@ ul{margin:0;padding:0;list-style:none}
 <!-- ===== 学习成长 ===== -->
 <section class="view" id="view-study">
   <div class="page-hero">
-    <img class="bg" id="studyImg" src="assets/study.jpg" alt="课堂">
+    <img loading="lazy" decoding="async" class="bg" id="studyImg" src="assets/study.jpg" alt="课堂">
     <span class="page-level">二级页面</span>
     <div class="page-hero-inner">
       <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>学习成长</em></div>
@@ -827,7 +827,7 @@ ul{margin:0;padding:0;list-style:none}
 <!-- ===== 精彩瞬间 ===== -->
 <section class="view" id="view-moments">
   <div class="page-hero">
-    <img class="bg" id="momentsImg" src="assets/sports.jpg" alt="运动会">
+    <img loading="lazy" decoding="async" class="bg" id="momentsImg" src="assets/sports.jpg" alt="运动会">
     <span class="page-level">二级页面</span>
     <div class="page-hero-inner">
       <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>精彩瞬间</em></div>
@@ -853,20 +853,17 @@ ul{margin:0;padding:0;list-style:none}
 
   <div class="section tight" style="background:rgba(31,74,82,.035)">
     <div class="wrap">
-      <div style="margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
-        
-        <a class="btn btn-ghost reveal" href="#/honors" style="border-color:rgba(31,74,82,.3);color:var(--teal);letter-spacing:.14em">荣誉墙 →</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary reveal" href="#/honors" style="letter-spacing:.14em">看荣誉墙 →</a>
       </div>
     </div>
   </div>
 </section>
 
-
-
 <!-- ===== 荣誉墙 ===== -->
 <section class="view" id="view-honors">
   <div class="page-hero">
-    <img class="bg" id="honorsImg" src="assets/honor.jpg" alt="荣誉墙">
+    <img loading="lazy" decoding="async" class="bg" id="honorsImg" src="assets/honor.jpg" alt="荣誉墙">
     <span class="page-level">三级页面</span>
     <div class="page-hero-inner">
       <div class="crumbs"><a href="#/home">首页</a><span>/</span><a href="#/moments">精彩瞬间</a><span>/</span><em>荣誉墙</em></div>
@@ -935,7 +932,6 @@ ul{margin:0;padding:0;list-style:none}
           <p>三级页面</p>
           <a href="#/members">班级成员</a>
           <a href="#/subjects">学科天地</a>
-          
           <a href="#/honors">荣誉墙</a>
         </div>
         <div>
@@ -953,14 +949,6 @@ ul{margin:0;padding:0;list-style:none}
 
 <button class="to-top" id="toTop" aria-label="返回顶部">↑</button>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
-  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
-  <button class="lb-prev" id="lbPrev" aria-label="上一张">‹</button>
-  <img id="lbImg" src="assets/hero.jpg" alt="预览图">
-  <button class="lb-next" id="lbNext" aria-label="下一张">›</button>
-  <div class="lb-cap" id="lbCap"></div>
-</div>
-
 <div class="upanel" id="updatePanel" role="dialog" aria-modal="true" aria-labelledby="upTitle" aria-hidden="true">
   <div class="ucard">
     <button class="u-close" id="upClose" aria-label="关闭">✕</button>
@@ -975,7 +963,7 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
-<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 140, "fadeMs": 500, "tip": "正在加载班级内容…", "mark": "17"}, "updates": {"enabled": true, "ver": "2026.11.29.1", "date": "2026-11-29", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开。", "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。", "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。", "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。", "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"], "itemsEn": ["In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible.", "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.", "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.", "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.", "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."], "itemsJa": ["「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されません。", "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。", "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。", "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。", "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"], "itemsKo": ["「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않습니다.", "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.", "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.", "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.", "명예의 벽과 각 페이지의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
+<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 140, "fadeMs": 500, "tip": "正在加载班级内容…", "mark": "17"}, "updates": {"enabled": true, "ver": "2026.11.29.2", "date": "2026-11-29", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["站点配图已重新压缩并按需加载，首屏资源体积明显下降，页面打开速度提升；加载动画新增超时兜底，数据异常时不会停留在开场画面。", "后台同步简化：相册管理模块已撤下，其余栏目与操作保持不变。", "依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开。", "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。", "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。", "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。", "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"], "itemsEn": ["Illustrations have been recompressed and are now loaded on demand, so the first screen carries far fewer bytes and pages open faster; the loading screen now has a timeout fallback, so an unexpected error can no longer leave visitors stuck on the opening screen.", "The admin panel has been simplified accordingly: the album module has been removed, and all other sections and operations stay the same.", "In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible.", "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.", "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.", "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.", "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."], "itemsJa": ["挿絵は再圧縮し、必要に応じて読み込む方式に変更しました。最初の画面で読み込む量が大きく減り、表示が速くなりました。また読み込み画面には時間制限の代替処理を追加し、異常が起きても開幕画面のまま止まることはありません。", "管理画面も合わせて簡素化し、アルバムのモジュールを外しました。その他の欄と操作はこれまでどおりです。", "「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されません。", "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。", "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。", "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。", "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"], "itemsKo": ["그림은 다시 압축하여 필요할 때만 불러오도록 변경했습니다. 첫 화면에서 읽는 양이 크게 줄어 페이지가 더 빠르게 열리며, 로딩 화면에는 시간 초과 대비 처리를 더해 오류가 생겨도 시작 화면에 멈추지 않습니다.", "관리 화면도 함께 간소화하여 앨범 모듈을 없앴습니다. 나머지 항목과 조작은 이전과 같습니다.", "「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않습니다.", "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.", "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.", "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.", "명예의 벽과 각 페이지의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
 <script>
 (function () {
   'use strict';
@@ -990,51 +978,6 @@ ul{margin:0;padding:0;list-style:none}
     var m = s.match(/^uploads\/([^.\/]+)\.(?:jpg|jpeg|png|JPG|JPEG|PNG)$/);
     return m ? ('uploads/thumbs/' + m[1] + '.jpg') : s;
   };
-
-  /* ---------- 班级相册密码锁 ----------
-     解锁只记在内存里：刷新、关页、重开都会重新上锁，不会留下长期标记。
-     密码以 base64 放在锁面板的 data-p 上，比对由按钮自身完成，通过后向页面发事件。
-     未解锁时相册页、缩略图圆环、精彩瞬间的三张卡一律显示锁。 */
-  var ALB_PWD = "asdfghjkl;'123456........81301989";
-  var ALB_OPEN = false;
-  var LOCK_GLYPH = '<div class="lock-glyph">&#128274;</div>';
-  function albumOpen() { return ALB_OPEN; }
-  function albumLockPanel() {
-    return '<div class="album-lock" id="albumLockBox" data-p="YXNkZmdoamtsOycxMjM0NTYuLi4uLi4uLjgxMzAxOTg5">' + LOCK_GLYPH +
-      '<h3>班级相册已加密</h3>' +
-      '<p>这里收着同学们的照片，输入密码后才能查看整本相册；没解锁时缩略图也一律显示为锁。每次刷新页面都会重新上锁。</p>' +
-      '<div class="lock-row"><input id="albumPwd" type="password" autocomplete="off" aria-label="相册密码">' +
-      '<button class="lock-btn" id="albumGo" type="button" onclick="var b=document.getElementById(\'albumLockBox\'),i=document.getElementById(\'albumPwd\'),e=document.getElementById(\'albumErr\');if(!i||!b)return;if(i.value!==atob(b.getAttribute(\'data-p\'))){if(e)e.textContent=\'密码不对，再试一次。\';i.value=\'\';i.focus();return;}if(window.__albumDone){window.__albumDone();}else{window.dispatchEvent(new Event(\'albumunlock\'));}">解锁</button></div>' +
-      '<p class="lock-err" id="albumErr"></p></div>';
-  }
-  window.addEventListener('albumunlock', function () {
-    ALB_OPEN = true;
-    render();
-    if (typeof applyLang === 'function') applyLang();
-  });
-  function bindAlbumLock() {
-    var inp = $('albumPwd'), go = $('albumGo'), err = $('albumErr');
-    if (!inp || !go || go.dataset.bound === '1') return;
-    go.dataset.bound = '1';
-    inp.focus();
-    function tryGo() {
-      if (inp.value !== ALB_PWD) {
-        if (err) err.textContent = '密码不对，再试一次。';
-        inp.value = '';
-        inp.focus();
-        return;
-      }
-      ALB_OPEN = true;
-      document.documentElement.setAttribute('data-album', '1');
-      render();
-      if (typeof applyLang === 'function') applyLang();
-    }
-    window.__albumDone = tryGo;
-    go.addEventListener('click', function (e) { e.preventDefault(); tryGo(); });
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); tryGo(); }
-    });
-  }
 
   /* ---------- 语言 ----------
      只翻固定文案（导航、栏目标题、按钮、提示），后台填的正文原样保留。
@@ -1896,39 +1839,6 @@ ul{margin:0;padding:0;list-style:none}
       return '<div class="tl-item"><div class="tl-date">' + esc(t.date) + '</div><h4>' + esc(t.title) + '</h4><p>' + esc(t.desc) + '</p></div>';
     }).join('') || '<div class="empty">暂无活动记录</div>';
 
-    /* 首页三个瞬间 = 相册前三张（未解锁时只露锁） */
-    var gal = d.gallery || [];
-    ($('momentCards')||{}).innerHTML = albumOpen() ? (gal.slice(0, 3).map(function (g, i) {
-      return '<div class="card reveal" data-delay="' + i + '" style="padding:0;overflow:hidden">' +
-        '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '" style="aspect-ratio:4/3;object-fit:cover">' +
-        '<div style="padding:22px 24px 26px"><h3 style="font-size:17px">' + esc(g.cap || '班级照片') + '</h3>' +
-        '<p>' + esc(g.date) + '</p></div></div>';
-    }).join('') || '<div class="empty">还没有照片</div>') :
-      (gal.slice(0, 3).map(function () {
-        return '<div class="card reveal" style="padding:0;overflow:hidden">' +
-          '<div class="lock-tile">&#128274;</div>' +
-          '<div style="padding:22px 24px 26px"><h3 style="font-size:17px">加密照片</h3><p>相册需要密码</p></div></div>';
-      }).join('') || '<div class="empty">还没有照片</div>');
-
-    /* 相册 */
-    var galleryGrid = $('galleryGrid');
-    if (albumOpen()) {
-      if (galleryGrid) galleryGrid.style.display = '';
-      $('galleryLead').textContent = '不是每张都拍得好，但每张都对应一个具体的日子。';
-      ($('galleryGrid')||{}).innerHTML = gal.map(function (g, i) {
-        return '<figure class="shot' + (i % 4 === 1 ? ' tall' : '') + '" data-full="' + esc(g.img) + '" data-cap="' + esc(g.cap) + '">' +
-          '<img src="' + esc(thumbOf(g.img)) + '" data-fallback="' + esc(g.img) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\');}">' +
-          '<figcaption><span>' + esc(g.cap) + '</span><em>' + esc(g.date) + '</em></figcaption></figure>';
-      }).join('') || '<div class="empty">相册还是空的，去后台上传第一张照片吧。</div>';
-      bindGallery();
-      buildAlbum(gal);
-    } else {
-      if (galleryGrid) { galleryGrid.style.display = 'block'; galleryGrid.innerHTML = albumLockPanel(); }
-      $('galleryLead').textContent = '不是每张都拍得好，但每张都对应一个具体的日子。';
-      bindAlbumLock();
-      buildAlbum(gal);
-    }
-
     /* 荣誉 */
     var hs = d.honors || {};
     $('wallNote').textContent = hs.wallNote || '';
@@ -1995,14 +1905,6 @@ ul{margin:0;padding:0;list-style:none}
     });
     closeDrawer();
     window.scrollTo(0, 0);
-    if (ALB && ALB.orbs.length) {
-      if (route === 'home') {
-        miniResize();
-        if (!ALB.raf) miniPlace();
-      } else {
-        if (ALB.raf) { cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
-      }
-    }
     if (SITE) document.title = ((SITE.profile || {}).className || '班级主页') + ' · ' + (NAMES[route] || '');
     refreshReveal();
     animateCounters();
@@ -2078,192 +1980,6 @@ ul{margin:0;padding:0;list-style:none}
       card.style.display = show ? '' : 'none';
       if (show) card.classList.add('is-in');
     });
-  });
-
-  /* ---------- 首页相册小环（卡片内自动旋转） ---------- */
-  var ALB = { orbs: [], photos: [], angle: 0, paused: false, raf: 0, cyc: 0, cycIdx: 0, hot: null, wheelLock: 0 };
-  ALB.speed = 0.0017;
-
-  function miniStageSize() {
-    var st = $('miniOrbit');
-    return st ? (st.clientWidth || 150) : 150;
-  }
-
-  function miniPlace() {
-    var st = $('miniOrbit');
-    if (!st || !ALB.orbs.length) return;
-    var s = miniStageSize();
-    var cx = s / 2, cy = s / 2;
-    if (!ALB.paused) ALB.angle += ALB.speed;
-    ALB.orbs.forEach(function (el) {
-      var dir = el._ring === 'outer' ? 1 : -1;
-      var a = el._a0 + ALB.angle * dir;
-      var px = cx + Math.cos(a) * s * el._r;
-      var py = cy + Math.sin(a) * s * el._r;
-      el.style.transform = 'translate(' + (px - el._w / 2).toFixed(1) + 'px,' + (py - el._h / 2).toFixed(1) + 'px)';
-    });
-    ALB.raf = requestAnimationFrame(miniPlace);
-  }
-
-  function miniResize() {
-    var st = $('miniOrbit');
-    if (!st || !ALB.orbs.length) return;
-    var s = miniStageSize();
-    var base = Math.max(16, Math.round(s * 0.165));
-    ALB.orbs.forEach(function (el) {
-      var sz = el._ring === 'outer' ? base : Math.round(base * 0.8);
-      el.style.width = el.style.height = sz + 'px';
-      el._w = el._h = sz;
-    });
-  }
-
-  function showLens(g) {
-    var img = $('miniLens'), hole = $('miniHole');
-    if (!img || !hole || !g) return;
-    img.src = g.img;
-    img.alt = g.cap || '班级照片';
-    hole.classList.add('is-live');
-  }
-
-  function stopCycle() { if (ALB.cyc) { clearInterval(ALB.cyc); ALB.cyc = 0; } }
-
-  function startCycle() {
-    stopCycle();
-    if (!ALB.photos.length) return;
-    ALB.cycIdx = 0;
-    var step = function () {
-      /* 鼠标停在某个小圆上时不要自动切换，否则中间大图会“变成另一张” */
-      if (ALB.paused || ALB.hot) return;
-      showLens(ALB.photos[ALB.cycIdx % ALB.photos.length]);
-      ALB.cycIdx++;
-    };
-    step();
-    ALB.cyc = setInterval(step, 2400);
-  }
-
-  function goAlbum() {
-    if (Date.now() - ALB.wheelLock < 900) return;
-    ALB.wheelLock = Date.now();
-    location.hash = '#/gallery';
-  }
-
-  function bindMini(st) {
-    st._bound = true;
-    st.addEventListener('mouseenter', function () { ALB.paused = true; });
-    st.addEventListener('mouseleave', function () {
-      ALB.paused = false;
-      ALB.hot = null;
-      st.classList.remove('is-focus');
-      $('miniHole').classList.remove('is-live');
-      Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (el) { el.classList.remove('is-hot'); });
-    });
-    st.addEventListener('mouseover', function (ev) {
-      var o = ev.target && ev.target.closest ? ev.target.closest('.morb') : null;
-      if (!o || o === ALB.hot) return;
-      ALB.hot = o;
-      st.classList.add('is-focus');
-      Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (el) { el.classList.toggle('is-hot', el === o); });
-      showLens(o._g);
-    });
-    st.addEventListener('wheel', function (ev) { ev.preventDefault(); goAlbum(); }, { passive: false });
-  }
-
-  function buildAlbum(gal) {
-    var st = $('miniOrbit');
-    if (!st) return;
-    var list = (gal || []).filter(function (g) { return g && g.img; });
-    Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (n) { n.remove(); });
-    ALB.orbs = [];
-    ALB.photos = list;
-    ALB.angle = 0;
-    if (ALB.raf) { cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
-    stopCycle();
-    if (!list.length) {
-      $('miniHoleText').textContent = '暂无照片';
-      $('miniHole').classList.remove('is-live');
-      return;
-    }
-    if (!albumOpen()) {
-      /* 未解锁：圆环只放锁形占位，既不加载也不暴露任何缩略图 */
-      var lockFrag = document.createDocumentFragment();
-      for (var k = 0; k < 11; k++) {
-        var lk = document.createElement('figure');
-        lk.className = 'morb';
-        lk.style.width = lk.style.height = '22px';
-        lk.style.background = 'rgba(31,77,87,.14)';
-        lk.style.color = 'rgba(31,77,87,.55)';
-        lk.style.display = 'flex';
-        lk.style.alignItems = 'center';
-        lk.style.justifyContent = 'center';
-        lk.style.fontSize = '11px';
-        lk.innerHTML = '&#128274;';
-        lockFrag.appendChild(lk);
-      }
-      st.appendChild(lockFrag);
-      $('miniHoleText').textContent = '已加密';
-      $('miniHole').classList.remove('is-live');
-      miniResize();
-      return;
-    }
-    $('miniHoleText').textContent = '相册';
-    var outer = Math.min(11, list.length);
-    var inner = Math.max(0, Math.min(6, list.length - outer));
-    var idx = 0;
-    var frag = document.createDocumentFragment();
-    [{ ring: 'outer', num: outer, r: 0.36, off: 0 }, { ring: 'inner', num: inner, r: 0.235, off: 0.55 }].forEach(function (rd) {
-      for (var i = 0; i < rd.num; i++) {
-        var g = list[idx % list.length];
-        var el = document.createElement('figure');
-        el.className = 'morb';
-        el._g = g;
-        el._ring = rd.ring;
-        el._r = rd.r;
-        el._a0 = (i / rd.num) * Math.PI * 2 + rd.off;
-        el.style.width = el.style.height = '20px';
-        el.innerHTML = '<img src="' + esc(thumbOf(g.img)) + '" alt="' + esc(g.cap || '班级照片') + '" loading="lazy">';
-        frag.appendChild(el);
-        ALB.orbs.push(el);
-        idx++;
-      }
-    });
-    st.appendChild(frag);
-    miniResize();
-    $('miniHoleText').textContent = list.length + ' 张';
-    $('miniHole').classList.remove('is-live');
-    miniPlace();
-    if (!st._bound) bindMini(st);
-  }
-
-  window.addEventListener('resize', function () {
-    if (ALB.orbs.length) miniResize();
-  });
-
-  /* ---------- 灯箱 ---------- */
-  var shots = [], index = 0, lb = $('lightbox'), lbImg = $('lbImg'), lbCap = $('lbCap');
-  function bindGallery() {
-    shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-    shots.forEach(function (fig, i) {
-      fig.addEventListener('click', function () { showShot(i); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; });
-    });
-  }
-  function showShot(i) {
-    if (!shots.length) return;
-    index = (i + shots.length) % shots.length;
-    var fig = shots[index], img = fig.querySelector('img');
-    lbImg.src = fig.getAttribute('data-full') || img.src;
-    lbImg.alt = img.alt;
-    lbCap.textContent = (fig.getAttribute('data-cap') || img.alt) + '　' + (index + 1) + ' / ' + shots.length;
-  }
-  function closeLb() { lb.classList.remove('is-open'); document.body.style.overflow = ''; }
-  $('lbClose').addEventListener('click', closeLb);
-  $('lbNext').addEventListener('click', function (e) { e.stopPropagation(); showShot(index + 1); });
-  $('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); showShot(index - 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) {
-    if (!lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowRight') showShot(index + 1);
-    if (e.key === 'ArrowLeft') showShot(index - 1);
   });
 
   /* ---------- 初始化 ---------- */
@@ -2369,6 +2085,9 @@ ul{margin:0;padding:0;list-style:none}
     boot.classList.add('done');
     setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, BOOT_FADE + 200);
   }
+
+  /* 兜底：数据接口不管出什么问题，6 秒后一定收掉加载动画，不让页面停在开场画面 */
+  setTimeout(function () { if (document.getElementById('boot')) hideBoot(); }, 6000);
 
   function paint(siteData) {
     renderSite(siteData);
