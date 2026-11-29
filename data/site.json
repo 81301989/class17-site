@@ -193,30 +193,34 @@
  },
  "updates": {
   "enabled": true,
-  "ver": "2026.11.28.3",
-  "date": "2026-11-28",
+  "ver": "2026.11.29.1",
+  "date": "2026-11-29",
   "eyebrow": "站点更新",
   "title": "本次更新内容",
   "mode": "always",
   "items": [
+   "依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开，完整相册仅保留在本机站点内浏览。",
    "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。",
    "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。",
    "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。",
    "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"
   ],
   "itemsEn": [
+   "In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible, and the complete album remains available only on the local site.",
    "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.",
    "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.",
    "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.",
    "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."
   ],
   "itemsJa": [
+   "「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されず、アルバムはローカル版でのみ閲覧できます。",
    "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。",
    "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。",
    "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。",
    "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"
   ],
   "itemsKo": [
+   "「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않으며, 전체 앨범은 로컬 사이트에서만 볼 수 있습니다.",
    "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.",
    "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.",
    "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.",
