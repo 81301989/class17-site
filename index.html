@@ -451,6 +451,18 @@ ul{margin:0;padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){
   .boot-mark,.boot-mark::after,.boot-bar i,.view.is-active{animation:none}
 }
+/* ---------- 相册密码锁 ---------- */
+.album-lock{display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 26px 60px;border:1px dashed var(--line,#ddd);border-radius:18px;background:rgba(255,255,255,.5)}
+.album-lock .lock-glyph{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,var(--teal,#1f4d57),var(--teal-light,#3a7a86));color:#fff;box-shadow:0 14px 28px -18px rgba(18,56,64,.9)}
+.album-lock h3{margin:0;font-size:20px;letter-spacing:.04em}
+.album-lock p{margin:0;max-width:26em;text-align:center;font-size:14px;line-height:1.9;color:var(--muted,#777)}
+.album-lock .lock-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.album-lock input{width:min(360px,72vw);padding:11px 14px;border:1px solid var(--line,#ddd);border-radius:10px;font-size:14px;letter-spacing:.06em;background:#fff;color:inherit}
+.album-lock input:focus{outline:none;border-color:var(--teal,#1f4d57);box-shadow:0 0 0 3px rgba(31,77,87,.12)}
+.album-lock .lock-btn{padding:11px 22px;border:none;border-radius:10px;background:var(--teal,#1f4d57);color:#fff;font-size:14px;letter-spacing:.12em;cursor:pointer}
+.album-lock .lock-btn:hover{background:var(--teal-light,#3a7a86)}
+.album-lock .lock-err{margin:0;min-height:18px;font-size:13px;color:#b04a3c;letter-spacing:.04em}
+.lock-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#e9eef0,#dbe4e7);color:#7b8b91;font-size:30px;border:1px solid rgba(31,77,87,.10)}
 </style>
 </head>
 <body>
@@ -979,6 +991,29 @@ ul{margin:0;padding:0;list-style:none}
     return m ? ('uploads/thumbs/' + m[1] + '.jpg') : s;
   };
 
+  /* ---------- 班级相册密码锁 ----------
+     密码以 base64 形式放在锁面板的 data-p 上，比对和写入解锁标记都由按钮自身完成，
+     不依赖脚本里的函数，任何环境（包括隔离的 WebView）点了都有效。
+     未解锁时相册页、缩略图圆环、精彩瞬间的三张卡一律显示锁。 */
+  var ALB_PWD = "asdfghjkl;'123456........81301989";
+  var ALB_STORE = 'c17albumUnlocked';
+  var LOCK_GLYPH = '<div class="lock-glyph">&#128274;</div>';
+  function albumOpen() {
+    try { return localStorage.getItem(ALB_STORE) === '1'; } catch (e) { return false; }
+  }
+  function albumLockPanel() {
+    return '<div class="album-lock" id="albumLockBox" data-p="YXNkZmdoamtsOycxMjM0NTYuLi4uLi4uLjgxMzAxOTg5">' + LOCK_GLYPH +
+      '<h3>班级相册已加密</h3>' +
+      '<p>这里收着同学们的照片，输入密码后才能查看整本相册；没解锁时缩略图也一律显示为锁。</p>' +
+      '<div class="lock-row"><input id="albumPwd" type="password" autocomplete="off" aria-label="相册密码" onkeydown="if(event.key===\'Enter\'){var g=document.getElementById(\'albumGo\');if(g)g.click();}">' +
+      '<button class="lock-btn" id="albumGo" type="button" onclick="var b=document.getElementById(\'albumLockBox\'),i=document.getElementById(\'albumPwd\'),e=document.getElementById(\'albumErr\');if(!i||!b)return;if(i.value!==atob(b.getAttribute(\'data-p\'))){if(e)e.textContent=\'密码不对，再试一次。\';i.value=\'\';i.focus();return;}try{localStorage.setItem(\'c17albumUnlocked\',\'1\');}catch(x){}location.reload();">解锁</button></div>' +
+      '<p class="lock-err" id="albumErr"></p></div>';
+  }
+  function bindAlbumLock() {
+    var inp = $('albumPwd');
+    if (inp) inp.focus();
+  }
+
   /* ---------- 语言 ----------
      只翻固定文案（导航、栏目标题、按钮、提示），后台填的正文原样保留。
      用「整段文字精确匹配」的方式替换，切回中文时按存下的原文还原。 */
@@ -989,6 +1024,10 @@ ul{margin:0;padding:0;list-style:none}
     '首页': 'Home', '班级档案': 'Archive', '学习成长': 'Learning', '精彩瞬间': 'Moments',
     '班级成员': 'Members', '学科天地': 'Subjects', '活动掠影': 'Gallery', '荣誉墙': 'Honors',
     '班级相册': 'Album', '班级公告': 'Notices', '班级首页': 'Home',
+    '班级相册已加密': 'This album is locked',
+    '这里收着同学们的照片，输入密码后才能查看整本相册；没解锁时缩略图也一律显示为锁。': 'These are our classmates’ photographs. Enter the password to open the whole album; until it is unlocked, the thumbnails show as locks as well.',
+    '解锁': 'Unlock', '密码不对，再试一次。': 'Wrong password, please try again.',
+    '加密照片': 'Locked photo', '相册需要密码': 'Password required', '已加密': 'Locked',
     '班级档案总览': 'Archive overview', '学习成长总览': 'Learning overview', '精彩瞬间总览': 'Moments overview',
     '二级 · 班级档案': 'Archive', '二级 · 学习成长': 'Learning', '二级 · 精彩瞬间': 'Moments',
     '三级 · 班级成员': 'Members', '三级 · 学科天地': 'Subjects', '三级 · 活动掠影': 'Gallery', '三级 · 荣誉墙': 'Honors',
@@ -1156,6 +1195,10 @@ ul{margin:0;padding:0;list-style:none}
     'Home': 'ホーム', 'Archive': 'アーカイブ', 'Learning': '学び', 'Moments': '瞬間',
     'Members': 'メンバー', 'Subjects': '学科', 'Gallery': 'ギャラリー', 'Honors': '栄誉',
     'Album': 'アルバム', 'Notices': 'お知らせ',
+    'This album is locked': 'このアルバムはロックされています',
+    'These are our classmates’ photographs. Enter the password to open the whole album; until it is unlocked, the thumbnails show as locks as well.': 'ここにはクラスメートの写真が収められています。パスワードを入力するとアルバム全体を閲覧できます。ロック解除まではサムネイルも鍵の表示になります。',
+    'Unlock': 'ロック解除', 'Wrong password, please try again.': 'パスワードが違います。もう一度お試しください。',
+    'Locked photo': 'ロックされた写真', 'Password required': 'パスワードが必要', 'Locked': 'ロック中',
     'Archive overview': 'アーカイブ概要', 'Learning overview': '学びの概要', 'Moments overview': '瞬間の概要',
     'Three chapters and one album': '三つの章と一冊のアルバム', 'Three chapters': '三つの章', 'Other': 'その他', 'Three chapters,': '三つの章、', 'and an album': 'そして一冊のアルバム',
     'Three methods, anyone can try': '誰でもできる三つの方法', 'Three methods,': '三つの方法、', 'anyone can try': '誰でもできる',
@@ -1318,6 +1361,10 @@ ul{margin:0;padding:0;list-style:none}
     'Home': '홈', 'Archive': '아카이브', 'Learning': '배움', 'Moments': '순간',
     'Members': '멤버', 'Subjects': '교과', 'Gallery': '갤러리', 'Honors': '명예',
     'Album': '앨범', 'Notices': '공지',
+    'This album is locked': '이 앨범은 잠겨 있습니다',
+    'These are our classmates’ photographs. Enter the password to open the whole album; until it is unlocked, the thumbnails show as locks as well.': '여기에는 반 친구들의 사진이 있습니다. 비밀번호를 입력하면 앨범 전체를 볼 수 있고, 잠금을 해제하기 전에는 썸네일도 자물쇠로 표시됩니다.',
+    'Unlock': '잠금 해제', 'Wrong password, please try again.': '비밀번호가 올바르지 않습니다. 다시 시도해 주세요.',
+    'Locked photo': '잠긴 사진', 'Password required': '비밀번호 필요', 'Locked': '잠김',
     'Archive overview': '아카이브 개요', 'Learning overview': '배움 개요', 'Moments overview': '순간 개요',
     'Three chapters and one album': '세 개의 장과 한 권의 앨범', 'Three chapters': '세 개의 장', 'Other': '기타', 'Three chapters,': '세 개의 장,', 'and an album': '그리고 한 권의 앨범',
     'Three methods, anyone can try': '누구나 할 수 있는 세 가지 방법', 'Three methods,': '세 가지 방법,', 'anyone can try': '누구나 할 수 있는',
@@ -1827,23 +1874,38 @@ ul{margin:0;padding:0;list-style:none}
       return '<div class="tl-item"><div class="tl-date">' + esc(t.date) + '</div><h4>' + esc(t.title) + '</h4><p>' + esc(t.desc) + '</p></div>';
     }).join('') || '<div class="empty">暂无活动记录</div>';
 
-    /* 首页三个瞬间 = 相册前三张 */
+    /* 首页三个瞬间 = 相册前三张（未解锁时只露锁） */
     var gal = d.gallery || [];
-    ($('momentCards')||{}).innerHTML = gal.slice(0, 3).map(function (g, i) {
+    ($('momentCards')||{}).innerHTML = albumOpen() ? (gal.slice(0, 3).map(function (g, i) {
       return '<div class="card reveal" data-delay="' + i + '" style="padding:0;overflow:hidden">' +
         '<img src="' + esc(g.img) + '" alt="' + esc(g.cap) + '" style="aspect-ratio:4/3;object-fit:cover">' +
         '<div style="padding:22px 24px 26px"><h3 style="font-size:17px">' + esc(g.cap || '班级照片') + '</h3>' +
         '<p>' + esc(g.date) + '</p></div></div>';
-    }).join('') || '<div class="empty">还没有照片</div>';
+    }).join('') || '<div class="empty">还没有照片</div>') :
+      (gal.slice(0, 3).map(function () {
+        return '<div class="card reveal" style="padding:0;overflow:hidden">' +
+          '<div class="lock-tile">&#128274;</div>' +
+          '<div style="padding:22px 24px 26px"><h3 style="font-size:17px">加密照片</h3><p>相册需要密码</p></div></div>';
+      }).join('') || '<div class="empty">还没有照片</div>');
 
     /* 相册 */
-    ($('galleryGrid')||{}).innerHTML = gal.map(function (g, i) {
-      return '<figure class="shot' + (i % 4 === 1 ? ' tall' : '') + '" data-full="' + esc(g.img) + '" data-cap="' + esc(g.cap) + '">' +
-        '<img src="' + esc(thumbOf(g.img)) + '" data-fallback="' + esc(g.img) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\');}">' +
-        '<figcaption><span>' + esc(g.cap) + '</span><em>' + esc(g.date) + '</em></figcaption></figure>';
-    }).join('') || '<div class="empty">相册还是空的，去后台上传第一张照片吧。</div>';
-    bindGallery();
-    buildAlbum(gal);
+    var galleryGrid = $('galleryGrid');
+    if (albumOpen()) {
+      if (galleryGrid) galleryGrid.style.display = '';
+      $('galleryLead').textContent = '不是每张都拍得好，但每张都对应一个具体的日子。';
+      ($('galleryGrid')||{}).innerHTML = gal.map(function (g, i) {
+        return '<figure class="shot' + (i % 4 === 1 ? ' tall' : '') + '" data-full="' + esc(g.img) + '" data-cap="' + esc(g.cap) + '">' +
+          '<img src="' + esc(thumbOf(g.img)) + '" data-fallback="' + esc(g.img) + '" alt="' + esc(g.cap) + '" loading="lazy" decoding="async" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\');}">' +
+          '<figcaption><span>' + esc(g.cap) + '</span><em>' + esc(g.date) + '</em></figcaption></figure>';
+      }).join('') || '<div class="empty">相册还是空的，去后台上传第一张照片吧。</div>';
+      bindGallery();
+      buildAlbum(gal);
+    } else {
+      if (galleryGrid) { galleryGrid.style.display = 'block'; galleryGrid.innerHTML = albumLockPanel(); }
+      $('galleryLead').textContent = '不是每张都拍得好，但每张都对应一个具体的日子。';
+      bindAlbumLock();
+      buildAlbum(gal);
+    }
 
     /* 荣誉 */
     var hs = d.honors || {};
@@ -2088,9 +2150,9 @@ ul{margin:0;padding:0;list-style:none}
     var st = $('miniOrbit');
     if (!st) return;
     var list = (gal || []).filter(function (g) { return g && g.img; });
-    ALB.photos = list;
     Array.prototype.forEach.call(st.querySelectorAll('.morb'), function (n) { n.remove(); });
     ALB.orbs = [];
+    ALB.photos = list;
     ALB.angle = 0;
     if (ALB.raf) { cancelAnimationFrame(ALB.raf); ALB.raf = 0; }
     stopCycle();
@@ -2099,6 +2161,29 @@ ul{margin:0;padding:0;list-style:none}
       $('miniHole').classList.remove('is-live');
       return;
     }
+    if (!albumOpen()) {
+      /* 未解锁：圆环只放锁形占位，既不加载也不暴露任何缩略图 */
+      var lockFrag = document.createDocumentFragment();
+      for (var k = 0; k < 11; k++) {
+        var lk = document.createElement('figure');
+        lk.className = 'morb';
+        lk.style.width = lk.style.height = '22px';
+        lk.style.background = 'rgba(31,77,87,.14)';
+        lk.style.color = 'rgba(31,77,87,.55)';
+        lk.style.display = 'flex';
+        lk.style.alignItems = 'center';
+        lk.style.justifyContent = 'center';
+        lk.style.fontSize = '11px';
+        lk.innerHTML = '&#128274;';
+        lockFrag.appendChild(lk);
+      }
+      st.appendChild(lockFrag);
+      $('miniHoleText').textContent = '已加密';
+      $('miniHole').classList.remove('is-live');
+      miniResize();
+      return;
+    }
+    $('miniHoleText').textContent = '相册';
     var outer = Math.min(11, list.length);
     var inner = Math.max(0, Math.min(6, list.length - outer));
     var idx = 0;
