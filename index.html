@@ -426,23 +426,38 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- 启动加载动画 ---------- */
 .boot{position:fixed;inset:0;z-index:130;background:#000;color:#f4f1ea;overflow:hidden;
+  contain:layout paint size;
   transition:opacity .55s ease,visibility .55s ease}
 .boot::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 50% 48%,transparent 42%,rgba(0,0,0,.5) 100%)}
 .boot.done{opacity:0;visibility:hidden}
+/* 顶部 Tips：一条随机班规／班训，可换下一条 */
+.boot-tips{position:absolute;left:4.2vw;top:10.5vh;z-index:2;max-width:min(600px,60vw)}
+.bt-label{font-size:10.5px;letter-spacing:.44em;color:rgba(236,232,222,.32);margin-bottom:13px}
+.bt-text{font-family:var(--serif);font-size:clamp(15px,1.35vw,19px);line-height:1.85;
+  color:rgba(240,236,226,.86);min-height:2.1em;transition:opacity .18s linear}
+.bt-next{margin-top:16px;background:none;border:1px solid rgba(236,232,222,.22);border-radius:2px;
+  color:rgba(236,232,222,.60);font:inherit;font-size:10px;letter-spacing:.32em;
+  padding:7px 15px 6px;cursor:pointer;transition:color .18s ease,border-color .18s ease}
+.bt-next:hover{color:#fff;border-color:rgba(255,255,255,.52)}
+.bt-next:active{background:rgba(255,255,255,.06)}
 /* 右下角：班级名先暗后亮，白光从左往右扫过去，像进度条 */
 .boot-name{position:absolute;right:4.2vw;bottom:5vh;z-index:2;
   font-family:var(--serif);font-size:clamp(24px,4.1vw,58px);letter-spacing:.05em;
   line-height:1;white-space:nowrap;color:rgba(236,232,222,.20)}
 .boot-name span{display:block}
 .boot-name .lit{position:absolute;left:0;top:0;right:0;color:#fff;
-  clip-path:inset(0 100% 0 0);text-shadow:0 0 28px rgba(255,255,255,.16)}
+  clip-path:inset(0 100% 0 0);will-change:clip-path;transform:translateZ(0);
+  transition:clip-path 1.6s linear}
 /* 左下角：加载提示，扫光完成一起提亮 */
 .boot-tip{position:absolute;left:4.2vw;bottom:5.4vh;z-index:2;font-style:italic;
   font-size:13.5px;letter-spacing:.14em;white-space:nowrap;
   color:rgba(236,232,222,.28);transition:color .5s ease}
 .boot-tip.lit{color:rgba(255,255,255,.80)}
 @media (max-width:560px){
+  .boot-tips{left:6vw;right:6vw;top:9vh;max-width:none}
+  .bt-text{font-size:13.5px;line-height:1.8}
+  .bt-next{margin-top:13px;padding:6px 12px 5px}
   .boot-name{right:6vw;bottom:5vh;font-size:27px;letter-spacing:.03em}
   .boot-tip{left:6vw;bottom:5.3vh;font-size:10.5px;letter-spacing:.08em}
 }
@@ -473,6 +488,11 @@ ul{margin:0;padding:0;list-style:none}
 <body>
 
 <div class="boot" id="boot">
+  <div class="boot-tips" id="bootTips">
+    <div class="bt-label">TIPS</div>
+    <div class="bt-text" id="bootTipText">正在准备教室…</div>
+    <button class="bt-next" id="bootNextTip" type="button">NEXT TIP</button>
+  </div>
   <div class="boot-name" id="bootName"><span>初一（17）班</span><span class="lit" id="bootNameLit">初一（17）班</span></div>
   <div class="boot-tip" id="bootTip">加载中…</div>
 </div>
@@ -484,7 +504,7 @@ ul{margin:0;padding:0;list-style:none}
 <header class="site-header">
   <div class="nav-inner">
     <a class="brand" href="#/home">
-      <img class="brand-mark" id="brandMark" src="assets/emblem.png" alt="班徽">
+      <img class="brand-mark" id="brandMark" src="assets/emblem.png" alt="班徽" decoding="async">
       <span class="brand-text">
         <strong id="brandName">班级主页</strong>
         <small id="brandSub">学校 · 班级</small>
@@ -881,7 +901,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="section tight">
     <div class="wrap">
       <div class="honor-banner reveal">
-        <img id="honorBannerImg" src="assets/honor.jpg" alt="荣誉墙">
+        <img id="honorBannerImg" src="assets/honor.jpg" alt="荣誉墙" loading="lazy" decoding="async">
         <div class="hb-text">
           <div class="eyebrow">Since</div>
           <h2 style="font-size:26px">这面墙是怎么满起来的</h2>
@@ -917,7 +937,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img class="footer-mark" id="footerMark" src="assets/emblem.png" alt="班徽">
+        <img class="footer-mark" id="footerMark" src="assets/emblem.png" alt="班徽" loading="lazy" decoding="async">
         <div>
           <strong id="footerName">班级主页</strong>
           <span id="footerSub"></span>
@@ -1922,7 +1942,14 @@ ul{margin:0;padding:0;list-style:none}
     });
   }
 
+  var COUNT_WAIT = 0;
   function animateCounters() {
+    /* 开场还在的时候别抢主线程：等加载层收掉再滚数字，否则扫光会一顿一顿的 */
+    if (document.getElementById('boot') && COUNT_WAIT < 14) {
+      COUNT_WAIT++;
+      setTimeout(animateCounters, 220);
+      return;
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.view.is-active [data-count]'), function (node) {
       if (node.dataset.done === '1') return;
       node.dataset.done = '1';
@@ -2076,27 +2103,55 @@ ul{margin:0;padding:0;list-style:none}
 
   var BOOT_FADE = 500;          /* 加载动画淡出时长，后台「加载动画」可调 */
   var BOOT_P = 0;               /* 开场文字已被白光扫过的比例 0~1 */
-  var BOOT_RAF = 0;
+  var BOOT_TIMER = 0;
+  var BOOT_TIP_LIST = [];
+  var BOOT_TIP_IDX = -1;
 
-  function bootWipe(p) {
+  function bootWipe(p) {        /* 直接设到某个位置，不做补间 */
     BOOT_P = Math.max(0, Math.min(1, p));
     var lit = document.getElementById('bootNameLit');
-    if (lit) lit.style.clipPath = 'inset(0 ' + ((1 - BOOT_P) * 100).toFixed(2) + '% 0 0)';
+    if (lit) lit.style.clipPath = 'inset(0 ' + ((1 - BOOT_P) * 100).toFixed(3) + '% 0 0)';
   }
 
-  /* 从左往右扫：from → to，用时 ms */
+  /* 文字扫光：交给浏览器做补间（一次样式写入），不再每帧改样式，避免掉帧 */
   function bootSweep(from, to, ms, done) {
-    cancelAnimationFrame(BOOT_RAF);
-    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-    function step(t) {
-      var now = t || ((window.performance && performance.now) ? performance.now() : Date.now());
-      var k = Math.min(1, (now - t0) / ms);
-      var e = 1 - Math.pow(1 - k, 2.4);
-      bootWipe(from + (to - from) * e);
-      if (k < 1) BOOT_RAF = requestAnimationFrame(step);
-      else if (done) done();
+    var lit = document.getElementById('bootNameLit');
+    if (!lit) { if (done) setTimeout(done, ms); return; }
+    lit.style.transitionDuration = ms + 'ms';
+    bootWipe(from);
+    void lit.offsetWidth;               /* 让起始位置先生效，补间才从 from 开始 */
+    BOOT_P = to;
+    lit.style.clipPath = 'inset(0 ' + ((1 - to) * 100).toFixed(3) + '% 0 0)';
+    clearTimeout(BOOT_TIMER);
+    if (done) BOOT_TIMER = setTimeout(done, ms + 40);
+  }
+
+  /* 顶部 Tips：班规、班训、口号随机出一条，点 NEXT TIP 换下一条 */
+  function bootTipsInit(d) {
+    var p = (d && d.profile) || {};
+    var list = [];
+    (p.rules || []).forEach(function (r) { if (r) list.push(String(r).trim()); });
+    [p.motto, p.mottoSub, p.slogan, p.tagline].forEach(function (t) { if (t) list.push(String(t).trim()); });
+    if (!list.length) {
+      list = ['上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。',
+              '发言先举手，别人说的时候不打断。',
+              '以梦为马，不负韶华'];
     }
-    BOOT_RAF = requestAnimationFrame(step);
+    BOOT_TIP_LIST = list;
+    bootTipNext();
+  }
+
+  function bootTipNext() {
+    var el = document.getElementById('bootTipText');
+    if (!el || !BOOT_TIP_LIST.length) return;
+    var i = Math.floor(Math.random() * BOOT_TIP_LIST.length);
+    if (BOOT_TIP_LIST.length > 1 && i === BOOT_TIP_IDX) i = (i + 1) % BOOT_TIP_LIST.length;
+    BOOT_TIP_IDX = i;
+    el.style.opacity = '0';                    /* 淡一下再换字，切换不生硬 */
+    setTimeout(function () {
+      el.textContent = BOOT_TIP_LIST[i];
+      el.style.opacity = '1';
+    }, 140);
   }
 
   function bootTitle(t) {
@@ -2108,14 +2163,17 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   function hideBoot() {
-    cancelAnimationFrame(BOOT_RAF);
+    clearTimeout(BOOT_TIMER);
     var boot = document.getElementById('boot');
     if (!boot) return;
     boot.classList.add('done');
     setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, BOOT_FADE + 200);
   }
 
-  /* 页面一进来就开始慢慢扫，数据没到也不会干等着 */
+  /* 页面一进来：先铺一条兜底提示、绑定 NEXT TIP，再开始慢慢扫，数据没到也不干等 */
+  bootTipsInit(null);
+  var bootNextBtn = document.getElementById('bootNextTip');
+  if (bootNextBtn) bootNextBtn.addEventListener('click', bootTipNext);
   bootSweep(0, 0.78, 1600);
 
   /* 兜底：数据接口不管出什么问题，6 秒后一定收掉加载动画，不让页面停在开场画面 */
@@ -2126,6 +2184,7 @@ ul{margin:0;padding:0;list-style:none}
     render();
     var bname = (siteData.profile || {}).subName || (siteData.profile || {}).className || '17 班';
     bootTitle(bname);
+    bootTipsInit(siteData);
     var ba = siteData.bootAnim || {};
     var bel = document.getElementById('boot'), tel = document.getElementById('bootTip');
     BOOT_FADE = (typeof ba.fadeMs === 'number' && ba.fadeMs >= 120) ? ba.fadeMs : 500;
