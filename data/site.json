@@ -186,52 +186,41 @@
  },
  "bootAnim": {
   "enabled": true,
-  "minMs": 3200,
+  "minMs": 200,
   "fadeMs": 500,
-  "tip": "加载中…"
+  "tip": "加载中…",
+  "sweepMs": 4200
  },
  "updates": {
   "enabled": true,
-  "ver": "1.00 正式",
+  "ver": "1.001",
   "date": "2026-12-4",
   "eyebrow": "站点更新",
   "title": "本次更新内容",
   "mode": "always",
   "items": [
-   "站点配图已重新压缩并按需加载，首屏资源体积明显下降，页面打开速度提升；加载动画新增超时兜底，数据异常时不会停留在开场画面。",
-   "后台同步简化：相册管理模块已撤下，其余栏目与操作保持不变。",
-   "依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开。",
-   "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。",
-   "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。",
-   "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。",
-   "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"
+   "进入动画重新设计：整屏黑底，班级名置于右下角，白光自左向右匀速推进，扫过处由暗转亮；扫光时长与结束后停留时间均可在管理后台「加载动画」中按需调整，设置多长即走多长，中途不会停顿。",
+   "加载期间新增提示区：左上角以「TIPS」标示，随机呈现一条班规或班训，点击「NEXT TIP」可切换下一条，每次进入网站顺序随机。",
+   "进入动画的流畅度已优化：取消逐帧脚本刷新，改由样式补间驱动；首屏统计数字的滚动改在动画结束后进行；图片解码改为异步加载，减少进入阶段的卡顿与掉帧。",
+   "排版适配调整：班级名字号与边距随窗口宽度自适应，移动端保持相同构图，不溢出、不遮挡。"
   ],
   "itemsEn": [
-   "Illustrations have been recompressed and are now loaded on demand, so the first screen carries far fewer bytes and pages open faster; the loading screen now has a timeout fallback, so an unexpected error can no longer leave visitors stuck on the opening screen.",
-   "The admin panel has been simplified accordingly: the album module has been removed, and all other sections and operations stay the same.",
-   "In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible.",
-   "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.",
-   "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.",
-   "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.",
-   "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."
+   "The entrance animation has been redesigned: the screen is fully black, the class name sits in the lower-right corner, and a white light advances evenly from left to right, turning the text bright as it passes. Both the sweep duration and the pause afterwards can be set in the admin panel under \"Loading animation\"; the animation follows the configured timing and does not stall midway.",
+   "A tips area has been added during loading: it is marked \"TIPS\" in the upper-left corner and shows a class rule or class motto drawn at random. Clicking \"NEXT TIP\" switches to another entry, and the order changes on each visit.",
+   "The smoothness of the entrance animation has been improved: frame-by-frame script repainting has been replaced with style-driven interpolation, the counter animation now starts after the entrance ends, and image decoding is asynchronous, which reduces stutter during loading.",
+   "Layout adjustments: the class name scales with the window width and margins adapt accordingly; the composition is preserved on mobile without overflow or overlap."
   ],
   "itemsJa": [
-   "挿絵は再圧縮し、必要に応じて読み込む方式に変更しました。最初の画面で読み込む量が大きく減り、表示が速くなりました。また読み込み画面には時間制限の代替処理を追加し、異常が起きても開幕画面のまま止まることはありません。",
-   "管理画面も合わせて簡素化し、アルバムのモジュールを外しました。その他の欄と操作はこれまでどおりです。",
-   "「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されません。",
-   "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。",
-   "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。",
-   "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。",
-   "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"
+   "入場アニメーションを新しく設計しました。画面全体を黒地にし、クラス名を右下に配置、白い光が左から右へ等速で進み、通過した部分が明るくなります。進む時間と終了後の停止時間は管理画面「読み込みアニメーション」で設定でき、設定した時間どおりに動作し、途中で止まることはありません。",
+   "読み込み中に案内欄を追加しました。左上に「TIPS」と表示し、クラスの規則や目標をランダムに一件示します。「NEXT TIP」を押すと次の項目に切り替わり、表示順はアクセスのたびに変わります。",
+   "入場アニメーションの滑らかさを改善しました。フレームごとのスクリプト更新をやめてスタイル補間で動作させ、数値のカウントアップは入場終了後に開始し、画像のデコードは非同期にしました。読み込み中の引っかかりが減ります。",
+   "レイアウトを調整しました。クラス名の文字サイズと余白が画面幅に応じて変化し、スマートフォンでも同じ構図を保ち、はみ出しや重なりが生じません。"
   ],
   "itemsKo": [
-   "그림은 다시 압축하여 필요할 때만 불러오도록 변경했습니다. 첫 화면에서 읽는 양이 크게 줄어 페이지가 더 빠르게 열리며, 로딩 화면에는 시간 초과 대비 처리를 더해 오류가 생겨도 시작 화면에 멈추지 않습니다.",
-   "관리 화면도 함께 간소화하여 앨범 모듈을 없앴습니다. 나머지 항목과 조작은 이전과 같습니다.",
-   "「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않습니다.",
-   "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.",
-   "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.",
-   "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.",
-   "명예의 벽과 각 페이지의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."
+   "입장 애니메이션을 새로 디자인했습니다. 화면 전체를 검은 바탕으로 하고 학급 이름을 오른쪽 아래에 배치하며, 흰 빛이 왼쪽에서 오른쪽으로 일정하게 진행되어 지나간 부분이 밝아집니다. 진행 시간과 종료 후 대기 시간은 관리자 화면의 \"로딩 애니메이션\"에서 설정할 수 있으며, 설정한 시간대로 동작하고 중간에 멈추지 않습니다.",
+   "로딩 중 안내 영역을 추가했습니다. 왼쪽 위에 \"TIPS\"로 표시하고 학급 규칙이나 학급 목표를 무작위로 한 개 보여 주며, \"NEXT TIP\"을 누르면 다음 항목으로 바뀝니다. 표시 순서는 방문할 때마다 달라집니다.",
+   "입장 애니메이션의 부드러움을 개선했습니다. 프레임마다 스크립트로 갱신하던 방식을 스타일 보간으로 바꾸고, 숫자 카운트는 입장이 끝난 뒤 시작하며, 이미지 디코딩은 비동기로 처리했습니다. 로딩 중 끊김이 줄어듭니다.",
+   "레이아웃을 조정했습니다. 학급 이름의 글자 크기와 여백이 화면 너비에 맞춰 조정되어 휴대폰에서도 같은 구도를 유지하며 넘치거나 겹치지 않습니다."
   ],
   "titleEn": "Contents of this update",
   "titleJa": "今回の更新内容",
