@@ -2176,7 +2176,7 @@ ul{margin:0;padding:0;list-style:none}
   bootTipsInit(null);
   var bootNextBtn = document.getElementById('bootNextTip');
   if (bootNextBtn) bootNextBtn.addEventListener('click', bootTipNext);
-  bootSweepTo(0.90, BOOT_SWEEP);   /* 先按默认节奏起步，数据一到就改成后台设的时长 */
+  bootSweepTo(0.02, BOOT_SWEEP);   /* 先按默认节奏起步，数据一到就改成后台设的时长 */
 
   /* 数据到齐后的收尾：按后台设定的时长继续扫，扫满再停一下再收场 */
   function bootFinish(d) {
