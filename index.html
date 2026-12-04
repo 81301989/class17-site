@@ -431,16 +431,16 @@ ul{margin:0;padding:0;list-style:none}
 .boot::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 50% 48%,transparent 42%,rgba(0,0,0,.5) 100%)}
 .boot.done{opacity:0;visibility:hidden}
-/* 顶部 Tips：一条随机班规／班训，可换下一条 */
-.boot-tips{position:absolute;left:4.2vw;top:10.5vh;z-index:2;max-width:min(600px,60vw)}
-.bt-label{font-size:10.5px;letter-spacing:.44em;color:rgba(236,232,222,.32);margin-bottom:13px}
-.bt-text{font-family:var(--serif);font-size:clamp(15px,1.35vw,19px);line-height:1.85;
-  color:rgba(240,236,226,.86);min-height:2.1em;transition:opacity .18s linear}
-.bt-next{margin-top:16px;background:none;border:1px solid rgba(236,232,222,.22);border-radius:2px;
-  color:rgba(236,232,222,.60);font:inherit;font-size:10px;letter-spacing:.32em;
+/* 顶部 Tips：一条白纸带，黑色字，随机一条班规／班训，可换下一条 */
+.boot-tips{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:22px;
+  background:#fff;color:#12100c;padding:25px 4.2vw 23px;font-family:var(--serif)}
+.bt-label{flex:none;font-size:14px;letter-spacing:.04em;font-weight:600;color:#0e0c09}
+.bt-text{flex:1;min-width:0;font-size:15px;line-height:1.75;color:#2b2721;transition:opacity .18s linear}
+.bt-next{flex:none;background:none;border:1px solid rgba(18,16,12,.34);border-radius:2px;
+  color:#3c372e;font-family:inherit;font-size:10px;letter-spacing:.3em;
   padding:7px 15px 6px;cursor:pointer;transition:color .18s ease,border-color .18s ease}
-.bt-next:hover{color:#fff;border-color:rgba(255,255,255,.52)}
-.bt-next:active{background:rgba(255,255,255,.06)}
+.bt-next:hover{color:#000;border-color:rgba(18,16,12,.75)}
+.bt-next:active{background:rgba(18,16,12,.06)}
 /* 右下角：班级名先暗后亮，白光从左往右扫过去，像进度条 */
 .boot-name{position:absolute;right:4.2vw;bottom:5vh;z-index:2;
   font-family:var(--serif);font-size:clamp(24px,4.1vw,58px);letter-spacing:.05em;
@@ -455,9 +455,10 @@ ul{margin:0;padding:0;list-style:none}
   color:rgba(236,232,222,.28);transition:color .5s ease}
 .boot-tip.lit{color:rgba(255,255,255,.80)}
 @media (max-width:560px){
-  .boot-tips{left:6vw;right:6vw;top:9vh;max-width:none}
-  .bt-text{font-size:13.5px;line-height:1.8}
-  .bt-next{margin-top:13px;padding:6px 12px 5px}
+  .boot-tips{gap:11px;padding:14px 6vw 13px}
+  .bt-label{font-size:12.5px}
+  .bt-text{font-size:12.5px;line-height:1.65}
+  .bt-next{font-size:8.5px;letter-spacing:.2em;padding:5px 9px 4px}
   .boot-name{right:6vw;bottom:5vh;font-size:27px;letter-spacing:.03em}
   .boot-tip{left:6vw;bottom:5.3vh;font-size:10.5px;letter-spacing:.08em}
 }
@@ -489,8 +490,8 @@ ul{margin:0;padding:0;list-style:none}
 
 <div class="boot" id="boot">
   <div class="boot-tips" id="bootTips">
-    <div class="bt-label">TIPS</div>
-    <div class="bt-text" id="bootTipText">正在准备教室…</div>
+    <span class="bt-label">Tip:</span>
+    <span class="bt-text" id="bootTipText">正在准备教室…</span>
     <button class="bt-next" id="bootNextTip" type="button">NEXT TIP</button>
   </div>
   <div class="boot-name" id="bootName"><span>初一（17）班</span><span class="lit" id="bootNameLit">初一（17）班</span></div>
