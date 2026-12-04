@@ -425,48 +425,36 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 /* ---------- 启动加载动画 ---------- */
-.boot{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:30px;background:#080b0d;color:#eae3d5;overflow:hidden;
-  transition:opacity .55s ease,visibility .55s ease,transform .7s ease}
-.boot::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 47%,rgba(96,152,162,.15),transparent 62%),
-             radial-gradient(circle at 50% 118%,rgba(191,138,60,.13),transparent 56%)}
+.boot{position:fixed;inset:0;z-index:130;background:#000;color:#f4f1ea;overflow:hidden;
+  transition:opacity .55s ease,visibility .55s ease}
 .boot::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(0,0,0,.55) 100%)}
-.boot.done{opacity:0;visibility:hidden;transform:scale(1.02)}
-.boot-mark{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center;z-index:1}
-.boot-mark::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(234,227,213,.09)}
-.boot-mark::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(191,138,60,.12);
-  animation:bootHalo 3.6s ease-out infinite}
-.boot-dots{position:absolute;inset:0;animation:bootSpin 7.2s linear infinite}
-.boot-dots i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
-  background:#f2ece0;box-shadow:0 0 12px rgba(242,236,224,.75);
-  transform:rotate(var(--a)) translateY(-52px);
-  animation:bootDot 1.9s ease-in-out infinite;animation-delay:calc(var(--i) * -.19s)}
-.boot-num{position:relative;font-family:var(--serif);font-size:30px;letter-spacing:.04em;color:rgba(234,227,213,.5);line-height:1;padding-bottom:3px}
-.boot-img{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;object-fit:cover;display:none;
-  opacity:.97;box-shadow:0 0 0 1px rgba(245,240,228,.20),0 0 34px rgba(120,180,190,.36)}
-.boot-name{position:relative;z-index:1;font-family:var(--serif);font-size:17px;letter-spacing:.46em;color:#efe8da;margin-left:.46em}
-.boot-bar{position:relative;z-index:1;width:168px;height:1px;background:rgba(234,227,213,.14);overflow:hidden}
-.boot-bar i{display:block;width:30%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(234,227,213,.9),rgba(191,138,60,.9),transparent);
-  animation:bootSlide 1.7s cubic-bezier(.45,0,.4,1) infinite}
-.boot-tip{position:relative;z-index:1;font-size:11px;letter-spacing:.26em;color:rgba(234,227,213,.42);min-height:16px}
-.boot-sign{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:9.5px;letter-spacing:.34em;
-  color:rgba(234,227,213,.24);z-index:1}
-@media (max-width:560px){.boot-sign{display:none}}
-@keyframes bootSpin{to{transform:rotate(360deg)}}
-@keyframes bootDot{0%,100%{opacity:.10;transform:rotate(var(--a)) translateY(-52px) scale(.65)}
-  38%{opacity:.95;transform:rotate(var(--a)) translateY(-52px) scale(1)}}
-@keyframes bootHalo{0%{transform:scale(.94);opacity:.55}70%{opacity:0}100%{transform:scale(1.16);opacity:0}}
-@keyframes bootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+  background:radial-gradient(circle at 50% 48%,transparent 42%,rgba(0,0,0,.5) 100%)}
+.boot.done{opacity:0;visibility:hidden}
+/* 右下角：班级名先暗后亮，白光从左往右扫过去，像进度条 */
+.boot-name{position:absolute;right:4.2vw;bottom:5vh;z-index:2;
+  font-family:var(--serif);font-size:clamp(24px,4.1vw,58px);letter-spacing:.05em;
+  line-height:1;white-space:nowrap;color:rgba(236,232,222,.20)}
+.boot-name span{display:block}
+.boot-name .lit{position:absolute;left:0;top:0;right:0;color:#fff;
+  clip-path:inset(0 100% 0 0);text-shadow:0 0 28px rgba(255,255,255,.16)}
+/* 左下角：加载提示，扫光完成一起提亮 */
+.boot-tip{position:absolute;left:4.2vw;bottom:5.4vh;z-index:2;font-style:italic;
+  font-size:13.5px;letter-spacing:.14em;white-space:nowrap;
+  color:rgba(236,232,222,.28);transition:color .5s ease}
+.boot-tip.lit{color:rgba(255,255,255,.80)}
+@media (max-width:560px){
+  .boot-name{right:6vw;bottom:5vh;font-size:27px;letter-spacing:.03em}
+  .boot-tip{left:6vw;bottom:5.3vh;font-size:10.5px;letter-spacing:.08em}
+}
 
 
 /* ---------- 视图切换淡入 ---------- */
 .view.is-active{animation:viewIn .36s cubic-bezier(.2,.7,.3,1) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .boot-mark,.boot-mark::after,.boot-bar i,.view.is-active{animation:none}
+  .boot-name .lit{clip-path:none!important;color:#fff}
+  .boot-tip{color:rgba(246,244,238,.62)}
+  .view.is-active{animation:none}
 }
 /* ---------- 相册密码锁 ---------- */
 .album-lock{display:flex;flex-direction:column;align-items:center;gap:14px;padding:56px 26px 60px;border:1px dashed var(--line,#ddd);border-radius:18px;background:rgba(255,255,255,.5)}
@@ -485,18 +473,8 @@ ul{margin:0;padding:0;list-style:none}
 <body>
 
 <div class="boot" id="boot">
-  <div class="boot-mark">
-    <img class="boot-img" id="bootImg" src="assets/emblem.png" alt="">
-    <span class="boot-num">17</span>
-    <span class="boot-dots">
-      <i style="--a:0deg;--i:0"></i><i style="--a:72deg;--i:1"></i><i style="--a:144deg;--i:2"></i>
-      <i style="--a:216deg;--i:3"></i><i style="--a:288deg;--i:4"></i>
-    </span>
-  </div>
-  <div class="boot-name" id="bootName">17 班</div>
-  <div class="boot-bar"><i></i></div>
-  <div class="boot-tip" id="bootTip">正在加载班级内容…</div>
-  <div class="boot-sign">WUXI TIANYI EXPERIMENTAL SCHOOL · CLASS 17</div>
+  <div class="boot-name" id="bootName"><span>初一（17）班</span><span class="lit" id="bootNameLit">初一（17）班</span></div>
+  <div class="boot-tip" id="bootTip">加载中…</div>
 </div>
 </div>
 
@@ -988,7 +966,7 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
-<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 140, "fadeMs": 500, "tip": "正在加载班级内容…", "mark": "17"}, "updates": {"enabled": true, "ver": "2026.11.29.2", "date": "2026-11-29", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["站点配图已重新压缩并按需加载，首屏资源体积明显下降，页面打开速度提升；加载动画新增超时兜底，数据异常时不会停留在开场画面。", "后台同步简化：相册管理模块已撤下，其余栏目与操作保持不变。", "依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开。", "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。", "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。", "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。", "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"], "itemsEn": ["Illustrations have been recompressed and are now loaded on demand, so the first screen carries far fewer bytes and pages open faster; the loading screen now has a timeout fallback, so an unexpected error can no longer leave visitors stuck on the opening screen.", "The admin panel has been simplified accordingly: the album module has been removed, and all other sections and operations stay the same.", "In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible.", "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.", "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.", "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.", "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."], "itemsJa": ["挿絵は再圧縮し、必要に応じて読み込む方式に変更しました。最初の画面で読み込む量が大きく減り、表示が速くなりました。また読み込み画面には時間制限の代替処理を追加し、異常が起きても開幕画面のまま止まることはありません。", "管理画面も合わせて簡素化し、アルバムのモジュールを外しました。その他の欄と操作はこれまでどおりです。", "「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されません。", "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。", "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。", "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。", "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"], "itemsKo": ["그림은 다시 압축하여 필요할 때만 불러오도록 변경했습니다. 첫 화면에서 읽는 양이 크게 줄어 페이지가 더 빠르게 열리며, 로딩 화면에는 시간 초과 대비 처리를 더해 오류가 생겨도 시작 화면에 멈추지 않습니다.", "관리 화면도 함께 간소화하여 앨범 모듈을 없앴습니다. 나머지 항목과 조작은 이전과 같습니다.", "「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않습니다.", "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.", "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.", "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.", "명예의 벽과 각 페이지의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
+<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "所有的荣誉都会在后黑板旁边。", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 320, "fadeMs": 500, "tip": "加载中…"}, "updates": {"enabled": true, "ver": "2026.11.29.2", "date": "2026-11-29", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["站点配图已重新压缩并按需加载，首屏资源体积明显下降，页面打开速度提升；加载动画新增超时兜底，数据异常时不会停留在开场画面。", "后台同步简化：相册管理模块已撤下，其余栏目与操作保持不变。", "依据《中华人民共和国未成年人保护法》与《中华人民共和国个人信息保护法》关于未成年人肖像及个人信息保护的规定，线上版已移除班级相册与同学照片，班委头像改用默认图标显示；相关图片不再对外公开。", "界面新增日语与韩语支持；语言选项依次为中文、English、日本語、한국어，中文与英语置于首位。", "全站正文已支持按语言切换，班委职衔、班级公约与各页导语均随所选语言呈现。", "首页数据条的单位已与语言同步，切换语言时不再出现单位缺失或残留。", "荣誉墙与各页面的统计已重新校对，展示数据与页面内容保持一致。"], "itemsEn": ["Illustrations have been recompressed and are now loaded on demand, so the first screen carries far fewer bytes and pages open faster; the loading screen now has a timeout fallback, so an unexpected error can no longer leave visitors stuck on the opening screen.", "The admin panel has been simplified accordingly: the album module has been removed, and all other sections and operations stay the same.", "In accordance with the Minors Protection Law and the Personal Information Protection Law of the People's Republic of China on the protection of minors' portraits and personal information, the online edition has removed the class album and students' photographs and now shows a default avatar instead; those images are no longer publicly accessible.", "Japanese and Korean interfaces have been added; the language menu now lists Chinese, English, Japanese and Korean, with Chinese and English placed first.", "Body text across the site now follows the selected language, including committee titles, class rules and the introduction on every page.", "Unit labels on the home page statistics now follow the selected language, so no unit is missing or left behind when the language is switched.", "The statistics on the honors wall and across the pages have been checked again and now match what the pages display."], "itemsJa": ["挿絵は再圧縮し、必要に応じて読み込む方式に変更しました。最初の画面で読み込む量が大きく減り、表示が速くなりました。また読み込み画面には時間制限の代替処理を追加し、異常が起きても開幕画面のまま止まることはありません。", "管理画面も合わせて簡素化し、アルバムのモジュールを外しました。その他の欄と操作はこれまでどおりです。", "「中華人民共和国未成年者保護法」および「個人情報保護法」の未成年者の肖像および個人情報の保護に関する規定に基づき、オンライン版ではクラスアルバムと生徒の写真を削除し、学級委員のアイコンは既定の表示に変更しました。該当する画像は公開されません。", "日本語と韓国語の表示に対応しました。言語メニューは中文・English・日本語・한국어の順で、中文とEnglishを上位に配置しています。", "サイト全体の本文が選択した言語に切り替わるようになり、班委員の役職、クラスの約束、各ページの導入文も同じ言語で表示されます。", "ホームの統計数値の単位が選択言語に連動するようになり、言語を切り替えても単位の欠落や混在は生じません。", "栄誉の壁と各ページの集計を見直し、表示されるデータとページの内容を一致させました。"], "itemsKo": ["그림은 다시 압축하여 필요할 때만 불러오도록 변경했습니다. 첫 화면에서 읽는 양이 크게 줄어 페이지가 더 빠르게 열리며, 로딩 화면에는 시간 초과 대비 처리를 더해 오류가 생겨도 시작 화면에 멈추지 않습니다.", "관리 화면도 함께 간소화하여 앨범 모듈을 없앴습니다. 나머지 항목과 조작은 이전과 같습니다.", "「중화인민공화국 미성년자 보호법」과 「개인정보 보호법」의 미성년자 초상 및 개인정보 보호 규정에 따라, 온라인판에서는 학급 앨범과 학생 사진을 삭제하고 반 간부 아이콘을 기본 표시로 변경했습니다. 해당 이미지는 더 이상 공개되지 않습니다.", "일본어와 한국어 표시를 추가했습니다. 언어 메뉴는 中文·English·日本語·한국어 순이며, 중국어와 영어를 맨 위에 두었습니다.", "사이트 전체 본문이 선택한 언어에 따라 표시되며, 반 간부 직함, 학급 규약, 각 페이지의 도입 문구도 같은 언어로 나타납니다.", "홈 화면 통계의 단위가 선택 언어에 맞추어 표시되며, 언어를 전환해도 단위가 빠지거나 남지 않습니다.", "명예의 벽과 각 페이지의 집계를 다시 확인하여 화면에 표시되는 데이터와 내용을 일치시켰습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
 <script>
 (function () {
   'use strict';
@@ -1700,19 +1678,12 @@ ul{margin:0;padding:0;list-style:none}
     SITE = d;
     var p = d.profile || {}, im = d.images || {};
 
-    /* 班徽：头部圆形标记、页脚标记、开场圈、档案页大图，都跟着 images.emblem 走 */
+    /* 班徽：头部圆形标记、页脚标记、档案页大图，都跟着 images.emblem 走（开场不再放班徽） */
     if (im.emblem) {
       ['brandMark', 'footerMark'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.src = im.emblem;
       });
-      var bi = document.getElementById('bootImg');
-      if (bi) {
-        bi.src = im.emblem;
-        bi.style.display = 'block';
-        var bnum = document.querySelector('.boot-num');
-        if (bnum) bnum.style.display = 'none';
-      }
     }
 
     var heroList = (im.heroSlides && im.heroSlides.length) ? im.heroSlides : (im.hero ? [im.hero] : []);
@@ -2104,13 +2075,48 @@ ul{margin:0;padding:0;list-style:none}
   }
 
   var BOOT_FADE = 500;          /* 加载动画淡出时长，后台「加载动画」可调 */
+  var BOOT_P = 0;               /* 开场文字已被白光扫过的比例 0~1 */
+  var BOOT_RAF = 0;
+
+  function bootWipe(p) {
+    BOOT_P = Math.max(0, Math.min(1, p));
+    var lit = document.getElementById('bootNameLit');
+    if (lit) lit.style.clipPath = 'inset(0 ' + ((1 - BOOT_P) * 100).toFixed(2) + '% 0 0)';
+  }
+
+  /* 从左往右扫：from → to，用时 ms */
+  function bootSweep(from, to, ms, done) {
+    cancelAnimationFrame(BOOT_RAF);
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    function step(t) {
+      var now = t || ((window.performance && performance.now) ? performance.now() : Date.now());
+      var k = Math.min(1, (now - t0) / ms);
+      var e = 1 - Math.pow(1 - k, 2.4);
+      bootWipe(from + (to - from) * e);
+      if (k < 1) BOOT_RAF = requestAnimationFrame(step);
+      else if (done) done();
+    }
+    BOOT_RAF = requestAnimationFrame(step);
+  }
+
+  function bootTitle(t) {
+    var bn = document.getElementById('bootName');
+    if (!bn) return;
+    var sp = bn.querySelectorAll('span');
+    if (sp.length >= 2) { sp[0].textContent = t; sp[1].textContent = t; }
+    else bn.textContent = t;
+  }
 
   function hideBoot() {
+    cancelAnimationFrame(BOOT_RAF);
     var boot = document.getElementById('boot');
     if (!boot) return;
     boot.classList.add('done');
     setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, BOOT_FADE + 200);
   }
+
+  /* 页面一进来就开始慢慢扫，数据没到也不会干等着 */
+  bootSweep(0, 0.78, 1600);
 
   /* 兜底：数据接口不管出什么问题，6 秒后一定收掉加载动画，不让页面停在开场画面 */
   setTimeout(function () { if (document.getElementById('boot')) hideBoot(); }, 6000);
@@ -2118,20 +2124,25 @@ ul{margin:0;padding:0;list-style:none}
   function paint(siteData) {
     renderSite(siteData);
     render();
-    var bname = (siteData.profile || {}).className || '17 班';
-    var bnode = document.getElementById('bootName');
-    if (bnode) bnode.textContent = bname;
+    var bname = (siteData.profile || {}).subName || (siteData.profile || {}).className || '17 班';
+    bootTitle(bname);
     var ba = siteData.bootAnim || {};
     var bel = document.getElementById('boot'), tel = document.getElementById('bootTip');
     BOOT_FADE = (typeof ba.fadeMs === 'number' && ba.fadeMs >= 120) ? ba.fadeMs : 500;
     if (bel) bel.style.transitionDuration = BOOT_FADE + 'ms';
     if (tel && ba.tip) tel.textContent = ba.tip;
-    if (ba.mark) { var mk = document.querySelector('.boot-num'); if (mk) mk.textContent = ba.mark; }
     document.documentElement.classList.add('ready');
-    var hold = (typeof ba.minMs === 'number' && ba.minMs >= 0) ? ba.minMs : 1420;
-    if (ba.enabled === false) hold = 0;
-    setTimeout(hideBoot, hold);
-    setTimeout(function () { showUpdate(siteData.updates); }, hold + 260);
+    var hold = (typeof ba.minMs === 'number' && ba.minMs >= 0) ? ba.minMs : 300;
+    if (ba.enabled === false) {
+      hideBoot();
+      setTimeout(function () { showUpdate(siteData.updates); }, 200);
+      return;
+    }
+    bootSweep(BOOT_P, 1, 340, function () {
+      if (tel) tel.classList.add('lit');
+      setTimeout(hideBoot, Math.max(hold, 260));
+    });
+    setTimeout(function () { showUpdate(siteData.updates); }, Math.max(hold, 260) + 260);
   }
 
   function snapshot() {
