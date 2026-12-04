@@ -186,14 +186,14 @@
  },
  "bootAnim": {
   "enabled": true,
-  "minMs": 32000,
+  "minMs": 3200,
   "fadeMs": 500,
   "tip": "加载中…"
  },
  "updates": {
   "enabled": true,
-  "ver": "2026.11.29.2",
-  "date": "2026-11-29",
+  "ver": "1.00 正式",
+  "date": "2026-12-4",
   "eyebrow": "站点更新",
   "title": "本次更新内容",
   "mode": "always",
