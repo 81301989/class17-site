@@ -188,7 +188,18 @@
   "title": "资料抽屉",
   "lead": "课件、复习提纲、错题集都在这里；下载前要输一次班级密码。",
   "salt": "f9b57b48cd4ff482",
-  "items": []
+  "items": [
+   {
+    "title": "十七班站点 · 信息课展示 (2)",
+    "subject": "",
+    "note": "临时文件",
+    "name": "十七班站点 · 信息课展示 (2).pptx",
+    "size": 1776719,
+    "date": "2026.12.05",
+    "enc": "uploads/mat/m-ba0728e92ea9.enc",
+    "locked": true
+   }
+  ]
  },
  "bootAnim": {
   "enabled": true,
