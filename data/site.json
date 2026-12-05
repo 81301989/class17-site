@@ -184,6 +184,12 @@
   ],
   "personal": []
  },
+ "materials": {
+  "title": "资料抽屉",
+  "lead": "课件、复习提纲、错题集都在这里；下载前要输一次班级密码。",
+  "salt": "f9b57b48cd4ff482",
+  "items": []
+ },
  "bootAnim": {
   "enabled": true,
   "minMs": 200,

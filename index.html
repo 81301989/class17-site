@@ -135,7 +135,9 @@ ul{margin:0;padding:0;list-style:none}
 .stat b i{font-style:normal;font-size:14px;color:var(--muted);margin-left:4px;letter-spacing:.1em}
 .stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
 
-.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.entry-grid .entry-body{padding:22px 22px 26px}
+.entry-grid .entry-body h3{font-size:18px}
 .entry-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:.4s cubic-bezier(.2,.7,.3,1);position:relative}
 .entry-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(191,138,60,.4)}
 .entry-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e4d8}
@@ -391,6 +393,41 @@ ul{margin:0;padding:0;list-style:none}
 .reveal[data-delay="3"]{transition-delay:.24s}
 .empty{padding:26px;border:1px dashed var(--line);border-radius:6px;text-align:center;color:var(--muted);font-size:13px;background:rgba(255,255,255,.4)}
 
+/* ---- 资料抽屉 ---- */
+.mat-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.mat-count{display:flex;align-items:baseline;gap:8px}
+.mat-count b{font-family:var(--serif);font-size:34px;font-weight:400;color:var(--teal)}
+.mat-count span{font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.mat-lock{font-size:12px;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:7px}
+.mat-lock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.85}
+.mat-lock.is-on{color:var(--teal)}
+.mat-lock.is-on::before{background:#2f8f6a}
+.mat-list{display:flex;flex-direction:column}
+.mat-row{display:grid;grid-template-columns:54px 1fr auto;gap:18px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .3s ease}
+.mat-row:hover{background:rgba(31,74,82,.035)}
+.mat-ext{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(31,74,82,.22);border-radius:3px;font-size:10px;letter-spacing:.08em;color:var(--teal);font-family:var(--serif)}
+.mat-main h4{font-size:14.5px;font-weight:500;letter-spacing:.02em}
+.mat-main p{margin-top:4px;font-size:12px;color:var(--muted);font-weight:300}
+.mat-main .mat-note{color:#5d6b6b;font-style:italic}
+.mat-btn{min-width:86px;padding:9px 16px;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:2px;font-size:12.5px;letter-spacing:.08em;cursor:pointer;font-family:inherit;transition:background .28s ease,color .28s ease}
+.mat-btn:hover{background:var(--teal);color:#fff}
+.mat-btn.is-off{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.mat-tip{margin-top:24px;font-size:11.5px;color:var(--muted);letter-spacing:.02em;font-weight:300}
+.mat-gate{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(16,32,34,.62);backdrop-filter:blur(6px)}
+.mat-gate.is-on{display:flex}
+.mat-gate-card{width:min(420px,100%);background:#fbf8f1;border-radius:4px;padding:34px 32px 26px;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.mat-gate-eyebrow{margin:0 0 10px;font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.mat-gate-card h3{font-family:var(--serif);font-size:20px;font-weight:400;color:#16302e;letter-spacing:.04em}
+.mat-gate-card>p{font-size:12.5px;line-height:1.8;color:#5d6b6b;font-weight:300}
+.mat-gate-card input{width:100%;margin-top:16px;padding:11px 13px;border:1px solid rgba(31,74,82,.28);border-radius:2px;background:#fff;font-size:14px;font-family:inherit;color:#16302e;letter-spacing:.12em;outline:none}
+.mat-gate-card input:focus{border-color:var(--teal)}
+.mat-gate-err{min-height:18px;margin:8px 0 0!important;font-size:11.5px;color:#c0563b;font-weight:400!important}
+.mat-gate-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.mat-gate-actions button{padding:10px 18px;border-radius:2px;font-size:12.5px;letter-spacing:.08em;font-family:inherit;cursor:pointer;border:1px solid rgba(31,74,82,.3);background:transparent;color:#3d4b4b;transition:background .25s ease}
+.mat-gate-actions button:hover{background:rgba(31,74,82,.08)}
+.mat-gate-actions #matOk{background:#1f4a52;border-color:#1f4a52;color:#fff}
+.mat-gate-actions #matOk:hover{background:#163a41}
+
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg{animation:none}.view.is-active{animation:none}}
 @media (max-width:1024px){
   .nav-desktop{display:none}.nav-toggle{display:block}
@@ -406,6 +443,9 @@ ul{margin:0;padding:0;list-style:none}
   .lang-box{margin-left:auto}
   .lang-box select{width:108px;font-size:11px;padding:6px 18px 6px 8px}
   .section{padding:58px 0}
+  .mat-row{grid-template-columns:44px 1fr;row-gap:10px}
+  .mat-row .mat-btn{grid-column:2;justify-self:start}
+  .mat-bar{flex-direction:column;align-items:flex-start;gap:8px}
   .hero{min-height:72vh}
   .hero-inner{padding-bottom:56px}
   .entry-grid,.grid-3,.grid-2,.grid-4,.member-grid,.subject-grid,.person-grid,.gallery,.honor-banner{grid-template-columns:1fr}
@@ -526,6 +566,9 @@ ul{margin:0;padding:0;list-style:none}
         <a class="nav-link" href="#/moments" data-route="moments">精彩瞬间<i class="caret"></i></a>
         <div class="submenu"><a href="#/moments">精彩瞬间总览</a><a href="#/honors">荣誉墙</a></div>
       </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#/materials" data-route="materials">资料抽屉</a>
+      </div>
     </nav>
 
     <div class="lang-box">
@@ -549,6 +592,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="drawer-group"><p>二级 · 班级档案</p><a href="#/archive" data-route="archive">班级档案总览</a><a href="#/members" data-route="members">三级 · 班级成员</a></div>
   <div class="drawer-group"><p>二级 · 学习成长</p><a href="#/study" data-route="study">学习成长总览</a><a href="#/subjects" data-route="subjects">三级 · 学科天地</a></div>
   <div class="drawer-group"><p>二级 · 精彩瞬间</p><a href="#/moments" data-route="moments">精彩瞬间总览</a><a href="#/honors" data-route="honors">三级 · 荣誉墙</a></div>
+  <div class="drawer-group"><p>资料</p><a href="#/materials" data-route="materials">资料抽屉</a></div>
 </aside>
 
 <main>
@@ -579,8 +623,8 @@ ul{margin:0;padding:0;list-style:none}
   <div class="section">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Three Chapters</div>
-        <h2>三个章节</h2>
+        <div class="eyebrow">Four Chapters</div>
+        <h2>四个章节</h2>
       </div>
       <div class="entry-grid">
         <a class="entry-card reveal" href="#/archive">
@@ -594,6 +638,10 @@ ul{margin:0;padding:0;list-style:none}
         <a class="entry-card reveal" href="#/moments" data-delay="2">
           <div class="entry-media"><img loading="lazy" decoding="async" id="entryImg3" src="assets/sports.jpg" alt="运动会"><span class="entry-num">03 / 瞬间</span></div>
           <div class="entry-body"><h3>精彩瞬间</h3><p>运动会、读书会、义卖与荣誉墙。那些热闹的、明亮的、被反复提起的时刻。</p><span class="entry-more">进入瞬间</span></div>
+        </a>
+        <a class="entry-card reveal" href="#/materials" data-delay="3">
+          <div class="entry-media"><img loading="lazy" decoding="async" src="assets/honor.jpg" alt="资料"><span class="entry-num">04 / 资料</span></div>
+          <div class="entry-body"><h3>学习资料</h3><p>课件、复习提纲、错题集与参考文件；下载前要输一次班级密码。</p><span class="entry-more">进入资料</span></div>
         </a>
     </div>
   </div>
@@ -931,6 +979,42 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ===== 学习资料 ===== -->
+<section class="view" id="view-materials">
+  <div class="page-hero plain">
+    <span class="page-level">二级页面</span>
+    <div class="page-hero-inner">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><em>资料抽屉</em></div>
+      <h1 id="matTitle">资料抽屉</h1>
+      <p class="lead" id="matLead">课件、复习提纲、错题集都在这里；下载前要输一次班级密码。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="mat-bar reveal">
+        <div class="mat-count"><b id="matCount">0</b><span>份资料</span></div>
+        <span class="mat-lock" id="matLock">未解锁 · 下载需要密码</span>
+      </div>
+      <div class="mat-list" id="matList"></div>
+      <p class="mat-tip">资料只给本班用。密码问老师或班委；下载下来的文件请勿外传。</p>
+    </div>
+  </div>
+</section>
+
+<div class="mat-gate" id="matGate" aria-hidden="true">
+  <div class="mat-gate-card" role="dialog" aria-modal="true">
+    <p class="mat-gate-eyebrow">Locked</p>
+    <h3 id="matGateTitle">这份资料需要密码</h3>
+    <p id="matGateText">输入班级密码后才能下载；解锁一次，这次打开网页期间不用再输。</p>
+    <input type="password" id="matPwd" autocomplete="off" spellcheck="false" placeholder="班级密码">
+    <p class="mat-gate-err" id="matErr"></p>
+    <div class="mat-gate-actions">
+      <button type="button" id="matCancel">取消</button>
+      <button type="button" id="matOk">解锁并下载</button>
+    </div>
+  </div>
+</div>
 
 </main>
 
@@ -951,6 +1035,7 @@ ul{margin:0;padding:0;list-style:none}
           <a href="#/archive">班级档案</a>
           <a href="#/study">学习成长</a>
           <a href="#/moments">精彩瞬间</a>
+          <a href="#/materials">资料抽屉</a>
         </div>
         <div>
           <p>三级页面</p>
@@ -987,7 +1072,7 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
-<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "……", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "bootAnim": {"enabled": true, "minMs": 200, "fadeMs": 500, "tip": "加载中…", "sweepMs": 4200}, "updates": {"enabled": true, "ver": "1.01", "date": "2026-12-4", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["进入动画重新设计：整屏黑底，班级名置于右下角，白光自左向右匀速推进，扫过处由暗转亮；扫光时长与结束后停留时间均可在管理后台「加载动画」中按需调整，设置多长即走多长，中途不会停顿。", "加载期间新增提示区：左上角以「TIPS」标示，随机呈现一条班规或班训，点击「NEXT TIP」可切换下一条，每次进入网站顺序随机。", "进入动画的流畅度已优化：取消逐帧脚本刷新，改由样式补间驱动；首屏统计数字的滚动改在动画结束后进行；图片解码改为异步加载，减少进入阶段的卡顿与掉帧。", "排版适配调整：班级名字号与边距随窗口宽度自适应，移动端保持相同构图，不溢出、不遮挡。"], "itemsEn": ["The entrance animation has been redesigned: the screen is fully black, the class name sits in the lower-right corner, and a white light advances evenly from left to right, turning the text bright as it passes. Both the sweep duration and the pause afterwards can be set in the admin panel under \"Loading animation\"; the animation follows the configured timing and does not stall midway.", "A tips area has been added during loading: it is marked \"TIPS\" in the upper-left corner and shows a class rule or class motto drawn at random. Clicking \"NEXT TIP\" switches to another entry, and the order changes on each visit.", "The smoothness of the entrance animation has been improved: frame-by-frame script repainting has been replaced with style-driven interpolation, the counter animation now starts after the entrance ends, and image decoding is asynchronous, which reduces stutter during loading.", "Layout adjustments: the class name scales with the window width and margins adapt accordingly; the composition is preserved on mobile without overflow or overlap."], "itemsJa": ["入場アニメーションを新しく設計しました。画面全体を黒地にし、クラス名を右下に配置、白い光が左から右へ等速で進み、通過した部分が明るくなります。進む時間と終了後の停止時間は管理画面「読み込みアニメーション」で設定でき、設定した時間どおりに動作し、途中で止まることはありません。", "読み込み中に案内欄を追加しました。左上に「TIPS」と表示し、クラスの規則や目標をランダムに一件示します。「NEXT TIP」を押すと次の項目に切り替わり、表示順はアクセスのたびに変わります。", "入場アニメーションの滑らかさを改善しました。フレームごとのスクリプト更新をやめてスタイル補間で動作させ、数値のカウントアップは入場終了後に開始し、画像のデコードは非同期にしました。読み込み中の引っかかりが減ります。", "レイアウトを調整しました。クラス名の文字サイズと余白が画面幅に応じて変化し、スマートフォンでも同じ構図を保ち、はみ出しや重なりが生じません。"], "itemsKo": ["입장 애니메이션을 새로 디자인했습니다. 화면 전체를 검은 바탕으로 하고 학급 이름을 오른쪽 아래에 배치하며, 흰 빛이 왼쪽에서 오른쪽으로 일정하게 진행되어 지나간 부분이 밝아집니다. 진행 시간과 종료 후 대기 시간은 관리자 화면의 \"로딩 애니메이션\"에서 설정할 수 있으며, 설정한 시간대로 동작하고 중간에 멈추지 않습니다.", "로딩 중 안내 영역을 추가했습니다. 왼쪽 위에 \"TIPS\"로 표시하고 학급 규칙이나 학급 목표를 무작위로 한 개 보여 주며, \"NEXT TIP\"을 누르면 다음 항목으로 바뀝니다. 표시 순서는 방문할 때마다 달라집니다.", "입장 애니메이션의 부드러움을 개선했습니다. 프레임마다 스크립트로 갱신하던 방식을 스타일 보간으로 바꾸고, 숫자 카운트는 입장이 끝난 뒤 시작하며, 이미지 디코딩은 비동기로 처리했습니다. 로딩 중 끊김이 줄어듭니다.", "레이아웃을 조정했습니다. 학급 이름의 글자 크기와 여백이 화면 너비에 맞춰 조정되어 휴대폰에서도 같은 구도를 유지하며 넘치거나 겹치지 않습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
+<script id="siteData" type="application/json">{"profile": {"school": "无锡市天一实验学校", "className": "七17班网页", "subName": "初一（17）班", "year": "2026级", "tagline": "五十个名字，一屋子光。", "heroText": "我们在银杏树下读书，在跑道上奔跑，把每一个寻常的日子，都过成值得记住的样子。", "motto": "以梦为马，不负韶华", "mottoSub": "向上 · 向善 · 向远方", "slogan": "十七同心，星火成炬", "introTitle": "关于17班", "intro": ["我们不是一个「安静得没有一点声音」的班。课间会有人争论一道几何题的辅助线，午休前会有人抢着讲昨晚读到的一段话。我们相信，一间教室最好听的声音，是有人在认真地说、有人在认真地听。"], "rules": ["上课铃响前三分钟回到座位，书本、笔袋、笔记本摆整齐。", "发言先举手，别人说的时候不打断，有不同意见等他说完。", "作业当天清，错题当天改；不会的题，先问同学再问老师。", "教室不留纸屑，离开座位椅子归位，黑板槽每天擦一次。", "同学有困难先伸手，解决不了再报告老师，不围观、不取笑。"], "committee": [{"role": "班长", "desc": "统筹班级事务，每周五主持班委会复盘。"}, {"role": "副班长", "desc": "协助班长，负责考勤与请假登记。"}, {"role": "学习委员", "desc": "收发作业、统计错题本、组织小组互助。"}, {"role": "纪律委员", "desc": "课堂纪律记录，只记录不告状，先提醒再上报。"}, {"role": "生活委员", "desc": "班费、饮水、卫生与图书角管理。"}, {"role": "体育委员", "desc": "集合整队、运动会报名与器材借还。"}, {"role": "文艺委员", "desc": "班歌、汇演节目与教室布置。"}, {"role": "宣传委员", "desc": "黑板报、班级相册与这个网页的内容更新。"}], "teacherQuote": {"text": "「我不太在意你们开学第一次考试考了多少分，我更在意，一学期之后，你们会不会更愿意在课堂上说一句自己的看法。」", "from": "七17"}, "footerNote": " - ( ゜- ゜)つロ 乾杯~ 34"}, "images": {"hero": "uploads/img-11db80faf7a38d5c.jpg", "classroom": "uploads/section-classroom.jpg", "study": "uploads/section-study.jpg", "sports": "uploads/section-sports.jpg", "honor": "uploads/section-honor.jpg", "heroSlides": [{"img": "uploads/img-ba40fbff9c4da3e2.jpg"}, {"img": "uploads/img-2c4e9f3c7d28c5da.jpg"}], "emblem": "assets/emblem.png"}, "stats": [{"value": 50, "suffix": "人", "label": "全班同学", "auto": "manual"}, {"value": 8, "suffix": "组", "label": "学习小组", "auto": "manual"}, {"value": 11, "suffix": "位", "label": "科任老师", "auto": "manual"}, {"value": 1, "suffix": "项", "label": "集体与个人荣誉", "auto": "honors"}], "notices": [], "sideRows": [{"k": "值日班长", "v": "暂无"}], "keywords": [], "committeeMembers": [{"name": "王思懿", "role": "劳动委员", "note": "热爱劳动，才能做好一个真正的劳动委员。", "avatar": ""}], "groups": [], "teachers": [], "timetable": {"days": ["星期一", "星期二", "星期三", "星期四", "星期五"], "periods": [], "cells": []}, "study": {"methods": [{"title": "三色笔记法", "desc": "黑笔写知识框架，蓝笔写老师补充的例子，红笔只写「我没想到的地方」。复习时先看红色，那是你的盲区。"}, {"title": "20 分钟专注块", "desc": "手机放远，定时 20 分钟只做一件事，铃响休息 3 分钟。四个块就是 80 分钟，比熬两小时更管用。"}, {"title": "讲给别人听", "desc": "合上书写一遍，再找个人讲一遍。讲的时候卡住的地方，就是你其实没懂的地方。"}], "stars": [], "plans": ["12 月：启动「师徒结对」，每组两对，一带一。", "12 月：建立班级共享错题库，按学科分类。", "1 月：期末复习周，每天一节「自由提问课」。"]}, "subjects": [{"name": "语文", "mark": "语", "teacher": "龚老师", "focus": "《散步》与《秋天的怀念》群文阅读，学习「用小事写深情」；文言实词 20 个过关。", "advice": "「写作文别急着抒情，先把那天下午的光线写清楚。」", "cat": "lang"}], "works": [], "timeline": [{"date": "2026.10.29", "title": "秋游", "desc": "这是我们上初中以来第一次户外实践活动。"}], "gallery": [], "honors": {"wallNote": "……", "collective": [{"year": "2026.9", "title": "冬运会团体奖", "desc": "", "level": "校级"}], "personal": []}, "materials": {"title": "资料抽屉", "lead": "课件、复习提纲、错题集都在这里；下载前要输一次班级密码。", "salt": "f9b57b48cd4ff482", "items": []}, "bootAnim": {"enabled": true, "minMs": 200, "fadeMs": 500, "tip": "加载中…", "sweepMs": 4200}, "updates": {"enabled": true, "ver": "1.01", "date": "2026-12-4", "eyebrow": "站点更新", "title": "本次更新内容", "mode": "always", "items": ["进入动画重新设计：整屏黑底，班级名置于右下角，白光自左向右匀速推进，扫过处由暗转亮；扫光时长与结束后停留时间均可在管理后台「加载动画」中按需调整，设置多长即走多长，中途不会停顿。", "加载期间新增提示区：左上角以「TIPS」标示，随机呈现一条班规或班训，点击「NEXT TIP」可切换下一条，每次进入网站顺序随机。", "进入动画的流畅度已优化：取消逐帧脚本刷新，改由样式补间驱动；首屏统计数字的滚动改在动画结束后进行；图片解码改为异步加载，减少进入阶段的卡顿与掉帧。", "排版适配调整：班级名字号与边距随窗口宽度自适应，移动端保持相同构图，不溢出、不遮挡。"], "itemsEn": ["The entrance animation has been redesigned: the screen is fully black, the class name sits in the lower-right corner, and a white light advances evenly from left to right, turning the text bright as it passes. Both the sweep duration and the pause afterwards can be set in the admin panel under \"Loading animation\"; the animation follows the configured timing and does not stall midway.", "A tips area has been added during loading: it is marked \"TIPS\" in the upper-left corner and shows a class rule or class motto drawn at random. Clicking \"NEXT TIP\" switches to another entry, and the order changes on each visit.", "The smoothness of the entrance animation has been improved: frame-by-frame script repainting has been replaced with style-driven interpolation, the counter animation now starts after the entrance ends, and image decoding is asynchronous, which reduces stutter during loading.", "Layout adjustments: the class name scales with the window width and margins adapt accordingly; the composition is preserved on mobile without overflow or overlap."], "itemsJa": ["入場アニメーションを新しく設計しました。画面全体を黒地にし、クラス名を右下に配置、白い光が左から右へ等速で進み、通過した部分が明るくなります。進む時間と終了後の停止時間は管理画面「読み込みアニメーション」で設定でき、設定した時間どおりに動作し、途中で止まることはありません。", "読み込み中に案内欄を追加しました。左上に「TIPS」と表示し、クラスの規則や目標をランダムに一件示します。「NEXT TIP」を押すと次の項目に切り替わり、表示順はアクセスのたびに変わります。", "入場アニメーションの滑らかさを改善しました。フレームごとのスクリプト更新をやめてスタイル補間で動作させ、数値のカウントアップは入場終了後に開始し、画像のデコードは非同期にしました。読み込み中の引っかかりが減ります。", "レイアウトを調整しました。クラス名の文字サイズと余白が画面幅に応じて変化し、スマートフォンでも同じ構図を保ち、はみ出しや重なりが生じません。"], "itemsKo": ["입장 애니메이션을 새로 디자인했습니다. 화면 전체를 검은 바탕으로 하고 학급 이름을 오른쪽 아래에 배치하며, 흰 빛이 왼쪽에서 오른쪽으로 일정하게 진행되어 지나간 부분이 밝아집니다. 진행 시간과 종료 후 대기 시간은 관리자 화면의 \"로딩 애니메이션\"에서 설정할 수 있으며, 설정한 시간대로 동작하고 중간에 멈추지 않습니다.", "로딩 중 안내 영역을 추가했습니다. 왼쪽 위에 \"TIPS\"로 표시하고 학급 규칙이나 학급 목표를 무작위로 한 개 보여 주며, \"NEXT TIP\"을 누르면 다음 항목으로 바뀝니다. 표시 순서는 방문할 때마다 달라집니다.", "입장 애니메이션의 부드러움을 개선했습니다. 프레임마다 스크립트로 갱신하던 방식을 스타일 보간으로 바꾸고, 숫자 카운트는 입장이 끝난 뒤 시작하며, 이미지 디코딩은 비동기로 처리했습니다. 로딩 중 끊김이 줄어듭니다.", "레이아웃을 조정했습니다. 학급 이름의 글자 크기와 여백이 화면 너비에 맞춰 조정되어 휴대폰에서도 같은 구도를 유지하며 넘치거나 겹치지 않습니다."], "titleEn": "Contents of this update", "titleJa": "今回の更新内容", "titleKo": "이번 업데이트 내용"}}</script>
 <script>
 (function () {
   'use strict';
@@ -1020,7 +1105,7 @@ ul{margin:0;padding:0;list-style:none}
     '班级档案总览': 'Archive overview', '学习成长总览': 'Learning overview', '精彩瞬间总览': 'Moments overview',
     '二级 · 班级档案': 'Archive', '二级 · 学习成长': 'Learning', '二级 · 精彩瞬间': 'Moments',
     '三级 · 班级成员': 'Members', '三级 · 学科天地': 'Subjects', '三级 · 活动掠影': 'Gallery', '三级 · 荣誉墙': 'Honors',
-    '三个章节，外加一册相册': 'Three chapters and one album', '三个章节': 'Three chapters', '其他': 'Other',
+    '三个章节，外加一册相册': 'Three chapters and one album', '三个章节': 'Three chapters', '四个章节': 'Four chapters', '其他': 'Other',
     '三个章节，': 'Three chapters,', '外加一册相册': 'and an album',
     '三个小方法，谁都能上手': 'Three methods, anyone can try',
     '三个小方法，': 'Three methods,', '谁都能上手': 'anyone can try',
@@ -1069,7 +1154,7 @@ ul{margin:0;padding:0;list-style:none}
     '暂无方法': 'No methods yet', '暂无内容': 'Nothing yet', '暂未填写': 'Not filled in yet',
     '暂未排课': 'Timetable empty', '暂未添加数据': 'No figures yet', '还没有照片': 'No photos yet'
   };
-  var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors' };
+  var NAMES_EN = { home: 'Home', archive: 'Archive', members: 'Members', study: 'Learning', subjects: 'Subjects', moments: 'Moments', gallery: 'Gallery', honors: 'Honors', materials: 'Materials' };
 
   /* 后台填的正文：按原文逐条给英文，改过原文的条目会退回中文显示 */
   var I18N_DATA = {
@@ -1171,7 +1256,26 @@ ul{margin:0;padding:0;list-style:none}
     '01 / 档案': '01 / Archive', '02 / 成长': '02 / Learning', '03 / 瞬间': '03 / Moments', '04 / 相册': '04 / Album',
     '星期一': 'Mon', '星期二': 'Tue', '星期三': 'Wed', '星期四': 'Thu', '星期五': 'Fri',
     '星期六': 'Sat', '星期日': 'Sun', '星期天': 'Sun',
-    '进入相册': 'Enter album'
+    '进入相册': 'Enter album',
+
+    '资料抽屉': 'Materials',
+    '课件、复习提纲、错题集都在这里；下载前要输一次班级密码。': 'Slides, review sheets and mistake logs all live here. Downloading asks for the class password.',
+    '份资料': 'files',
+    '未解锁 · 下载需要密码': 'Locked · password needed to download',
+    '已解锁 · 这次打开网页期间有效': 'Unlocked · valid until this page is reloaded',
+    '下载': 'Download',
+    '解密中…': 'Decrypting…',
+    '未上传完成': 'Not ready',
+    '还没有资料': 'No materials yet',
+    '这份资料需要密码': 'This file is password protected',
+    '输入班级密码后才能下载；解锁一次，这次打开网页期间不用再输。': 'Enter the class password to download. Unlock once and you will not be asked again until you reload.',
+    '班级密码': 'Class password',
+    '解锁并下载': 'Unlock and download',
+    '取消': 'Cancel',
+    '先输入密码。': 'Enter the password first.',
+    '这个文件没取到，稍后再试一次。': 'The file could not be fetched. Try again later.',
+    '文件不完整，联系老师重新发一份。': 'The file is incomplete. Ask the teacher to upload it again.',
+    '资料只给本班用。密码问老师或班委；下载下来的文件请勿外传。': 'For this class only. Ask the teacher or the class committee for the password, and do not share the files elsewhere.'
   };
 
   /* ---------- 日本語 / 한국어 ----------
@@ -1189,7 +1293,7 @@ ul{margin:0;padding:0;list-style:none}
     'Unlock': 'ロック解除', 'Wrong password, please try again.': 'パスワードが違います。もう一度お試しください。',
     'Locked photo': 'ロックされた写真', 'Password required': 'パスワードが必要', 'Locked': 'ロック中',
     'Archive overview': 'アーカイブ概要', 'Learning overview': '学びの概要', 'Moments overview': '瞬間の概要',
-    'Three chapters and one album': '三つの章と一冊のアルバム', 'Three chapters': '三つの章', 'Other': 'その他', 'Three chapters,': '三つの章、', 'and an album': 'そして一冊のアルバム',
+    'Three chapters and one album': '三つの章と一冊のアルバム', 'Three chapters': '三つの章', 'Four chapters': '四つの章', 'Other': 'その他', 'Three chapters,': '三つの章、', 'and an album': 'そして一冊のアルバム',
     'Three methods, anyone can try': '誰でもできる三つの方法', 'Three methods,': '三つの方法、', 'anyone can try': '誰でもできる',
     'This term, on a timeline': '今学期を一本の線に', 'This term,': '今学期を、', 'on a timeline': '一本の線に',
     'Section': 'コーナー', 'Sub page': '下位ページ', 'Sub pages': '下位ページ', 'About us': '私たちについて',
@@ -1340,7 +1444,26 @@ ul{margin:0;padding:0;list-style:none}
     'School · Class': '学校 · クラス', 'School · Year · Class': '学校 · 学年 · クラス',
     'Classroom': '教室', 'Lesson': '授業', 'Sports meet': '運動会', 'Campus': '校内',
     '01 / Archive': '01 / アーカイブ', '02 / Learning': '02 / 学び', '03 / Moments': '03 / 瞬間', '04 / Album': '04 / アルバム',
-    'Mon': '月', 'Tue': '火', 'Wed': '水', 'Thu': '木', 'Fri': '金', 'Sat': '土', 'Sun': '日'
+    'Mon': '月', 'Tue': '火', 'Wed': '水', 'Thu': '木', 'Fri': '金', 'Sat': '土', 'Sun': '日',
+
+    'Materials': '資料',
+    'Slides, review sheets and mistake logs all live here. Downloading asks for the class password.': 'スライド・復習プリント・間違いノートはここに。ダウンロードにはクラスのパスワードが必要。',
+    'files': '件',
+    'Locked · password needed to download': '未解除 · ダウンロードにはパスワード',
+    'Unlocked · valid until this page is reloaded': '解除済み · このページを開いている間有効',
+    'Download': 'ダウンロード',
+    'Decrypting…': '復号中…',
+    'Not ready': '未準備',
+    'No materials yet': '資料はまだありません',
+    'This file is password protected': 'この資料にはパスワードが必要です',
+    'Enter the class password to download. Unlock once and you will not be asked again until you reload.': 'クラスのパスワードを入れるとダウンロードできます。一度解除すれば、再読み込みまで再入力は不要。',
+    'Class password': 'クラスのパスワード',
+    'Unlock and download': '解除してダウンロード',
+    'Cancel': 'キャンセル',
+    'Enter the password first.': '先にパスワードを入力してください。',
+    'The file could not be fetched. Try again later.': 'ファイルを取得できませんでした。あとでもう一度お試しください。',
+    'The file is incomplete. Ask the teacher to upload it again.': 'ファイルが不完全です。先生に再アップロードを頼んでください。',
+    'For this class only. Ask the teacher or the class committee for the password, and do not share the files elsewhere.': 'このクラス限定です。パスワードは先生か委員会に。ファイルの外部共有は禁止。'
   };
 
   var I18N_KO = {
@@ -1355,7 +1478,7 @@ ul{margin:0;padding:0;list-style:none}
     'Unlock': '잠금 해제', 'Wrong password, please try again.': '비밀번호가 올바르지 않습니다. 다시 시도해 주세요.',
     'Locked photo': '잠긴 사진', 'Password required': '비밀번호 필요', 'Locked': '잠김',
     'Archive overview': '아카이브 개요', 'Learning overview': '배움 개요', 'Moments overview': '순간 개요',
-    'Three chapters and one album': '세 개의 장과 한 권의 앨범', 'Three chapters': '세 개의 장', 'Other': '기타', 'Three chapters,': '세 개의 장,', 'and an album': '그리고 한 권의 앨범',
+    'Three chapters and one album': '세 개의 장과 한 권의 앨범', 'Three chapters': '세 개의 장', 'Four chapters': '네 개의 장', 'Other': '기타', 'Three chapters,': '세 개의 장,', 'and an album': '그리고 한 권의 앨범',
     'Three methods, anyone can try': '누구나 할 수 있는 세 가지 방법', 'Three methods,': '세 가지 방법,', 'anyone can try': '누구나 할 수 있는',
     'This term, on a timeline': '이번 학기를 한 줄로', 'This term,': '이번 학기를,', 'on a timeline': '한 줄로',
     'Section': '코너', 'Sub page': '하위 페이지', 'Sub pages': '하위 페이지', 'About us': '우리에 대해',
@@ -1506,14 +1629,33 @@ ul{margin:0;padding:0;list-style:none}
     'School · Class': '학교 · 반', 'School · Year · Class': '학교 · 학년 · 반',
     'Classroom': '교실', 'Lesson': '수업', 'Sports meet': '운동회', 'Campus': '교내',
     '01 / Archive': '01 / 아카이브', '02 / Learning': '02 / 배움', '03 / Moments': '03 / 순간', '04 / Album': '04 / 앨범',
-    'Mon': '월', 'Tue': '화', 'Wed': '수', 'Thu': '목', 'Fri': '금', 'Sat': '토', 'Sun': '일'
+    'Mon': '월', 'Tue': '화', 'Wed': '수', 'Thu': '목', 'Fri': '금', 'Sat': '토', 'Sun': '일',
+
+    'Materials': '자료',
+    'Slides, review sheets and mistake logs all live here. Downloading asks for the class password.': '슬라이드, 복습 프린트, 오답 노트가 모두 여기 있습니다. 다운로드에는 반 비밀번호가 필요합니다.',
+    'files': '개',
+    'Locked · password needed to download': '잠김 · 다운로드에 비밀번호 필요',
+    'Unlocked · valid until this page is reloaded': '해제됨 · 이 페이지를 열어 둔 동안 유효',
+    'Download': '다운로드',
+    'Decrypting…': '복호화 중…',
+    'Not ready': '준비 안 됨',
+    'No materials yet': '아직 자료가 없습니다',
+    'This file is password protected': '이 자료는 비밀번호가 필요합니다',
+    'Enter the class password to download. Unlock once and you will not be asked again until you reload.': '반 비밀번호를 입력하면 다운로드됩니다. 한 번 해제하면 새로 고침 전까지 다시 묻지 않습니다.',
+    'Class password': '반 비밀번호',
+    'Unlock and download': '해제 후 다운로드',
+    'Cancel': '취소',
+    'Enter the password first.': '먼저 비밀번호를 입력하세요.',
+    'The file could not be fetched. Try again later.': '파일을 가져오지 못했습니다. 잠시 후 다시 시도하세요.',
+    'The file is incomplete. Ask the teacher to upload it again.': '파일이 완전하지 않습니다. 선생님께 다시 올려 달라고 하세요.',
+    'For this class only. Ask the teacher or the class committee for the password, and do not share the files elsewhere.': '이 반 전용입니다. 비밀번호는 선생님이나 반위원에게, 파일은 외부에 공유하지 마세요.'
   };
 
   var DICTS = { ja: I18N_JA, ko: I18N_KO };
   var TITLES = {
     en: NAMES_EN,
-    ja: { home: 'ホーム', archive: 'アーカイブ', members: 'メンバー', study: '学び', subjects: '学科', moments: '瞬間', gallery: 'ギャラリー', honors: '栄誉' },
-    ko: { home: '홈', archive: '아카이브', members: '멤버', study: '배움', subjects: '교과', moments: '순간', gallery: '갤러리', honors: '명예' }
+    ja: { home: 'ホーム', archive: 'アーカイブ', members: 'メンバー', study: '学び', subjects: '学科', moments: '瞬間', gallery: 'ギャラリー', honors: '栄誉', materials: '資料' },
+    ko: { home: '홈', archive: '아카이브', members: '멤버', study: '배움', subjects: '교과', moments: '순간', gallery: '갤러리', honors: '명예', materials: '자료' }
   };
   var LANG_ATTR = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
   var MOTTO_PREFIX = { en: 'Motto: ', ja: '班訓：', ko: '교훈: ' };
@@ -1886,11 +2028,143 @@ ul{margin:0;padding:0;list-style:none}
     $('footerMotto').textContent = p.motto ? '班训：' + p.motto : '';
     $('footerNote').textContent = '© ' + new Date().getFullYear() + ' ' + (p.className || '') + (p.footerNote ? ' · ' + p.footerNote : '');
 
+    renderMaterials(d.materials || {});
+
     document.title = title();
     refreshReveal();
     animateCounters();
     applyLang();
   }
+
+  /* ---------- 学习资料：文件在服务器上是加密的，密码只在本地核对 ---------- */
+  var MAT_PWD = '';          /* 只放内存，刷新页面就得重新输 */
+  var MAT_WAIT = -1;
+  var MAT_BUSY = false;
+
+  function fmtSize(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+
+  function matItems() {
+    var m = (SITE && SITE.materials) || {};
+    return Array.isArray(m.items) ? m.items : [];
+  }
+
+  function renderMaterials(m) {
+    m = m || {};
+    if (!document.getElementById('matList')) return;
+    if (m.title) $('matTitle').textContent = m.title;
+    if (m.lead) $('matLead').textContent = m.lead;
+    var items = matItems();
+    $('matCount').textContent = String(items.length);
+    $('matLock').textContent = MAT_PWD ? '已解锁 · 这次打开网页期间有效' : '未解锁 · 下载需要密码';
+    $('matLock').classList.toggle('is-on', !!MAT_PWD);
+    $('matList').innerHTML = items.map(function (it, i) {
+      var full = String(it.name || '');
+      var ext = full.indexOf('.') > -1 ? full.split('.').pop() : '';
+      ext = (ext && ext.length <= 5) ? ext.toUpperCase() : 'FILE';
+      var meta = [it.subject, it.date, it.size ? fmtSize(it.size) : ''].filter(Boolean).join(' · ');
+      var btn = it.enc
+        ? '<button class="mat-btn" type="button" data-mat="' + i + '">下载</button>'
+        : '<span class="mat-btn is-off">未上传完成</span>';
+      return '<div class="mat-row reveal">' + '<span class="mat-ext">' + esc(ext) + '</span>' +
+        '<div class="mat-main"><h4>' + esc(it.title || full || '未命名资料') + '</h4>' +
+        '<p>' + esc(meta) + '</p>' +
+        (it.note ? '<p class="mat-note">' + esc(it.note) + '</p>' : '') +
+        '</div>' + btn + '</div>';
+    }).join('') || '<div class="empty">还没有资料</div>';
+    refreshReveal();
+    applyLang();
+  }
+
+  function openGate(i) {
+    if (MAT_PWD) { startDownload(i, MAT_PWD); return; }
+    MAT_WAIT = i;
+    var g = $('matGate');
+    g.classList.add('is-on');
+    g.setAttribute('aria-hidden', 'false');
+    $('matErr').textContent = '';
+    $('matPwd').value = '';
+    setTimeout(function () { try { $('matPwd').focus(); } catch (e) {} }, 80);
+  }
+
+  function closeGate() {
+    var g = $('matGate');
+    if (!g) return;
+    g.classList.remove('is-on');
+    g.setAttribute('aria-hidden', 'true');
+    MAT_WAIT = -1;
+  }
+
+  function submitGate() {
+    if (MAT_WAIT < 0) return;
+    var pwd = $('matPwd').value;
+    if (!pwd) { $('matErr').textContent = '先输入密码。'; return; }
+    startDownload(MAT_WAIT, pwd);
+  }
+
+  async function decryptMat(buf, pwd, salt) {
+    var u8 = new Uint8Array(buf);
+    if (u8.length < 21 || u8[0] !== 0x43 || u8[1] !== 0x31 || u8[2] !== 0x37 || u8[3] !== 0x4D) {
+      throw new Error('bad-file');
+    }
+    var iv = u8.slice(4, 16), body = u8.slice(16);
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pwd), 'PBKDF2', false, ['deriveBits']);
+    var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 120000, hash: 'SHA-256' }, base, 256);
+    var key = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+    return await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, body);
+  }
+
+  async function startDownload(i, pwd) {
+    var it = matItems()[i];
+    if (!it || !it.enc || MAT_BUSY) return;
+    var m = (SITE && SITE.materials) || {};
+    MAT_BUSY = true;
+    var btn = document.querySelector('[data-mat="' + i + '"]');
+    if (btn) { btn.disabled = true; btn.textContent = '解密中…'; }
+    $('matErr').textContent = '';
+    try {
+      var r = await fetch(it.enc + '?v=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('fetch-fail');
+      var plain = await decryptMat(await r.arrayBuffer(), pwd, String(m.salt || ''));
+      var url = URL.createObjectURL(new Blob([plain], { type: 'application/octet-stream' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = it.name || (it.title || '资料');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      MAT_PWD = pwd;
+      closeGate();
+    } catch (err) {
+      var msg = String((err && err.message) || err);
+      $('matErr').textContent = msg === 'fetch-fail' ? '这个文件没取到，稍后再试一次。'
+        : (msg === 'bad-file' ? '文件不完整，联系老师重新发一份。' : '密码不对，再试一次。');
+      MAT_PWD = '';
+      if (msg !== 'fetch-fail' && msg !== 'bad-file') { try { $('matPwd').select(); } catch (e) {} }
+    }
+    MAT_BUSY = false;
+    if (btn) { btn.disabled = false; btn.textContent = '下载'; }
+    renderMaterials(SITE.materials || {});
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = (t && t.closest) ? t.closest('[data-mat]') : null;
+    if (b) { openGate(Number(b.getAttribute('data-mat'))); return; }
+    if (t && t.id === 'matOk') { submitGate(); return; }
+    if (t && (t.id === 'matCancel' || t.id === 'matGate')) closeGate();
+  });
+  document.addEventListener('keydown', function (e) {
+    var g = $('matGate');
+    if (!g) return;
+    if (e.key === 'Escape') { closeGate(); return; }
+    if (g.classList.contains('is-on') && e.key === 'Enter') { e.preventDefault(); submitGate(); }
+  });
 
   function renderSubjects(list) {
     $('subjectGrid').innerHTML = list.map(function (s, i) {
@@ -1907,7 +2181,7 @@ ul{margin:0;padding:0;list-style:none}
     var raw = (location.hash || '').replace(/^#\/?/, '').trim();
     return views.some(function (v) { return v.id === 'view-' + raw; }) ? raw : 'home';
   }
-  var NAMES = { home: '首页', archive: '班级档案', members: '班级成员', study: '学习成长', subjects: '学科天地', moments: '精彩瞬间', gallery: '活动掠影', honors: '荣誉墙' };
+  var NAMES = { home: '首页', archive: '班级档案', members: '班级成员', study: '学习成长', subjects: '学科天地', moments: '精彩瞬间', gallery: '活动掠影', honors: '荣誉墙', materials: '资料抽屉' };
 
   var firstRenderDone = false;
 
@@ -2256,7 +2530,7 @@ ul{margin:0;padding:0;list-style:none}
   })();
 })();
 </script>
-<script>(function(){var ok=["home","archive","members","study","subjects","moments","honors"];function f(){var r=(location.hash.replace(/^#\//,"").split("?")[0])||"home";if(ok.indexOf(r)<0){location.hash="#/home";}}f();window.addEventListener("hashchange",f);})();</script>
+<script>(function(){var ok=["home","archive","members","study","subjects","moments","honors","materials"];function f(){var r=(location.hash.replace(/^#\//,"").split("?")[0])||"home";if(ok.indexOf(r)<0){location.hash="#/home";}}f();window.addEventListener("hashchange",f);})();</script>
 </body>
 </html>
 
