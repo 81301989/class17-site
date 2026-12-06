@@ -190,16 +190,6 @@
   "salt": "f9b57b48cd4ff482",
   "items": [
    {
-    "title": "十七班站点 · 信息课展示 (2)",
-    "subject": "",
-    "note": "临时文件",
-    "name": "十七班站点 · 信息课展示 (2).pptx",
-    "size": 1776719,
-    "date": "2026.12.05",
-    "enc": "uploads/mat/m-ba0728e92ea9.enc",
-    "locked": true
-   },
-   {
     "title": "西游记导读",
     "subject": "语文",
     "note": "",
@@ -211,7 +201,7 @@
    },
    {
     "title": "笔记",
-    "subject": "",
+    "subject": "英语",
     "note": "",
     "name": "笔记.pdf",
     "size": 6204804,
