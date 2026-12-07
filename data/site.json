@@ -293,7 +293,7 @@
  },
  "bootAnim": {
   "enabled": true,
-  "minMs": 200,
+  "minMs": 2000,
   "fadeMs": 500,
   "tip": "加载中…",
   "sweepMs": 4200
